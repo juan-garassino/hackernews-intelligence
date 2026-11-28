@@ -1,0 +1,102 @@
+{
+ "rounds": 692,
+ "brier_skill": {
+  "raw": 0.048237145616714217,
+  "calibrated": 0.045547419924488075
+ },
+ "mean_predicted": {
+  "raw": 0.04571096325483841,
+  "calibrated": 0.04339269577374041,
+  "actual": 0.04292001600407377
+ },
+ "reliability": {
+  "raw": [
+   {
+    "predicted": "0%-2%",
+    "stories": 9081,
+    "mean_predicted": 0.012390992461717626,
+    "share_viral": 0.009800682744191169
+   },
+   {
+    "predicted": "2%-5%",
+    "stories": 10255,
+    "mean_predicted": 0.0327183738582653,
+    "share_viral": 0.03081423695758167
+   },
+   {
+    "predicted": "5%-10%",
+    "stories": 5501,
+    "mean_predicted": 0.06955846180995695,
+    "share_viral": 0.06871477913106708
+   },
+   {
+    "predicted": "10%-20%",
+    "stories": 2169,
+    "mean_predicted": 0.13365789996054284,
+    "share_viral": 0.12540341171046565
+   },
+   {
+    "predicted": "20%-30%",
+    "stories": 354,
+    "mean_predicted": 0.23834558279168114,
+    "share_viral": 0.2401129943502825
+   },
+   {
+    "predicted": "30%-50%",
+    "stories": 122,
+    "mean_predicted": 0.36897404952191526,
+    "share_viral": 0.2786885245901639
+   },
+   {
+    "predicted": "50%-100%",
+    "stories": 11,
+    "mean_predicted": 0.6134302293622534,
+    "share_viral": 0.5454545454545454
+   }
+  ],
+  "calibrated": [
+   {
+    "predicted": "0%-2%",
+    "stories": 12057,
+    "mean_predicted": 0.011057018969161165,
+    "share_viral": 0.012357966326615245
+   },
+   {
+    "predicted": "2%-5%",
+    "stories": 6783,
+    "mean_predicted": 0.03165165446274005,
+    "share_viral": 0.034203154946189
+   },
+   {
+    "predicted": "5%-10%",
+    "stories": 6496,
+    "mean_predicted": 0.07157239191863442,
+    "share_viral": 0.0709667487684729
+   },
+   {
+    "predicted": "10%-20%",
+    "stories": 1579,
+    "mean_predicted": 0.13436408914037912,
+    "share_viral": 0.12539582013932868
+   },
+   {
+    "predicted": "20%-30%",
+    "stories": 483,
+    "mean_predicted": 0.2511858372856229,
+    "share_viral": 0.2194616977225673
+   },
+   {
+    "predicted": "30%-50%",
+    "stories": 53,
+    "mean_predicted": 0.4216721274293821,
+    "share_viral": 0.3584905660377358
+   },
+   {
+    "predicted": "50%-100%",
+    "stories": 42,
+    "mean_predicted": 0.576695194206715,
+    "share_viral": 0.35714285714285715
+   }
+  ]
+ }
+}

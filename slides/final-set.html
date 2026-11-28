@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart Check + HackerNews</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root { --dark:#16202E; --light:#F6F4EF; --paper2:#ECE8DF; --ink:#16202E; --soft:#5A6474; --accent:#D9472F; --blue:#2F6FB0; --grey:#9AA3AE; --track:#E2DDD2; --ml:#2F6FB0; --llm:#8E44AD; --kick:#D9472F; --cc:#2F6FB0; --hn:#E8590C; }
+section.cc { background:#EDF3FA; --ml:#2F6FB0; --kick:#2F6FB0; --track:#D6E2EF; }
+section.hn { background:#FFF3E8; --ml:#E8590C; --kick:#E8590C; --track:#F2DCC8; }
+.card.cc { background:#EDF3FA; border-color:#C9DAEC; --ml:#2F6FB0; }
+.card.hn { background:#FFF3E8; border-color:#F2D3B8; --ml:#E8590C; }
+.emoji { font-size: 1em; margin-right: 14px; }
+section.el { background:#EEF7F1; --ml:#1E8C5A; --kick:#1E8C5A; --track:#D3E8DA; }
+.card.el { background:#EEF7F1; border-color:#C4E0CC; --ml:#1E8C5A; }
+.col.el h3 { color:#1E8C5A; border-color:#1E8C5A; }
+table.grid td, table.grid th { font-size:28px; padding:16px 14px; border-bottom:2px solid #D5CEC0; text-align:left; }
+table.grid th { font-family:'Space Grotesk'; font-size:30px; border-bottom:4px solid var(--ink); }
+table.grid td.c { color:#2F6FB0; font-weight:600; } table.grid td.h { color:#E8590C; font-weight:600; } table.grid td.e { color:#1E8C5A; font-weight:600; }
+.flow { display:flex; align-items:center; gap:22px; }
+.box { background:#FFFDF9; border:2px solid var(--track); border-radius:16px; padding:22px 26px; font-size:30px; font-weight:600; text-align:center; }
+.box small { display:block; font-size:22px; font-weight:400; color:var(--soft); margin-top:6px; }
+.stack { display:flex; flex-direction:column; gap:14px; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0d131c; overflow: hidden; font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+section { position: absolute; inset: 0; padding: 120px 140px 150px; background: var(--light); display: none; flex-direction: column; gap: 48px; overflow: hidden; }
+section.active { display: flex; }
+section.alt { background: var(--paper2); }
+section.dark { background: var(--dark); color: #F6F4EF; }
+section.red { background: var(--accent); color: #FFF8F2; }
+section.center { justify-content: center; }
+h1, h2, .num, .big { font-family: 'Space Grotesk', Arial, sans-serif; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.02; }
+h2 { font-size: 72px; font-weight: 600; line-height: 1.08; }
+p { font-size: 32px; line-height: 1.35; }
+.kicker { font-size: 26px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--kick); }
+.dark .kicker { color: #F08A73; } .red .kicker { color: #FFE0D6; }
+.sub { font-size: 40px; color: #C9D3DE; }
+.small { font-size: 26px; color: var(--soft); }
+.dark .small { color: #AEB9C6; } .red .small { color: #FFE0D6; }
+.pageno { position: absolute; right: 140px; bottom: 60px; font-size: 24px; color: var(--soft); }
+.dark .pageno, .red .pageno { color: #E8D9CF; }
+.foot { position: absolute; left: 140px; bottom: 60px; font-size: 24px; color: var(--soft); }
+.row { display: flex; gap: 40px; }
+.card { flex: 1; background: #FFFDF9; border: 2px solid var(--track); border-radius: 20px; padding: 48px; display: flex; flex-direction: column; gap: 18px; }
+.big { font-size: 110px; font-weight: 700; line-height: 1; color: var(--ml); }
+.big.red { color: var(--accent); } .big.grey { color: var(--grey); }
+.label { font-size: 34px; font-weight: 600; }
+.index { display: flex; flex-direction: column; gap: 26px; }
+.index div { display: flex; align-items: baseline; gap: 40px; border-bottom: 2px solid #2C3A4E; padding-bottom: 22px; }
+.index .n { font-family: 'Space Grotesk'; font-size: 40px; color: #F08A73; width: 90px; }
+.index .t { font-family: 'Space Grotesk'; font-size: 56px; font-weight: 600; }
+.steps { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.step { font-family: "Space Grotesk"; font-size: 30px; font-weight: 600; background: #FFFDF9; border: 2px solid var(--track); border-radius: 999px; padding: 12px 22px; white-space: nowrap; }
+.arrow { font-size: 34px; color: var(--accent); }
+.bars { display: flex; flex-direction: column; gap: 16px; }
+.bar-row { display: flex; align-items: center; gap: 28px; }
+.bar-label { width: 560px; font-size: 30px; }
+.bar-track { flex: 1; height: 40px; background: var(--track); border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; border-radius: 8px; transform-origin: left; }
+.active .fill { animation: grow 700ms ease-out both; }
+.fill.base { background: var(--grey); } .fill.ml { background: var(--ml); } .fill.llm { background: var(--llm); }
+.fill.shortcut { background: repeating-linear-gradient(45deg, #C3C9D1 0 14px, #D8DCE2 14px 28px); }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-val { width: 170px; font-size: 32px; font-weight: 600; text-align: right; }
+.sep { border-top: 2px dashed #C9C2B4; margin: 6px 0; }
+.legend { display: flex; gap: 40px; }
+.legend span { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; color: var(--soft); }
+.sw { width: 28px; height: 28px; border-radius: 5px; display: inline-block; }
+table { width: 100%; border-collapse: collapse; }
+td { font-size: 32px; padding: 22px 16px; border-bottom: 2px solid #D5CEC0; }
+td.v { font-family: 'Space Grotesk'; font-weight: 600; width: 220px; }
+td.r { text-align: right; font-weight: 600; width: 260px; }
+.ok { color: var(--soft); } .bad { color: var(--accent); }
+.statement { font-family: 'Space Grotesk'; font-size: 104px; font-weight: 700; line-height: 1.08; }
+.cols { display: flex; gap: 80px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.col h3 { font-family: 'Space Grotesk'; font-size: 44px; font-weight: 600; border-bottom: 4px solid var(--accent); padding-bottom: 12px; }
+.col p { font-size: 34px; }
+.col p b { color: var(--ink); }
+.col.cc h3 { color: var(--cc); border-color: var(--cc); } .col.hn h3 { color: var(--hn); border-color: var(--hn); }
+.active .rise { animation: rise 600ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+#hint { position: fixed; right: 16px; bottom: 12px; color: #6b7685; font: 14px Inter, sans-serif; }
+@media print {
+  html, body { overflow: visible; background: none; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; }
+  section { position: relative; display: flex !important; width: 1920px; height: 1080px; page-break-after: always; }
+  #hint { display: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- cover -->
+<section class="dark center" style="gap:40px">
+<p class="kicker">Reference MVPs · 28 Nov 2026</p>
+<h1>📊 Chart Check<br>🔥 HackerNews</h1>
+<p class="sub">Images · text: what raised the bar 📈 and what didn’t 🧹</p>
+</section>
+
+<!-- index -->
+<section class="dark">
+<p class="kicker">Index</p>
+<div class="index rise">
+<div><span class="n">01</span><span class="t">📖 Preface</span></div>
+<div><span class="n">02</span><span class="t">🎯 How to read the results</span></div>
+<div><span class="n">03</span><span class="t">📈 Results</span></div>
+<div><span class="n">04</span><span class="t">🏁 Conclusion</span></div>
+<div><span class="n">05</span><span class="t">🙏 Thanks</span></div>
+</div>
+</section>
+
+<!-- preface: three projects -->
+<section>
+<p class="kicker">📖 01 · Preface</p>
+<h2>Two projects, two kinds of data</h2>
+<div class="row rise">
+<div class="card cc"><p class="label">📊 Chart Check · images</p><p class="big" style="font-size:56px">Is this chart misleading?</p><p class="small">2,599 real charts · 12 issue types</p></div>
+<div class="card hn"><p class="label">🔥 HackerNews · text</p><p class="big" style="font-size:56px">Will this story go viral?</p><p class="small">630k stories · &gt; 100 points</p></div>
+</div>
+</section>
+
+<!-- preface: the ladder -->
+<section>
+<p class="kicker">📖 01 · Preface</p>
+<h2>🪜 The same ladder for both</h2>
+<div class="steps rise">
+<span class="step">🎲 Baseline</span><span class="arrow">→</span>
+<span class="step">🧱 ML / DL</span><span class="arrow">→</span>
+<span class="step">🧠 Transfer</span><span class="arrow">→</span>
+<span class="step">🔧 Fine-tuning</span><span class="arrow">→</span>
+<span class="step">🆕 New features</span><span class="arrow">→</span>
+<span class="step">🤖 AI</span>
+</div>
+<div class="row rise" style="animation-delay:200ms">
+<div class="card"><p class="label">🔒 Test once</p><p class="small">never used to train or choose</p></div>
+<div class="card"><p class="label">🗂️ Never edit v1</p><p class="small">cleaned data = a new version</p></div>
+<div class="card"><p class="label">📏 Paired intervals</p><p class="small">same test items, 95% interval</p></div>
+</div>
+</section>
+
+<!-- how to read -->
+<section class="alt">
+<p class="kicker">🎯 02 · How to read the results</p>
+<h2>🎯 Two numbers a user would feel</h2>
+<div class="row rise">
+<div class="card cc"><p class="label">📊 Chart Check</p><p class="big">93%</p><p style="font-size:32px">misleading charts caught</p><p class="small">only 1 in 10 clean charts gets a false warning</p></div>
+<div class="card hn"><p class="label">🔥 HackerNews</p><p class="big">3 / 10</p><p style="font-size:32px">viral stories in the daily top 10</p><p class="small">random picks: 0.4</p></div>
+</div>
+</section>
+
+<!-- results: the five steps -->
+<section>
+<p class="kicker">📈 03 · Results · the ladder</p>
+<h2>🪜 Every step, both projects</h2>
+<table class="grid rise">
+<tr><th style="width:26%">Step</th><th>📊 misleading charts caught</th><th>🔥 viral stories / 10</th></tr>
+<tr><td>🎲 Baseline</td><td class="c">0%</td><td class="h">0.3</td></tr>
+<tr><td>🧱 ML / DL</td><td class="c">58% CNN</td><td class="h">2.2 TF-IDF + history</td></tr>
+<tr><td>🧠 Transfer</td><td class="c">89% SigLIP + CLIP</td><td class="h"><b>3.0</b> MiniLM + LightGBM</td></tr>
+<tr><td>🔧 Fine-tuning</td><td class="c"><b>93%</b> SigLIP</td><td class="h">2.8 BERT ➖</td></tr>
+<tr><td>🆕 New features</td><td class="c">zoomed views ➖</td><td class="h">topics, events ➖</td></tr>
+<tr><td>🤖 AI (compare)</td><td class="c">92% Haiku</td><td class="h">3.0 Haiku ➖</td></tr>
+</table>
+<p class="foot">test data never used for choices · bold = best · ➖ = within noise of the step before</p>
+</section>
+
+<!-- results: chart check -->
+<section class="cc">
+<p class="kicker">📊 03 · Results · Chart Check · images</p>
+<h2>🔧 Fine-tuning a strong encoder wins</h2>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">🎲 Dummy</p><div class="bar-track"><div class="fill base" style="width:0.8%"></div></div><p class="bar-val">0%</p></div>
+<div class="bar-row"><p class="bar-label">🧱 CNN from scratch</p><div class="bar-track"><div class="fill ml" style="width:58%"></div></div><p class="bar-val">58%</p></div>
+<div class="bar-row"><p class="bar-label">🧠 EfficientNet, frozen</p><div class="bar-track"><div class="fill ml" style="width:70%"></div></div><p class="bar-val">70%</p></div>
+<div class="bar-row"><p class="bar-label">🔧 EfficientNet, fine-tuned</p><div class="bar-track"><div class="fill ml" style="width:74%"></div></div><p class="bar-val">74%</p></div>
+<div class="bar-row"><p class="bar-label">🧠 SigLIP + CLIP, frozen</p><div class="bar-track"><div class="fill ml" style="width:89%"></div></div><p class="bar-val">89%</p></div>
+<div class="bar-row"><p class="bar-label">🔧 SigLIP, fine-tuned (GPU)</p><div class="bar-track"><div class="fill ml" style="width:93%"></div></div><p class="bar-val">93%</p></div>
+<div class="bar-row"><p class="bar-label"><b>🧩 Best pure ML: all stacked</b></p><div class="bar-track"><div class="fill ml" style="width:93%"></div></div><p class="bar-val"><b>93%</b></p></div>
+<div class="bar-row"><p class="bar-label">🤖 Haiku stack (comparison)</p><div class="bar-track"><div class="fill llm" style="width:92%"></div></div><p class="bar-val">92%</p></div>
+<div class="sep"></div>
+<div class="bar-row"><p class="bar-label" style="color:var(--soft)">⚠️ Shortcut check: website only<br><span style="font-size:24px">not a model</span></p><div class="bar-track"><div class="fill shortcut" style="width:76%"></div></div><p class="bar-val" style="color:var(--soft)">76%</p></div>
+</div>
+<p class="foot">% of misleading charts caught at 10% false warnings · 2,077 real training charts, 522 sealed test charts</p>
+</section>
+
+<!-- results: new website -->
+<section class="cc">
+<p class="kicker">📊 03 · Results · Chart Check · images</p>
+<h2>🌐 A website it never saw</h2>
+<div class="row rise">
+<div class="card"><p class="label">✅ Known websites</p><p class="big">0.98</p></div>
+<div class="card"><p class="label">🌐 Unseen website</p><p class="big">0.89</p></div>
+<div class="card"><p class="label">🪙 Coin flip</p><p class="big grey">0.50</p></div>
+</div>
+<p style="font-size:36px">Weaker, but it still reads the chart.</p>
+<p class="foot">ROC · unseen = each website left out of training in turn (embedding model) · 2,077 real charts</p>
+</section>
+
+<!-- results: hackernews -->
+<section class="hn">
+<p class="kicker">🔥 03 · Results · HackerNews · text</p>
+<h2>👤 Who posts + 💬 what the title means</h2>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">🎲 Dummy</p><div class="bar-track"><div class="fill base" style="width:10%"></div></div><p class="bar-val">0.3</p></div>
+<div class="bar-row"><p class="bar-label">🧱 Title only</p><div class="bar-track"><div class="fill ml" style="width:46%"></div></div><p class="bar-val">1.5</p></div>
+<div class="bar-row"><p class="bar-label">🧱 Title + metadata (team)</p><div class="bar-track"><div class="fill ml" style="width:61%"></div></div><p class="bar-val">2.0</p></div>
+<div class="bar-row"><p class="bar-label">🧱 + author &amp; domain history</p><div class="bar-track"><div class="fill ml" style="width:68%"></div></div><p class="bar-val">2.2</p></div>
+<div class="bar-row"><p class="bar-label"><b>🧠 LightGBM + embeddings</b></p><div class="bar-track"><div class="fill ml" style="width:92%"></div></div><p class="bar-val"><b>3.0</b></p></div>
+<div class="bar-row"><p class="bar-label">🔧 Fine-tuned BERT, two towers</p><div class="bar-track"><div class="fill ml" style="width:88%"></div></div><p class="bar-val">2.8</p></div>
+<div class="bar-row"><p class="bar-label">🆕 + same-event, rising topics</p><div class="bar-track"><div class="fill ml" style="width:92%"></div></div><p class="bar-val">3.0</p></div>
+<div class="bar-row"><p class="bar-label">🤖 + Haiku title score</p><div class="bar-track"><div class="fill llm" style="width:92%"></div></div><p class="bar-val">3.0</p></div>
+</div>
+<p class="foot">viral stories in each day’s top 10 · test, last 4 weeks, 27,493 stories · the ceiling at posting time</p>
+</section>
+
+<!-- results: curation -->
+<section class="alt">
+<p class="kicker">🧹 03 · Results · AI curation</p>
+<h2>Cleaner data, same score</h2>
+<table class="rise">
+<tr><td class="v">📊 v2</td><td>👀 3 labels fixed by eye</td><td class="r ok">➖ noise</td></tr>
+<tr><td class="v">📊 v3</td><td>🤖 57 labels changed by Sonnet</td><td class="r bad">🔻 worse</td></tr>
+<tr><td class="v">🔥 v2</td><td>🗑️ 85k junk posts removed</td><td class="r ok">➖ noise</td></tr>
+<tr><td class="v">🔥 v3</td><td>📅 last 12 months only</td><td class="r ok">➖ noise</td></tr>
+<tr><td class="v">🔥 v4</td><td>🤖 23k Haiku-flagged spam removed</td><td class="r ok">➖ noise</td></tr>
+</table>
+<p class="foot">paired difference vs v1 on the same test · noise = 95% interval contains zero</p>
+</section>
+
+<!-- conclusion -->
+<section class="red center">
+<p class="kicker">🏁 04 · Conclusion</p>
+<p class="statement">🧠 Transfer +<br>🔧 fine-tuning raised the bar.<br>🧹 Cleaning good data<br>did not.</p>
+</section>
+
+<!-- conclusion: what moved each project -->
+<section>
+<p class="kicker">🏁 04 · Conclusion</p>
+<h2>🧗 What moved each project</h2>
+<div class="cols rise">
+<div class="col cc"><h3>📊 70% → 93%</h3>
+<p>✅ <b>Fine-tuned SigLIP</b></p>
+<p>➖ Haiku as teacher</p>
+<p>❌ OCR on the axis</p></div>
+<div class="col hn"><h3>🔥 2.0 → 3.0</h3>
+<p>✅ <b>History + embeddings</b></p>
+<p>➖ fine-tuned BERT</p>
+<p>⏳ early votes, Dec 1</p></div>
+</div>
+<p style="font-size:34px">🎓 The product is ML. LLM rows are only a comparison.</p>
+</section>
+
+<!-- thanks -->
+<section class="dark center" style="gap:36px">
+<p class="kicker">05</p>
+<h1>🙏 Thanks</h1>
+<p class="sub">Questions? 💬</p>
+</section>
+
+</div>
+<div id="hint">← → · F fullscreen · P PDF</div>
+<script>
+const slides = [...document.querySelectorAll('section')];
+slides.forEach((s, i) => { if (i) { const n = document.createElement('p'); n.className = 'pageno'; n.textContent = (i + 1) + ' / ' + slides.length; s.appendChild(n); } });
+let cur = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), slides.length - 1);
+function show(i) { cur = Math.min(Math.max(i, 0), slides.length - 1); slides.forEach((s, j) => s.classList.toggle('active', j === cur)); history.replaceState(null, '', '#' + (cur + 1)); }
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById('stage').style.transform = `scale(${k}) translate(-50%, -50%)`; }
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if (e.key.toLowerCase() === 'p') print();
+});
+addEventListener('click', e => show(cur + (e.clientX > innerWidth / 3 ? 1 : -1)));
+fit(); show(cur);
+</script>
+</body>
+</html>

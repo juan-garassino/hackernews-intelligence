@@ -1,0 +1,219 @@
+{
+  "scored_at": "2026-11-28T13:14:44.235690+00:00",
+  "rows": {
+    "train": 548509,
+    "val": 46697,
+    "test": 27493
+  },
+  "test_window": [
+    "2026-10-24 00:02:46+00:00",
+    "2026-11-19 23:59:46+00:00"
+  ],
+  "viral_rate_test": 0.04292001600407377,
+  "features": {
+    "meta": [
+      "hour_sin",
+      "hour_cos",
+      "weekday",
+      "chars",
+      "words",
+      "caps",
+      "has_url",
+      "show",
+      "ask",
+      "launch",
+      "tell",
+      "kw_politics",
+      "kw_death",
+      "kw_ai",
+      "kw_release",
+      "kw_old",
+      "kw_pdf",
+      "kw_question",
+      "kw_number"
+    ],
+    "history": [
+      "author_n",
+      "author_rate",
+      "author_any",
+      "domain_n",
+      "domain_rate",
+      "url_seen",
+      "url_best"
+    ],
+    "queue": [
+      "queue_1h",
+      "queue_6h",
+      "domain_today",
+      "url_today",
+      "author_today"
+    ],
+    "embeddings": true
+  },
+  "gbm_rounds": 692,
+  "blend_weight": 0.30000000000000004,
+  "gbm_fit_seconds": 687.9680993439979,
+  "test": {
+    "dummy: base rate": {
+      "precision_at_10_per_day": 0.03333333333333334,
+      "lift_at_10": 0.762949275773211,
+      "recall_at_30_per_day": 0.0266814261077001,
+      "spearman_daily": NaN,
+      "pr_auc": 0.04292001600407377,
+      "roc_auc": 0.5,
+      "brier_skill": -8.554414049632975e-05
+    },
+    "metadata only (logistic)": {
+      "precision_at_10_per_day": 0.11481481481481483,
+      "lift_at_10": 2.6279363943299487,
+      "recall_at_30_per_day": 0.0771472085630253,
+      "spearman_daily": 0.0760885217808012,
+      "pr_auc": 0.07198590156970988,
+      "roc_auc": 0.629286870509969,
+      "brier_skill": 0.010418842274263707
+    },
+    "title only (TF-IDF logistic)": {
+      "precision_at_10_per_day": 0.14814814814814814,
+      "lift_at_10": 3.390885670103159,
+      "recall_at_30_per_day": 0.098554606427846,
+      "spearman_daily": 0.201039069230713,
+      "pr_auc": 0.08971356204415956,
+      "roc_auc": 0.6885623172666472,
+      "brier_skill": 0.019812573539716105
+    },
+    "title + metadata (team's model)": {
+      "precision_at_10_per_day": 0.19629629629629625,
+      "lift_at_10": 4.492923512886685,
+      "recall_at_30_per_day": 0.10667778933647463,
+      "spearman_daily": 0.1747706683457507,
+      "pr_auc": 0.10632320123818265,
+      "roc_auc": 0.7025132901375681,
+      "brier_skill": 0.02773088499632914
+    },
+    "+ author, domain, URL history": {
+      "precision_at_10_per_day": 0.2185185185185185,
+      "lift_at_10": 5.00155636340216,
+      "recall_at_30_per_day": 0.1345355437064669,
+      "spearman_daily": 0.19609017577716953,
+      "pr_auc": 0.12668280878831506,
+      "roc_auc": 0.7415221386348307,
+      "brier_skill": 0.03342242297537856
+    },
+    "LightGBM: metadata + history + MiniLM title embedding": {
+      "precision_at_10_per_day": 0.30000000000000004,
+      "lift_at_10": 6.866543481958899,
+      "recall_at_30_per_day": 0.14954075227654387,
+      "spearman_daily": 0.22726584029794317,
+      "pr_auc": 0.1401502472755416,
+      "roc_auc": 0.7571177036291271,
+      "brier_skill": 0.04761151677715625
+    },
+    "LightGBM regression on log(points) + embeddings": {
+      "precision_at_10_per_day": 0.2740740740740741,
+      "lift_at_10": 6.273138489690845,
+      "recall_at_30_per_day": 0.14091056350116424,
+      "spearman_daily": 0.3940677551564409,
+      "pr_auc": 0.13426348841090538,
+      "roc_auc": 0.7430122830308148
+    },
+    "LightGBM lambdarank per day + embeddings": {
+      "precision_at_10_per_day": 0.25925925925925924,
+      "lift_at_10": 5.934049922680528,
+      "recall_at_30_per_day": 0.13003613237742376,
+      "spearman_daily": 0.23269248950342847,
+      "pr_auc": 0.12597166709709445,
+      "roc_auc": 0.7308939256035716
+    },
+    "blend (classifier + regression + ranker)": {
+      "precision_at_10_per_day": 0.2888888888888889,
+      "lift_at_10": 6.612227056701162,
+      "recall_at_30_per_day": 0.14555251047528014,
+      "spearman_daily": 0.30501996425362027,
+      "pr_auc": 0.1397177796759378,
+      "roc_auc": 0.7587553390828918,
+      "brier_skill": -6.340896890907242
+    },
+    "blend (LightGBM + TF-IDF logistic)": {
+      "precision_at_10_per_day": 0.26666666666666666,
+      "lift_at_10": 6.1035942061856865,
+      "recall_at_30_per_day": 0.1468297803485202,
+      "spearman_daily": 0.2149967089093996,
+      "pr_auc": 0.13608239131343808,
+      "roc_auc": 0.7563473651935919,
+      "brier_skill": -6.434781872591752
+    }
+  },
+  "best": "LightGBM: metadata + history + MiniLM title embedding",
+  "diff_vs_team_model_ci95": {
+    "dummy: base rate": [
+      -0.07535136008898001,
+      -0.054386709410447695
+    ],
+    "metadata only (logistic)": [
+      -0.044271810770349314,
+      -0.02627409099177606
+    ],
+    "title only (TF-IDF logistic)": [
+      -0.023297223228191173,
+      -0.010514964199696457
+    ],
+    "+ author, domain, URL history": [
+      0.010272072322173165,
+      0.0303974413342974
+    ],
+    "LightGBM: metadata + history + MiniLM title embedding": [
+      0.017992222978383647,
+      0.04853729705763168
+    ],
+    "LightGBM regression on log(points) + embeddings": [
+      0.012288026117812987,
+      0.04196802263584167
+    ],
+    "LightGBM lambdarank per day + embeddings": [
+      0.003872788365096715,
+      0.035440213264138945
+    ],
+    "blend (classifier + regression + ranker)": [
+      0.01699858802299867,
+      0.04832225109181599
+    ],
+    "blend (LightGBM + TF-IDF logistic)": [
+      0.01793193487326384,
+      0.041937731599433356
+    ]
+  },
+  "shuffled_target": {
+    "precision_at_10_per_day": 0.04444444444444445,
+    "lift_at_10": 1.017265701030948,
+    "recall_at_30_per_day": 0.026591778324425365,
+    "spearman_daily": -0.024357952452919447,
+    "pr_auc": 0.04197868134424064,
+    "roc_auc": 0.4902061525301343,
+    "brier_skill": -0.0010765517958435389
+  },
+  "gbm_regression_rounds": 2340,
+  "ranker_rounds": 266,
+  "importance": {
+    "domain_rate": 79239.0,
+    "author_rate": 51134.0,
+    "caps": 41440.0,
+    "chars": 16341.0,
+    "domain_n": 10377.0,
+    "author_n": 9775.0,
+    "has_url": 9291.0,
+    "show": 7543.0,
+    "kw_politics": 7170.0,
+    "words": 5808.0,
+    "kw_number": 4875.0,
+    "hour_sin": 4781.0,
+    "kw_old": 4669.0,
+    "event_max_sim_24h": 4617.0,
+    "weekday": 4373.0
+  },
+  "peak_ram_gb": 4.683750152587891,
+  "total_seconds": 4519.330770447996,
+  "data": {
+    "version": "v1",
+    "settings_from": "reports/engine1_v1.json"
+  }
+}

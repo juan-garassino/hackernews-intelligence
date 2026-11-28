@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+.env*
+# data: downloaded by get_data.py, never committed (Misviz images are not ours: academic use only)
+data/*
+!data/curation/
+data/curation/pages/
+starter/data/
+# trained models and large intermediate files (rebuilt by the scripts)
+models/
+reports/*.parquet
+reports/*.joblib
+reports/*.npy
+reports/ladder_test.json
+reports/ladder_v1_rerun.json

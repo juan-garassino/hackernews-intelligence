@@ -1,0 +1,902 @@
+{
+ "v1": {
+  "dummy: base rate": {
+   "test": {
+    "precision_at_10_per_day": 0.03333333333333334,
+    "lift_at_10": 0.762949275773211,
+    "spearman_daily": NaN,
+    "pr_auc": 0.04292001600407377
+   }
+  },
+  "metadata only (logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.11481481481481483,
+    "lift_at_10": 2.6279363943299487,
+    "spearman_daily": 0.0760885217808012,
+    "pr_auc": 0.07198590156970988
+   }
+  },
+  "title only (TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.14814814814814814,
+    "lift_at_10": 3.390885670103159,
+    "spearman_daily": 0.201039069230713,
+    "pr_auc": 0.08971356204415956
+   }
+  },
+  "title + metadata (team's model)": {
+   "test": {
+    "precision_at_10_per_day": 0.19629629629629625,
+    "lift_at_10": 4.492923512886685,
+    "spearman_daily": 0.1747706683457507,
+    "pr_auc": 0.10632320123818265
+   }
+  },
+  "+ author, domain, URL history": {
+   "test": {
+    "precision_at_10_per_day": 0.2185185185185185,
+    "lift_at_10": 5.00155636340216,
+    "spearman_daily": 0.19609017577716953,
+    "pr_auc": 0.12668280878831506
+   }
+  },
+  "LightGBM: metadata + history + MiniLM title embedding": {
+   "test": {
+    "precision_at_10_per_day": 0.2962962962962963,
+    "lift_at_10": 6.781771340206318,
+    "spearman_daily": 0.22304052812493821,
+    "pr_auc": 0.14082185861516905
+   }
+  },
+  "LightGBM regression on log(points) + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.2555555555555556,
+    "lift_at_10": 5.849277780927951,
+    "spearman_daily": 0.3922872245051741,
+    "pr_auc": 0.1333473662145287
+   }
+  },
+  "LightGBM lambdarank per day + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.2518518518518519,
+    "lift_at_10": 5.764505639175372,
+    "spearman_daily": 0.22509873570366545,
+    "pr_auc": 0.1273892340531017
+   }
+  },
+  "blend (classifier + regression + ranker)": {
+   "test": {
+    "precision_at_10_per_day": 0.288888888888889,
+    "lift_at_10": 6.612227056701163,
+    "spearman_daily": 0.3001006537341941,
+    "pr_auc": 0.139367778168847
+   }
+  },
+  "blend (LightGBM + TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.27037037037037037,
+    "lift_at_10": 6.188366347938266,
+    "spearman_daily": 0.21355803611345217,
+    "pr_auc": 0.1368538214019401
+   }
+  },
+  "blend: LightGBM + DistilBERT title (50/50 rank)": {
+   "test": {
+    "precision_at_10_per_day": 0.2925925925925926,
+    "lift_at_10": 6.6969991984537405,
+    "spearman_daily": 0.3525413617761431,
+    "pr_auc": 0.15366112945304333
+   }
+  }
+ },
+ "v2": {
+  "dummy: base rate": {
+   "test": {
+    "precision_at_10_per_day": 0.03333333333333334,
+    "lift_at_10": 0.762949275773211,
+    "spearman_daily": NaN,
+    "pr_auc": 0.04292001600407377
+   }
+  },
+  "metadata only (logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.11111111111111113,
+    "lift_at_10": 2.54316425257737,
+    "spearman_daily": 0.07548427487090696,
+    "pr_auc": 0.0715731240682139
+   }
+  },
+  "title only (TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.14444444444444446,
+    "lift_at_10": 3.306113528350581,
+    "spearman_daily": 0.20858995682834,
+    "pr_auc": 0.09017263822058005
+   }
+  },
+  "title + metadata (team's model)": {
+   "test": {
+    "precision_at_10_per_day": 0.18888888888888886,
+    "lift_at_10": 4.323379229381527,
+    "spearman_daily": 0.17671924613674467,
+    "pr_auc": 0.10699145155157216
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.007012345679012349,
+     "ci95": [
+      -0.025925925925925936,
+      0.014814814814814767
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": 0.0005688591459058508,
+     "ci95": [
+      -0.0018663438582011737,
+      0.0032583442619501563
+     ],
+     "beats": false
+    }
+   }
+  },
+  "+ author, domain, URL history": {
+   "test": {
+    "precision_at_10_per_day": 0.23333333333333336,
+    "lift_at_10": 5.340644930412477,
+    "spearman_daily": 0.1989367182222381,
+    "pr_auc": 0.12667408666837987
+   }
+  },
+  "LightGBM: metadata + history + MiniLM title embedding": {
+   "test": {
+    "precision_at_10_per_day": 0.2925925925925926,
+    "lift_at_10": 6.6969991984537405,
+    "spearman_daily": 0.22622644990713614,
+    "pr_auc": 0.13499304982505736
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.0027654320987654402,
+     "ci95": [
+      -0.04444444444444448,
+      0.03703703703703701
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0058690209000697696,
+     "ci95": [
+      -0.009863809643871268,
+      -0.0018074450009832994
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM regression on log(points) + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.27037037037037037,
+    "lift_at_10": 6.188366347938266,
+    "spearman_daily": 0.38595081645313917,
+    "pr_auc": 0.1301934985536186
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.0158641975308642,
+     "ci95": [
+      -0.024166666666666614,
+      0.05185185185185187
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.003151415242523287,
+     "ci95": [
+      -0.008291469209020874,
+      0.000870834986486843
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM lambdarank per day + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.25925925925925924,
+    "lift_at_10": 5.934049922680528,
+    "spearman_daily": 0.22747882489425494,
+    "pr_auc": 0.12330009227166162
+   }
+  },
+  "blend (classifier + regression + ranker)": {
+   "test": {
+    "precision_at_10_per_day": 0.28148148148148144,
+    "lift_at_10": 6.442682773196002,
+    "spearman_daily": 0.29977060660147214,
+    "pr_auc": 0.13519721350805755
+   }
+  },
+  "blend (LightGBM + TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.27037037037037037,
+    "lift_at_10": 6.188366347938266,
+    "spearman_daily": 0.21693375542128396,
+    "pr_auc": 0.1336518512317422
+   }
+  },
+  "blend: LightGBM + DistilBERT title (50/50 rank)": {
+   "test": {
+    "precision_at_10_per_day": 0.26666666666666666,
+    "lift_at_10": 6.1035942061856865,
+    "spearman_daily": 0.35329968230271963,
+    "pr_auc": 0.15076554573796677
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.02441975308641976,
+     "ci95": [
+      -0.048148148148148245,
+      0.0
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.00289958454366035,
+     "ci95": [
+      -0.005603844082115861,
+      0.00010136195130261103
+     ],
+     "beats": false
+    }
+   }
+  }
+ },
+ "v3": {
+  "dummy: base rate": {
+   "test": {
+    "precision_at_10_per_day": 0.03333333333333334,
+    "lift_at_10": 0.762949275773211,
+    "spearman_daily": NaN,
+    "pr_auc": 0.04292001600407377
+   }
+  },
+  "metadata only (logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.11481481481481483,
+    "lift_at_10": 2.6279363943299487,
+    "spearman_daily": 0.08575094595759687,
+    "pr_auc": 0.07185802398386525
+   }
+  },
+  "title only (TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.14444444444444446,
+    "lift_at_10": 3.306113528350581,
+    "spearman_daily": 0.22238724492868125,
+    "pr_auc": 0.08582540231298784
+   }
+  },
+  "title + metadata (team's model)": {
+   "test": {
+    "precision_at_10_per_day": 0.1962962962962963,
+    "lift_at_10": 4.492923512886686,
+    "spearman_daily": 0.18689698068170432,
+    "pr_auc": 0.10260612077300856
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.0005555555555555528,
+     "ci95": [
+      -0.038981481481481506,
+      0.03703703703703706
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.003909567874536924,
+     "ci95": [
+      -0.00845259521900663,
+      0.000706708066684997
+     ],
+     "beats": false
+    }
+   }
+  },
+  "+ author, domain, URL history": {
+   "test": {
+    "precision_at_10_per_day": 0.24074074074074073,
+    "lift_at_10": 5.510189213917633,
+    "spearman_daily": 0.21720864130578987,
+    "pr_auc": 0.12459985117243061
+   }
+  },
+  "LightGBM: metadata + history + MiniLM title embedding": {
+   "test": {
+    "precision_at_10_per_day": 0.2777777777777778,
+    "lift_at_10": 6.357910631443424,
+    "spearman_daily": 0.2442129993235144,
+    "pr_auc": 0.13367832786523165
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.017641975308641984,
+     "ci95": [
+      -0.0649074074074074,
+      0.029629629629629617
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0071403127332384415,
+     "ci95": [
+      -0.011328590449200789,
+      -0.003317027725455476
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM regression on log(points) + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.2740740740740741,
+    "lift_at_10": 6.273138489690845,
+    "spearman_daily": 0.38404774623698335,
+    "pr_auc": 0.12730793950634953
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.01885185185185186,
+     "ci95": [
+      -0.007407407407407418,
+      0.05009259259259252
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.005931746588091748,
+     "ci95": [
+      -0.01131004916642193,
+      -0.00103912568507641
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM lambdarank per day + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.2777777777777778,
+    "lift_at_10": 6.357910631443424,
+    "spearman_daily": 0.25224535340162074,
+    "pr_auc": 0.11948945769704261
+   }
+  },
+  "blend (classifier + regression + ranker)": {
+   "test": {
+    "precision_at_10_per_day": 0.2740740740740741,
+    "lift_at_10": 6.273138489690845,
+    "spearman_daily": 0.3146153045336862,
+    "pr_auc": 0.13230834842229858
+   }
+  },
+  "blend (LightGBM + TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.26666666666666666,
+    "lift_at_10": 6.1035942061856865,
+    "spearman_daily": 0.2362594668556398,
+    "pr_auc": 0.1321581543584894
+   }
+  },
+  "blend: LightGBM + DistilBERT title (50/50 rank)": {
+   "test": {
+    "precision_at_10_per_day": 0.2888888888888889,
+    "lift_at_10": 6.612227056701162,
+    "spearman_daily": 0.3607827753430313,
+    "pr_auc": 0.1502342598512821
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.003876543209876534,
+     "ci95": [
+      -0.02962962962962959,
+      0.020462962962962863
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0034246148033484297,
+     "ci95": [
+      -0.007284017546854769,
+      2.1135519020331183e-05
+     ],
+     "beats": false
+    }
+   }
+  }
+ },
+ "v4": {
+  "dummy: base rate": {
+   "test": {
+    "precision_at_10_per_day": 0.03333333333333334,
+    "lift_at_10": 0.762949275773211,
+    "spearman_daily": NaN,
+    "pr_auc": 0.04292001600407377
+   }
+  },
+  "metadata only (logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.11481481481481483,
+    "lift_at_10": 2.6279363943299487,
+    "spearman_daily": 0.07373149351682422,
+    "pr_auc": 0.07161113411924351
+   }
+  },
+  "title only (TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.15185185185185185,
+    "lift_at_10": 3.475657811855738,
+    "spearman_daily": 0.2059957044305002,
+    "pr_auc": 0.08978822125043442
+   }
+  },
+  "title + metadata (team's model)": {
+   "test": {
+    "precision_at_10_per_day": 0.2037037037037037,
+    "lift_at_10": 4.6624677963918435,
+    "spearman_daily": 0.174249104612702,
+    "pr_auc": 0.10653688611389447
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.008246913580246922,
+     "ci95": [
+      -0.02222222222222217,
+      0.040740740740740716
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": 0.00012716508326581042,
+     "ci95": [
+      -0.0025028939411016193,
+      0.0029440090410043415
+     ],
+     "beats": false
+    }
+   }
+  },
+  "+ author, domain, URL history": {
+   "test": {
+    "precision_at_10_per_day": 0.22592592592592595,
+    "lift_at_10": 5.171100646907319,
+    "spearman_daily": 0.1950285397108136,
+    "pr_auc": 0.12618693521803398
+   }
+  },
+  "LightGBM: metadata + history + MiniLM title embedding": {
+   "test": {
+    "precision_at_10_per_day": 0.2777777777777778,
+    "lift_at_10": 6.357910631443424,
+    "spearman_daily": 0.21647653695907568,
+    "pr_auc": 0.13550507754059635
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.018209876543209883,
+     "ci95": [
+      -0.05185185185185183,
+      0.014814814814814836
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.005130582592006139,
+     "ci95": [
+      -0.010299740268270513,
+      -0.0006696675432523848
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM regression on log(points) + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.262962962962963,
+    "lift_at_10": 6.018822064433109,
+    "spearman_daily": 0.3832361285172948,
+    "pr_auc": 0.12964288673059543
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.0075802469135802545,
+     "ci95": [
+      -0.022222222222222213,
+      0.037037037037037035
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0036107848717975197,
+     "ci95": [
+      -0.00788725995588218,
+      0.0007877719736185816
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM lambdarank per day + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.2518518518518518,
+    "lift_at_10": 5.76450563917537,
+    "spearman_daily": 0.21949511618441217,
+    "pr_auc": 0.12185848534010443
+   }
+  },
+  "blend (classifier + regression + ranker)": {
+   "test": {
+    "precision_at_10_per_day": 0.262962962962963,
+    "lift_at_10": 6.018822064433109,
+    "spearman_daily": 0.2929872717305163,
+    "pr_auc": 0.1346419427340679
+   }
+  },
+  "blend (LightGBM + TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.2666666666666667,
+    "lift_at_10": 6.103594206185688,
+    "spearman_daily": 0.21094729476401372,
+    "pr_auc": 0.13360133962166876
+   }
+  },
+  "blend: LightGBM + DistilBERT title (50/50 rank)": {
+   "test": {
+    "precision_at_10_per_day": 0.28888888888888886,
+    "lift_at_10": 6.61222705670116,
+    "spearman_daily": 0.3487477442727553,
+    "pr_auc": 0.15211683438626133
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.0019259259259259305,
+     "ci95": [
+      -0.029629629629629617,
+      0.022222222222222213
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0014987747540645365,
+     "ci95": [
+      -0.004226098447860155,
+      0.0010947028894243917
+     ],
+     "beats": false
+    }
+   }
+  }
+ },
+ "v1_llmfeat": {
+  "dummy: base rate": {
+   "test": {
+    "precision_at_10_per_day": 0.03333333333333334,
+    "lift_at_10": 0.762949275773211,
+    "spearman_daily": NaN,
+    "pr_auc": 0.04292001600407377
+   }
+  },
+  "metadata only (logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.11481481481481483,
+    "lift_at_10": 2.6279363943299487,
+    "spearman_daily": 0.0760885217808012,
+    "pr_auc": 0.07198590156970988
+   }
+  },
+  "title only (TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.14814814814814814,
+    "lift_at_10": 3.390885670103159,
+    "spearman_daily": 0.201039069230713,
+    "pr_auc": 0.08971356204415956
+   }
+  },
+  "title + metadata (team's model)": {
+   "test": {
+    "precision_at_10_per_day": 0.19629629629629625,
+    "lift_at_10": 4.492923512886685,
+    "spearman_daily": 0.1747706683457507,
+    "pr_auc": 0.10632320123818265
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "beats": false
+    }
+   }
+  },
+  "+ author, domain, URL history": {
+   "test": {
+    "precision_at_10_per_day": 0.2185185185185185,
+    "lift_at_10": 5.00155636340216,
+    "spearman_daily": 0.19609017577716953,
+    "pr_auc": 0.12668280878831506
+   }
+  },
+  "LightGBM: metadata + history + MiniLM title embedding": {
+   "test": {
+    "precision_at_10_per_day": 0.2962962962962963,
+    "lift_at_10": 6.781771340206318,
+    "spearman_daily": 0.23162261235988268,
+    "pr_auc": 0.1427665799610777
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.0004691358024691336,
+     "ci95": [
+      -0.025925925925925908,
+      0.029629629629629617
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": 0.001980875284292248,
+     "ci95": [
+      -0.002267324413479486,
+      0.007024387963934821
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM regression on log(points) + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.26666666666666666,
+    "lift_at_10": 6.1035942061856865,
+    "spearman_daily": 0.39350308464662526,
+    "pr_auc": 0.13251841206900355
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.01162962962962963,
+     "ci95": [
+      -0.011111111111111127,
+      0.040740740740740744
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0009429488347672931,
+     "ci95": [
+      -0.005179161133339048,
+      0.003195278571894799
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM lambdarank per day + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.28888888888888886,
+    "lift_at_10": 6.61222705670116,
+    "spearman_daily": 0.23539780516682834,
+    "pr_auc": 0.12315602703635024
+   }
+  },
+  "blend (classifier + regression + ranker)": {
+   "test": {
+    "precision_at_10_per_day": 0.26666666666666666,
+    "lift_at_10": 6.1035942061856865,
+    "spearman_daily": 0.3055605643738148,
+    "pr_auc": 0.1387468847584171
+   }
+  },
+  "blend (LightGBM + TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.2851851851851852,
+    "lift_at_10": 6.527454914948582,
+    "spearman_daily": 0.216590887371807,
+    "pr_auc": 0.1364426567824577
+   }
+  },
+  "blend: LightGBM + DistilBERT title (50/50 rank)": {
+   "test": {
+    "precision_at_10_per_day": 0.2851851851851852,
+    "lift_at_10": 6.527454914948582,
+    "spearman_daily": 0.35666418092495933,
+    "pr_auc": 0.153730523257182
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.00625925925925926,
+     "ci95": [
+      -0.044444444444444356,
+      0.033333333333333326
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -3.591227841518311e-05,
+     "ci95": [
+      -0.002852633856108978,
+      0.0028427916990814623
+     ],
+     "beats": false
+    }
+   }
+  }
+ },
+ "v4_llmfeat": {
+  "dummy: base rate": {
+   "test": {
+    "precision_at_10_per_day": 0.03333333333333334,
+    "lift_at_10": 0.762949275773211,
+    "spearman_daily": NaN,
+    "pr_auc": 0.04292001600407377
+   }
+  },
+  "metadata only (logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.11481481481481483,
+    "lift_at_10": 2.6279363943299487,
+    "spearman_daily": 0.07373149351682422,
+    "pr_auc": 0.07161113411924351
+   }
+  },
+  "title only (TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.15185185185185185,
+    "lift_at_10": 3.475657811855738,
+    "spearman_daily": 0.2059957044305002,
+    "pr_auc": 0.08978822125043442
+   }
+  },
+  "title + metadata (team's model)": {
+   "test": {
+    "precision_at_10_per_day": 0.2037037037037037,
+    "lift_at_10": 4.6624677963918435,
+    "spearman_daily": 0.174249104612702,
+    "pr_auc": 0.10653688611389447
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.008246913580246922,
+     "ci95": [
+      -0.02222222222222217,
+      0.040740740740740716
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": 0.00012716508326581042,
+     "ci95": [
+      -0.0025028939411016193,
+      0.0029440090410043415
+     ],
+     "beats": false
+    }
+   }
+  },
+  "+ author, domain, URL history": {
+   "test": {
+    "precision_at_10_per_day": 0.22592592592592595,
+    "lift_at_10": 5.171100646907319,
+    "spearman_daily": 0.1950285397108136,
+    "pr_auc": 0.12618693521803398
+   }
+  },
+  "LightGBM: metadata + history + MiniLM title embedding": {
+   "test": {
+    "precision_at_10_per_day": 0.27407407407407414,
+    "lift_at_10": 6.273138489690846,
+    "spearman_daily": 0.22826465978013544,
+    "pr_auc": 0.1353086352829921
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.02201234567901235,
+     "ci95": [
+      -0.06296296296296293,
+      0.01481481481481478
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.005251493394395165,
+     "ci95": [
+      -0.010018238471438786,
+      -0.00042536766491400163
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM regression on log(points) + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.2814814814814815,
+    "lift_at_10": 6.442682773196004,
+    "spearman_daily": 0.38721048223596993,
+    "pr_auc": 0.13033648542528534
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": 0.02720987654320987,
+     "ci95": [
+      -0.01481481481481478,
+      0.06666666666666671
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0027112021346015294,
+     "ci95": [
+      -0.008557403087497716,
+      0.0029908242445938196
+     ],
+     "beats": false
+    }
+   }
+  },
+  "LightGBM lambdarank per day + embeddings": {
+   "test": {
+    "precision_at_10_per_day": 0.25925925925925924,
+    "lift_at_10": 5.934049922680528,
+    "spearman_daily": 0.2252428734778921,
+    "pr_auc": 0.12517108838345437
+   }
+  },
+  "blend (classifier + regression + ranker)": {
+   "test": {
+    "precision_at_10_per_day": 0.262962962962963,
+    "lift_at_10": 6.018822064433109,
+    "spearman_daily": 0.299143327079003,
+    "pr_auc": 0.1361298924765437
+   }
+  },
+  "blend (LightGBM + TF-IDF logistic)": {
+   "test": {
+    "precision_at_10_per_day": 0.262962962962963,
+    "lift_at_10": 6.018822064433109,
+    "spearman_daily": 0.21508102971197718,
+    "pr_auc": 0.13397070929480576
+   }
+  },
+  "blend: LightGBM + DistilBERT title (50/50 rank)": {
+   "test": {
+    "precision_at_10_per_day": 0.2851851851851852,
+    "lift_at_10": 6.527454914948582,
+    "spearman_daily": 0.35455588025713597,
+    "pr_auc": 0.1524308904223878
+   },
+   "vs_v1": {
+    "precision_at_10_per_day": {
+     "diff": -0.006530864197530863,
+     "ci95": [
+      -0.03898148148148148,
+      0.025925925925925963
+     ],
+     "beats": false
+    },
+    "pr_auc": {
+     "diff": -0.0011240528213781866,
+     "ci95": [
+      -0.00485426334837004,
+      0.002479464147495088
+     ],
+     "beats": false
+    }
+   }
+  }
+ }
+}

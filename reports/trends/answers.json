@@ -1,0 +1,2509 @@
+{
+  "summary": {
+    "asof": "2026-11-19",
+    "viral_posts_14d": 610,
+    "posts_14d": 14488,
+    "k": 20,
+    "stability_ari": {
+      "20": 0.613523850459051,
+      "30": 0.522747433604804,
+      "40": 0.5804121189638904
+    },
+    "rag": {
+      "cited": 13.5,
+      "cited_valid": 12.875,
+      "bullets": 5.625,
+      "bullets_with_citation": 5.625,
+      "posts_used": 12.625,
+      "relevance_of_cited": 0.3138916436582804,
+      "citation_precision": 0.9599924585218702,
+      "citations_total": 108,
+      "citations_invalid": 5
+    },
+    "random": {
+      "cited": 8.75,
+      "cited_valid": 8.75,
+      "bullets": 5.875,
+      "bullets_with_citation": 5.0,
+      "posts_used": 8.25,
+      "relevance_of_cited": 0.14815771533176303,
+      "citation_precision": 1.0,
+      "citations_total": 70,
+      "citations_invalid": 0
+    }
+  },
+  "results": [
+    {
+      "question": "What are the main themes of the last two weeks?",
+      "retrieved": [
+        {
+          "id": 50471874,
+          "title": "'Grey Rocking': The Life-Improving Power of Being Really, Really Boring (2021)",
+          "points": 169,
+          "domain": "esquire.com",
+          "similarity": 0.35899999737739563
+        },
+        {
+          "id": 50417407,
+          "title": "Ask HN: What are you working on? (November 2026)",
+          "points": 309,
+          "domain": "",
+          "similarity": 0.3059999942779541
+        },
+        {
+          "id": 50425303,
+          "title": "Children of Men: The future is a mirror for the present",
+          "points": 196,
+          "domain": "reactormag.com",
+          "similarity": 0.29499998688697815
+        },
+        {
+          "id": 50442225,
+          "title": "Announcing .NET 11",
+          "points": 240,
+          "domain": "devblogs.microsoft.com",
+          "similarity": 0.27399998903274536
+        },
+        {
+          "id": 50443587,
+          "title": "Life on Claude Nine",
+          "points": 138,
+          "domain": "babuschk.in",
+          "similarity": 0.2680000066757202
+        },
+        {
+          "id": 50491830,
+          "title": "What happened to 3Com?",
+          "points": 202,
+          "domain": "dfarq.homeip.net",
+          "similarity": 0.26499998569488525
+        },
+        {
+          "id": 50406319,
+          "title": "Five memorable books about programming (2008)",
+          "points": 148,
+          "domain": "prog21.dadgum.com",
+          "similarity": 0.25999999046325684
+        },
+        {
+          "id": 50493904,
+          "title": "Monkey Island: all 13 versions side by side",
+          "points": 509,
+          "domain": "monkeyisland.pages.dev",
+          "similarity": 0.25999999046325684
+        },
+        {
+          "id": 50560822,
+          "title": "Everything you need to survive and rebuild society",
+          "points": 433,
+          "domain": "lastbook.org",
+          "similarity": 0.25999999046325684
+        },
+        {
+          "id": 50428907,
+          "title": "Show HN: Every satellite that passed over any place this week, and its photos",
+          "points": 503,
+          "domain": "watched.earth",
+          "similarity": 0.2590000033378601
+        },
+        {
+          "id": 50491097,
+          "title": "Claude Meetings",
+          "points": 113,
+          "domain": "claude.com",
+          "similarity": 0.2540000081062317
+        },
+        {
+          "id": 50429906,
+          "title": "Claude Fable 5.2 and Mythos 5.2",
+          "points": 1000,
+          "domain": "anthropic.com",
+          "similarity": 0.25200000405311584
+        },
+        {
+          "id": 50429068,
+          "title": "Claude Fable 5.2 and Mythos 5.2",
+          "points": 926,
+          "domain": "anthropic.com",
+          "similarity": 0.25200000405311584
+        },
+        {
+          "id": 50427107,
+          "title": "Why I wrote the BEAM book (2025)",
+          "points": 212,
+          "domain": "happihacking.com",
+          "similarity": 0.25099998712539673
+        },
+        {
+          "id": 50424157,
+          "title": "What is malloc doing, anyway?",
+          "points": 260,
+          "domain": "benmandrew.com",
+          "similarity": 0.25
+        },
+        {
+          "id": 50562754,
+          "title": "Anthropic\u2019s Nasdaq debut",
+          "points": 1147,
+          "domain": "reuters.com",
+          "similarity": 0.24199999868869781
+        },
+        {
+          "id": 50504373,
+          "title": "A Perfect SimCity",
+          "points": 235,
+          "domain": "jeffquast.com",
+          "similarity": 0.23800000548362732
+        },
+        {
+          "id": 50497892,
+          "title": "PyPI's redesigned project pages with clearer security signals are now live",
+          "points": 280,
+          "domain": "blog.pypi.org",
+          "similarity": 0.2370000034570694
+        },
+        {
+          "id": 50482379,
+          "title": "Doomsday: Friday, 13 November, A.D. 2026 (1960)",
+          "points": 506,
+          "domain": "science.org",
+          "similarity": 0.23499999940395355
+        },
+        {
+          "id": 50422069,
+          "title": "Is Opus 5.5 nerfed? Thinking patterns changed on November 3",
+          "points": 827,
+          "domain": "twitter.com",
+          "similarity": 0.2280000001192093
+        },
+        {
+          "id": 50393105,
+          "title": "Ask HN: What in the world is taking Ubuntu so long?",
+          "points": 219,
+          "domain": "",
+          "similarity": 0.2280000001192093
+        },
+        {
+          "id": 50410107,
+          "title": "Goodbye Claude, hello Pi",
+          "points": 833,
+          "domain": "caleb.software",
+          "similarity": 0.22699999809265137
+        },
+        {
+          "id": 50512235,
+          "title": "What's Next for Nvidia?",
+          "points": 486,
+          "domain": "steveblank.com",
+          "similarity": 0.22699999809265137
+        },
+        {
+          "id": 50538994,
+          "title": "Quad9's withdrawal from France: A canary in the coal mine",
+          "points": 917,
+          "domain": "blog.cloudflare.com",
+          "similarity": 0.2240000069141388
+        },
+        {
+          "id": 50395183,
+          "title": "Notes on San Marino",
+          "points": 161,
+          "domain": "mattlakeman.org",
+          "similarity": 0.2199999988079071
+        },
+        {
+          "id": 50422168,
+          "title": "Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation",
+          "points": 181,
+          "domain": "arxiv.org",
+          "similarity": 0.21899999678134918
+        },
+        {
+          "id": 50557870,
+          "title": "What's New in PHP 8.6",
+          "points": 294,
+          "domain": "php.net",
+          "similarity": 0.21699999272823334
+        },
+        {
+          "id": 50457939,
+          "title": "Why are we still working this hard?",
+          "points": 247,
+          "domain": "wilsoniumite.com",
+          "similarity": 0.2160000056028366
+        },
+        {
+          "id": 50488769,
+          "title": "No AI Slop: A Manifesto",
+          "points": 238,
+          "domain": "slopmanifesto.com",
+          "similarity": 0.21299999952316284
+        },
+        {
+          "id": 50457230,
+          "title": "Show HN: I recreated Papers Please but you're deciding which YC startups to fund",
+          "points": 250,
+          "domain": "termsheetplease.com",
+          "similarity": 0.2029999941587448
+        },
+        {
+          "id": 50467297,
+          "title": "Our software engineering interviews are changing a little",
+          "points": 270,
+          "domain": "blog.janestreet.com",
+          "similarity": 0.20100000500679016
+        },
+        {
+          "id": 50509308,
+          "title": "A short explainer on how El Ni\u00f1o works [video]",
+          "points": 302,
+          "domain": "youtube.com",
+          "similarity": 0.1979999989271164
+        },
+        {
+          "id": 50428724,
+          "title": "Going back two years on Hacker News is like entering another, better universe",
+          "points": 351,
+          "domain": "news.ycombinator.com",
+          "similarity": 0.19499999284744263
+        },
+        {
+          "id": 50446246,
+          "title": "Six Math Essentials",
+          "points": 342,
+          "domain": "teorth.github.io",
+          "similarity": 0.19200000166893005
+        },
+        {
+          "id": 50559749,
+          "title": "Show HN: Foolscap \u2013 a writing app that reads your book and never writes for you",
+          "points": 133,
+          "domain": "foolscap.works",
+          "similarity": 0.1899999976158142
+        },
+        {
+          "id": 50561515,
+          "title": "Show HN: Cornhole News \u2013 A Hacker News inspired site for news across the Midwest",
+          "points": 238,
+          "domain": "cornholenews.news",
+          "similarity": 0.1889999955892563
+        },
+        {
+          "id": 50439284,
+          "title": "What's new in the .NET 11 runtime",
+          "points": 256,
+          "domain": "learn.microsoft.com",
+          "similarity": 0.18799999356269836
+        },
+        {
+          "id": 50397102,
+          "title": "Democrats launching congressional investigations into SpaceXAI, META and Apple",
+          "points": 148,
+          "domain": "washingtonpost.com",
+          "similarity": 0.1860000044107437
+        },
+        {
+          "id": 50389923,
+          "title": "The Reconstruction of Torn Documents",
+          "points": 105,
+          "domain": "bundesarchiv.de",
+          "similarity": 0.1850000023841858
+        },
+        {
+          "id": 50496976,
+          "title": "KDE: The documentary [video]",
+          "points": 584,
+          "domain": "tube.kockatoo.org",
+          "similarity": 0.18000000715255737
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- **AI and Large\u2011Language\u2011Model news** \u2013 major updates from Anthropic (Claude\u202fFable\u202f5.2 & Mythos\u202f5.2), the \u201cNo AI Slop\u201d manifesto, the departure from Claude and the launch of Pi, plus Anthropic\u2019s Nasdaq debut and related commentary on AI meetings.\u202f[50429906,\u202f50429068,\u202f50491097,\u202f50410107,\u202f50562754,\u202f50488769]  \n\n- **.NET and other platform releases** \u2013 Microsoft\u2019s announcement of .NET\u202f11 and details on the new runtime, alongside the PHP\u202f8.6 release and PyPI\u2019s redesign with security signals.\u202f[50442225,\u202f50439284,\u202f50557870,\u202f50497892]  \n\n- **Security, infrastructure and internet resilience** \u2013 Quad9\u2019s pull\u2011out from France as a warning sign, the satellite\u2011tracking Show\u202fHN project, and discussions about why we keep working hard on these systems.\u202f[50428907,\u202f50538994,\u202f50457939]  \n\n- **Practical survival and prep content** \u2013 a comprehensive guide to surviving and rebuilding society, plus a \u201cGrey Rocking\u201d lifestyle piece that ties into self\u2011preservation strategies.\u202f[50560822,\u202f50471874]  \n\n- **Programming knowledge and tooling** \u2013 curated lists of memorable programming books, a deep dive into what `malloc` does, updates to software\u2011engineering interview processes, and a new writing\u2011app that automates parts of the authoring workflow.\u202f[50406319,\u202f50424157,\u202f50467297,\u202f50559749]  \n\n- **Science, space and climate** \u2013 explanations of El\u202fNi\u00f1o, a documentary on KDE, and a look at the future through \u201cChildren of Men\u201d as a mirror for present concerns.\u202f[50509308,\u202f50496976,\u202f50425303]",
+      "check": {
+        "cited": 22,
+        "cited_valid": 22,
+        "citation_precision": 1.0,
+        "bullets": 6,
+        "bullets_with_citation": 6,
+        "posts_used": 22,
+        "relevance_of_cited": 0.23848463594913483
+      },
+      "baseline_random_posts": {
+        "answer": "- **Security incidents and data leaks** \u2013 several high\u2011profile breaches were discussed, from Visa, Mastercard and JPMorgan customer data being exposed to the Optimizely compromise that served malware on Zoom and GitLab, plus a universal XSS flaw in uBlock Origin.\u202f[50568082, 50524767, 50513160]  \n- **AI, machine learning and safety concerns** \u2013 new research on JEPA world models, deep dives into positional embeddings in modern LLMs, and a public challenge to Anthropic\u2019s safety claims highlight ongoing AI development and governance debates.\u202f[50487185, 50506376, 50548485]  \n- **Open\u2011source tools and developer infrastructure** \u2013 releases and showcases such as KetchUp (Rust/WebGPU SketchUp alternative), Process Explorer for macOS, Nvidia\u2019s Kubernetes Engine, and .NET\u202f11 illustrate the vibrant OSS ecosystem and evolving dev tooling.\u202f[50418176, 50433216, 50387738, 50442225]  \n- **Gaming and interactive projects** \u2013 community\u2011built games and visualizations, from an isometric pixel\u2011art map of the Bay Area to browser\u2011based Need for Speed Underground\u202f2, multiplayer tank demos using OpenStreetMap, and indie titles like Mouse Party and Type Fighter\u202f2.\u202f[50487228, 50403052, 50389420, 50497872, 50544821]  \n- **Space, physics and tech policy** \u2013 discussions range from the effects of a nuclear detonation in low Earth orbit and Starship Flight\u202f15 plans to a physics\u2011focused \u201cChemistry is Actually Geometry\u201d piece, alongside policy\u2011related posts about Israel vs. Wikipedia and Google\u2019s AI\u2011free school search restrictions.\u202f[50537120, 50416471, 50522643, 50537441, 50484960]  \n- **Privacy and corporate data practices** \u2013 analyses of how tech firms are redefining privacy, the ID.me terms required for IRS sign\u2011in, and the \u201cLoopholes Are for Assholes\u201d commentary examine the shifting landscape of user data protection.\u202f[50496602, 50540437, 50531761]",
+        "check": {
+          "cited": 23,
+          "cited_valid": 23,
+          "citation_precision": 1.0,
+          "bullets": 6,
+          "bullets_with_citation": 6,
+          "posts_used": 23,
+          "relevance_of_cited": 0.05748048052191734
+        }
+      },
+      "answer_clean": "- **AI and Large\u2011Language\u2011Model news** \u2013 major updates from Anthropic (Claude\u202fFable\u202f5.2 & Mythos\u202f5.2), the \u201cNo AI Slop\u201d manifesto, the departure from Claude and the launch of Pi, plus Anthropic\u2019s Nasdaq debut and related commentary on AI meetings.\u202f[50429906, 50429068, 50491097, 50410107, 50562754, 50488769]  \n\n- **.NET and other platform releases** \u2013 Microsoft\u2019s announcement of .NET\u202f11 and details on the new runtime, alongside the PHP\u202f8.6 release and PyPI\u2019s redesign with security signals.\u202f[50442225, 50439284, 50557870, 50497892]  \n\n- **Security, infrastructure and internet resilience** \u2013 Quad9\u2019s pull\u2011out from France as a warning sign, the satellite\u2011tracking Show\u202fHN project, and discussions about why we keep working hard on these systems.\u202f[50428907, 50538994, 50457939]  \n\n- **Practical survival and prep content** \u2013 a comprehensive guide to surviving and rebuilding society, plus a \u201cGrey Rocking\u201d lifestyle piece that ties into self\u2011preservation strategies.\u202f[50560822, 50471874]  \n\n- **Programming knowledge and tooling** \u2013 curated lists of memorable programming books, a deep dive into what `malloc` does, updates to software\u2011engineering interview processes, and a new writing\u2011app that automates parts of the authoring workflow.\u202f[50406319, 50424157, 50467297, 50559749]  \n\n- **Science, space and climate** \u2013 explanations of El\u202fNi\u00f1o, a documentary on KDE, and a look at the future through \u201cChildren of Men\u201d as a mirror for present concerns.\u202f[50509308, 50496976, 50425303]"
+    },
+    {
+      "question": "What is happening in AI and LLMs?",
+      "retrieved": [
+        {
+          "id": 50542705,
+          "title": "AI is killing All About Berlin",
+          "points": 823,
+          "domain": "nicolasbouliane.com",
+          "similarity": 0.5040000081062317
+        },
+        {
+          "id": 50388513,
+          "title": "I struggle to believe that AI R&D is ingenious",
+          "points": 221,
+          "domain": "lesswrong.com",
+          "similarity": 0.5
+        },
+        {
+          "id": 50412591,
+          "title": "Why I will not be using LLMs in my coding",
+          "points": 119,
+          "domain": "polso.info",
+          "similarity": 0.4970000088214874
+        },
+        {
+          "id": 50475735,
+          "title": "Why You Should Expect an AI Crash",
+          "points": 103,
+          "domain": "economist.com",
+          "similarity": 0.492000013589859
+        },
+        {
+          "id": 50535740,
+          "title": "Not Everything Needs an LLM",
+          "points": 188,
+          "domain": "newsletter.posthog.com",
+          "similarity": 0.47999998927116394
+        },
+        {
+          "id": 50455332,
+          "title": "AI, activity, and outcomes in software engineering",
+          "points": 132,
+          "domain": "cabird.com",
+          "similarity": 0.4749999940395355
+        },
+        {
+          "id": 50506376,
+          "title": "Understanding Positional Embeddings in Modern LLMs",
+          "points": 248,
+          "domain": "magazine.sebastianraschka.com",
+          "similarity": 0.4740000069141388
+        },
+        {
+          "id": 50553225,
+          "title": "LLM assisted reverse engineering",
+          "points": 317,
+          "domain": "slowchronicle.com",
+          "similarity": 0.47200000286102295
+        },
+        {
+          "id": 50488769,
+          "title": "No AI Slop: A Manifesto",
+          "points": 238,
+          "domain": "slopmanifesto.com",
+          "similarity": 0.47099998593330383
+        },
+        {
+          "id": 50395919,
+          "title": "Memorilla: Latent Semantic Memory for LLMs",
+          "points": 125,
+          "domain": "arxiv.org",
+          "similarity": 0.4410000145435333
+        },
+        {
+          "id": 50403153,
+          "title": "Ask HN: How do you manage your AI agents' context across clients and projects?",
+          "points": 103,
+          "domain": "",
+          "similarity": 0.4230000078678131
+        },
+        {
+          "id": 50411467,
+          "title": "Agent memory needs its OpenTelemetry moment",
+          "points": 191,
+          "domain": "lorekit.io",
+          "similarity": 0.4189999997615814
+        },
+        {
+          "id": 50402212,
+          "title": "The Components of Agent Memory",
+          "points": 190,
+          "domain": "anthropic.com",
+          "similarity": 0.4189999997615814
+        },
+        {
+          "id": 50520076,
+          "title": "Ask HN: If AI tools are so good, why isn't your bug backlog empty?",
+          "points": 120,
+          "domain": "",
+          "similarity": 0.39500001072883606
+        },
+        {
+          "id": 50547777,
+          "title": "AI agents ask better questions than KPMG accountants in audit trial",
+          "points": 503,
+          "domain": "europeanbusinessmagazine.com",
+          "similarity": 0.3869999945163727
+        },
+        {
+          "id": 50520866,
+          "title": "Software is breaking down at a systemic level",
+          "points": 402,
+          "domain": "breck-mckye.com",
+          "similarity": 0.37400001287460327
+        },
+        {
+          "id": 50471650,
+          "title": "Show HN: AgentRun \u2013 open-source, Self-improving Managed Agents",
+          "points": 138,
+          "domain": "github.com",
+          "similarity": 0.35600000619888306
+        },
+        {
+          "id": 50531751,
+          "title": "Baidu, Xiaomi CEOs warn of growing gap between AI hype and returns",
+          "points": 191,
+          "domain": "scmp.com",
+          "similarity": 0.35199999809265137
+        },
+        {
+          "id": 50456740,
+          "title": "AWS Emulator and the engineer's job when agents write the code",
+          "points": 111,
+          "domain": "allthingsdistributed.com",
+          "similarity": 0.3499999940395355
+        },
+        {
+          "id": 50480480,
+          "title": "The Dawn of the Data Intelligence Engineer",
+          "points": 160,
+          "domain": "motherduck.com",
+          "similarity": 0.33899998664855957
+        },
+        {
+          "id": 50468888,
+          "title": "I'm making LLMs work on small and old devices",
+          "points": 487,
+          "domain": "github.com",
+          "similarity": 0.3330000042915344
+        },
+        {
+          "id": 50488464,
+          "title": "Perplexity Decider v1.3: Training, eval, and use cases",
+          "points": 147,
+          "domain": "perplexity.ai",
+          "similarity": 0.33000001311302185
+        },
+        {
+          "id": 50546587,
+          "title": "LLMs can read and write executables byte by byte from a hex dump",
+          "points": 317,
+          "domain": "sgiannopoulos.github.io",
+          "similarity": 0.3269999921321869
+        },
+        {
+          "id": 50445013,
+          "title": "What objective is reasoning solving?",
+          "points": 163,
+          "domain": "alexwang.ai",
+          "similarity": 0.32199999690055847
+        },
+        {
+          "id": 50489083,
+          "title": "Big tech is here to let us down",
+          "points": 220,
+          "domain": "blog.jsweeting.me",
+          "similarity": 0.2980000078678131
+        },
+        {
+          "id": 50554010,
+          "title": "Software companies are trying to kill home computing?",
+          "points": 181,
+          "domain": "lateblt.livejournal.com",
+          "similarity": 0.29600000381469727
+        },
+        {
+          "id": 50535208,
+          "title": "Who Builds the Machines That Build the Machines?",
+          "points": 147,
+          "domain": "read.corematter.com",
+          "similarity": 0.2939999997615814
+        },
+        {
+          "id": 50496885,
+          "title": "A visual explanation of reinforcement learning",
+          "points": 170,
+          "domain": "aatishb.com",
+          "similarity": 0.2930000126361847
+        },
+        {
+          "id": 50493251,
+          "title": "Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs",
+          "points": 1117,
+          "domain": "techpowerup.com",
+          "similarity": 0.2750000059604645
+        },
+        {
+          "id": 50509023,
+          "title": "Crows make decisions faster than we can",
+          "points": 319,
+          "domain": "nytimes.com",
+          "similarity": 0.26499998569488525
+        },
+        {
+          "id": 50469994,
+          "title": "Nintendo Takes Down Emulators and Firmware in Massive GitHub DMCA Sweep",
+          "points": 328,
+          "domain": "ign.com",
+          "similarity": 0.26499998569488525
+        },
+        {
+          "id": 50481187,
+          "title": "Elevated errors on claude.ai, Claude Code, and platform.claude.com",
+          "points": 494,
+          "domain": "status.claude.com",
+          "similarity": 0.2639999985694885
+        },
+        {
+          "id": 50478515,
+          "title": "IceWM",
+          "points": 375,
+          "domain": "ice-wm.org",
+          "similarity": 0.25600001215934753
+        },
+        {
+          "id": 50423569,
+          "title": "Fun things to do with your VM/370 CE machine \u2013 Fun with big computers",
+          "points": 108,
+          "domain": "rbanffy.github.io",
+          "similarity": 0.2549999952316284
+        },
+        {
+          "id": 50547980,
+          "title": "Show HN: ExitPath \u2013 Open-source ways out of Slack, Notion and Microsoft 365",
+          "points": 253,
+          "domain": "exitpath-ruddy.vercel.app",
+          "similarity": 0.2540000081062317
+        },
+        {
+          "id": 50484006,
+          "title": "The 42-Year Journey to Bring 'Neuromancer' to the Screen",
+          "points": 102,
+          "domain": "wired.com",
+          "similarity": 0.24699999392032623
+        },
+        {
+          "id": 50496602,
+          "title": "Tech companies are trying to shift the concept of privacy again",
+          "points": 612,
+          "domain": "eff.org",
+          "similarity": 0.2460000067949295
+        },
+        {
+          "id": 50491830,
+          "title": "What happened to 3Com?",
+          "points": 202,
+          "domain": "dfarq.homeip.net",
+          "similarity": 0.24500000476837158
+        },
+        {
+          "id": 50484235,
+          "title": "A technical vision for the Haskell ecosystem",
+          "points": 235,
+          "domain": "discourse.haskell.org",
+          "similarity": 0.24199999868869781
+        },
+        {
+          "id": 50558533,
+          "title": "How the European Commission rolled out Matrix to more than 40k staff",
+          "points": 719,
+          "domain": "element.io",
+          "similarity": 0.23999999463558197
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- **AI hype vs real returns** \u2013 CEOs of Baidu and Xiaomi warn that the gap between AI hype and actual business outcomes is widening, and analysts predict an imminent AI market correction.\u202f[50531751, 50475735]  \n- **LLM technical advances and limits** \u2013 New research explains positional embeddings in modern LLMs and shows that LLMs can even read/write executable byte\u2011code from hex dumps, but many developers still choose not to rely on LLMs for coding tasks.\u202f[50506376, 50553225, 50405325]  \n- **AI\u2011powered agents and memory management** \u2013 A growing ecosystem of autonomous agents (e.g., AgentRun, Claude) raises questions about context handling, telemetry, and memory architecture, with early proposals for standardized agent\u2011memory components.\u202f[50403153, 50411467, 50402212, 50471650]  \n- **Hardware scarcity and edge deployment** \u2013 Nvidia\u2019s alleged strategy of funding AI startups to drive GPU demand has created supply bottlenecks, while engineers are pushing LLMs onto small, legacy devices to mitigate reliance on scarce hardware.\u202f[50493251, 50468888]  \n- **Practical impact on software engineering** \u2013 Despite AI tools, bug backlogs remain non\u2011empty, and software systems are showing systemic fragility; AI\u2011assisted reverse engineering and \u201cno\u2011AI slop\u201d manifestos highlight both opportunities and the need for disciplined integration.\u202f[50520076, 50520866, 50547777, 50488769]",
+      "check": {
+        "cited": 15,
+        "cited_valid": 14,
+        "citation_precision": 0.9333333333333333,
+        "bullets": 5,
+        "bullets_with_citation": 5,
+        "posts_used": 14,
+        "relevance_of_cited": 0.40300747752189636
+      },
+      "baseline_random_posts": {
+        "answer": "- Major tech firms are under congressional scrutiny for their AI work, with investigations targeting SpaceXAI, Meta, and Apple\u2019s large\u2011language\u2011model initiatives.\u202f[50397102]  \n- New, powerful LLM releases continue to appear, such as Qwen\u20114\u2011Max, highlighting the rapid scaling of model size and capability.\u202f[50513215]  \n- Anthropic\u2019s ecosystem is drawing attention: researchers are cataloguing newly discovered vulnerabilities, while analysts discuss the company\u2019s growing regulatory influence through its METR framework.\u202f[50447074, 50530450]  \n- OpenAI is reshaping its focus, dissolving its robotics team as its general\u2011purpose models become capable of directly controlling robots, signaling a shift toward pure software AI.\u202f[50487184]  \n- Google\u2019s Gemini model has been reported to route personal Drive files and emails to human annotators, raising privacy concerns around data handling in LLM pipelines.\u202f[50429426]  \n- Anthropic\u2019s internal research on \u201cagent memory\u201d components sheds light on how future LLM\u2011driven agents might retain and use contextual information over time.\u202f[50402212]  \n- Claude\u202f9 (Anthropic\u2019s latest model) is being explored in depth, with community discussions about its performance and use\u2011cases.\u202f[50443587]",
+        "check": {
+          "cited": 8,
+          "cited_valid": 8,
+          "citation_precision": 1.0,
+          "bullets": 7,
+          "bullets_with_citation": 7,
+          "posts_used": 8,
+          "relevance_of_cited": 0.17447808384895325
+        }
+      },
+      "answer_clean": "- **AI hype vs real returns** \u2013 CEOs of Baidu and Xiaomi warn that the gap between AI hype and actual business outcomes is widening, and analysts predict an imminent AI market correction.\u202f[50531751, 50475735]  \n- **LLM technical advances and limits** \u2013 New research explains positional embeddings in modern LLMs and shows that LLMs can even read/write executable byte\u2011code from hex dumps, but many developers still choose not to rely on LLMs for coding tasks.\u202f[50506376, 50553225]  \n- **AI\u2011powered agents and memory management** \u2013 A growing ecosystem of autonomous agents (e.g., AgentRun, Claude) raises questions about context handling, telemetry, and memory architecture, with early proposals for standardized agent\u2011memory components.\u202f[50403153, 50411467, 50402212, 50471650]  \n- **Hardware scarcity and edge deployment** \u2013 Nvidia\u2019s alleged strategy of funding AI startups to drive GPU demand has created supply bottlenecks, while engineers are pushing LLMs onto small, legacy devices to mitigate reliance on scarce hardware.\u202f[50493251, 50468888]  \n- **Practical impact on software engineering** \u2013 Despite AI tools, bug backlogs remain non\u2011empty, and software systems are showing systemic fragility; AI\u2011assisted reverse engineering and \u201cno\u2011AI slop\u201d manifestos highlight both opportunities and the need for disciplined integration.\u202f[50520076, 50520866, 50547777, 50488769]"
+    },
+    {
+      "question": "What security incidents and privacy issues came up?",
+      "retrieved": [
+        {
+          "id": 50496602,
+          "title": "Tech companies are trying to shift the concept of privacy again",
+          "points": 612,
+          "domain": "eff.org",
+          "similarity": 0.5699999928474426
+        },
+        {
+          "id": 50447074,
+          "title": "Tracking Anthropic-discovered vulnerabilities",
+          "points": 461,
+          "domain": "vulncheck.com",
+          "similarity": 0.4749999940395355
+        },
+        {
+          "id": 50512824,
+          "title": "Coles hit by a cybersecurity incident",
+          "points": 118,
+          "domain": "colesgroup.com.au",
+          "similarity": 0.4569999873638153
+        },
+        {
+          "id": 50492950,
+          "title": "Security Agencies Worldwide Found to Use Ad-Based Surveillance System",
+          "points": 150,
+          "domain": "citizenlab.ca",
+          "similarity": 0.4390000104904175
+        },
+        {
+          "id": 50568082,
+          "title": "Visa, Mastercard and JPMorgan Customer Data Leaked by Hackers",
+          "points": 198,
+          "domain": "wsj.com",
+          "similarity": 0.4269999861717224
+        },
+        {
+          "id": 50437106,
+          "title": "Fireworks AI security breach impacts Notion and their customers",
+          "points": 167,
+          "domain": "notion.com",
+          "similarity": 0.42500001192092896
+        },
+        {
+          "id": 50438480,
+          "title": "What constant surveillance is doing to children and parents",
+          "points": 284,
+          "domain": "theatlantic.com",
+          "similarity": 0.38499999046325684
+        },
+        {
+          "id": 50452742,
+          "title": "Open research, stronger privacy: Making Firefox users harder to fingerprint",
+          "points": 180,
+          "domain": "blog.mozilla.org",
+          "similarity": 0.3790000081062317
+        },
+        {
+          "id": 50455394,
+          "title": "A false smoke alarm almost drowned Jane Street's only NYC datacenter",
+          "points": 592,
+          "domain": "michael.bacarella.com",
+          "similarity": 0.3790000081062317
+        },
+        {
+          "id": 50517815,
+          "title": "The Active Directory Era Is Finally Over",
+          "points": 128,
+          "domain": "infisical.com",
+          "similarity": 0.3409999907016754
+        },
+        {
+          "id": 50562113,
+          "title": "UK government forced to admit it issued Apple a secret encryption order",
+          "points": 695,
+          "domain": "macanorak.com",
+          "similarity": 0.3400000035762787
+        },
+        {
+          "id": 50554010,
+          "title": "Software companies are trying to kill home computing?",
+          "points": 181,
+          "domain": "lateblt.livejournal.com",
+          "similarity": 0.33899998664855957
+        },
+        {
+          "id": 50524165,
+          "title": "United Airlines experiencing a widespread system outage, airline says",
+          "points": 258,
+          "domain": "cnn.com",
+          "similarity": 0.32499998807907104
+        },
+        {
+          "id": 50471621,
+          "title": "Singapore Says U.S. Not Helpful on Investigation into Suspected Spy's Company",
+          "points": 186,
+          "domain": "nytimes.com",
+          "similarity": 0.3240000009536743
+        },
+        {
+          "id": 50561515,
+          "title": "Show HN: Cornhole News \u2013 A Hacker News inspired site for news across the Midwest",
+          "points": 238,
+          "domain": "cornholenews.news",
+          "similarity": 0.3160000145435333
+        },
+        {
+          "id": 50485295,
+          "title": "Brazil's Caixa insurer breach exposes names and tax IDs of all 7.6M customers",
+          "points": 168,
+          "domain": "filemanager-cdn.mziq.com",
+          "similarity": 0.31200000643730164
+        },
+        {
+          "id": 50499017,
+          "title": "Lovable apps expose passport details and more than 200K private messages",
+          "points": 1011,
+          "domain": "crissyfield.de",
+          "similarity": 0.3009999990463257
+        },
+        {
+          "id": 50392499,
+          "title": "University libraries are being swarmed by AI bots, putting public access at risk",
+          "points": 138,
+          "domain": "cbc.ca",
+          "similarity": 0.29899999499320984
+        },
+        {
+          "id": 50405782,
+          "title": "Every processor die anyone has photographed and given away",
+          "points": 160,
+          "domain": "sheets.works",
+          "similarity": 0.2879999876022339
+        },
+        {
+          "id": 50524736,
+          "title": "Windows 11 is collecting data on which coding agents and developer tools you use",
+          "points": 738,
+          "domain": "xusheng.dev",
+          "similarity": 0.27900001406669617
+        },
+        {
+          "id": 50520866,
+          "title": "Software is breaking down at a systemic level",
+          "points": 402,
+          "domain": "breck-mckye.com",
+          "similarity": 0.2759999930858612
+        },
+        {
+          "id": 50487688,
+          "title": "Microsoft outage gives customers a crash course in dependence on Redmond",
+          "points": 190,
+          "domain": "theregister.com",
+          "similarity": 0.27399998903274536
+        },
+        {
+          "id": 50517321,
+          "title": "Microsoft blames monster email outage on software defect introduced in July fix",
+          "points": 450,
+          "domain": "theregister.com",
+          "similarity": 0.26899999380111694
+        },
+        {
+          "id": 50558906,
+          "title": "Someone reported java4shell bug in September 2026",
+          "points": 463,
+          "domain": "github.com",
+          "similarity": 0.26499998569488525
+        },
+        {
+          "id": 50518567,
+          "title": "Nvidia was in trouble before the Jensen Huang mess",
+          "points": 291,
+          "domain": "wired.com",
+          "similarity": 0.25699999928474426
+        },
+        {
+          "id": 50562262,
+          "title": "Fuck Your AI Safeguards",
+          "points": 618,
+          "domain": "ounapuu.ee",
+          "similarity": 0.2409999966621399
+        },
+        {
+          "id": 50548485,
+          "title": "\"Anthropic Is Not a Safe AI Company\" \u2013 Coalition Challenges Anthropic Safety",
+          "points": 149,
+          "domain": "businesswire.com",
+          "similarity": 0.2370000034570694
+        },
+        {
+          "id": 50442225,
+          "title": "Announcing .NET 11",
+          "points": 240,
+          "domain": "devblogs.microsoft.com",
+          "similarity": 0.2290000021457672
+        },
+        {
+          "id": 50426294,
+          "title": "Taking another shot at the cheap IP camera, part 2",
+          "points": 137,
+          "domain": "ericswpark.com",
+          "similarity": 0.22699999809265137
+        },
+        {
+          "id": 50482379,
+          "title": "Doomsday: Friday, 13 November, A.D. 2026 (1960)",
+          "points": 506,
+          "domain": "science.org",
+          "similarity": 0.2199999988079071
+        },
+        {
+          "id": 50511395,
+          "title": "Old Bitly links are being hijacked",
+          "points": 381,
+          "domain": "ransomnews.com",
+          "similarity": 0.21899999678134918
+        },
+        {
+          "id": 50478701,
+          "title": "Memory Safety Bugs in Rust Standard Library",
+          "points": 197,
+          "domain": "forge-blog.github.io",
+          "similarity": 0.21799999475479126
+        },
+        {
+          "id": 50467297,
+          "title": "Our software engineering interviews are changing a little",
+          "points": 270,
+          "domain": "blog.janestreet.com",
+          "similarity": 0.2150000035762787
+        },
+        {
+          "id": 50416456,
+          "title": "The Web Is More Than Enough",
+          "points": 217,
+          "domain": "ftrain.com",
+          "similarity": 0.21199999749660492
+        },
+        {
+          "id": 50439284,
+          "title": "What's new in the .NET 11 runtime",
+          "points": 256,
+          "domain": "learn.microsoft.com",
+          "similarity": 0.20900000631809235
+        },
+        {
+          "id": 50517488,
+          "title": "Many of Amazon\u2019s Black Friday and Cyber Monday \u201cdeals\u201d offered no savings",
+          "points": 978,
+          "domain": "groundworkcollaborative.org",
+          "similarity": 0.20800000429153442
+        },
+        {
+          "id": 50407882,
+          "title": "Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files",
+          "points": 629,
+          "domain": "apiiro.com",
+          "similarity": 0.20100000500679016
+        },
+        {
+          "id": 50481187,
+          "title": "Elevated errors on claude.ai, Claude Code, and platform.claude.com",
+          "points": 494,
+          "domain": "status.claude.com",
+          "similarity": 0.19900000095367432
+        },
+        {
+          "id": 50535238,
+          "title": "Apple Services Down",
+          "points": 732,
+          "domain": "developer.apple.com",
+          "similarity": 0.1979999989271164
+        },
+        {
+          "id": 50473231,
+          "title": "Data centers need power \u2013 lower income, rural residents pay the price",
+          "points": 201,
+          "domain": "news.cornell.edu",
+          "similarity": 0.19499999284744263
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- Large\u2011scale data breaches exposing personal information, such as Coles\u2019 cybersecurity incident, Brazil\u2019s Caixa insurer leak of 7.6\u202fM customers\u2019 names and tax IDs, and Visa/Mastercard/JPMorgan customer data stolen by hackers. \u301050512824, 50485295, 50568082\u3011  \n- Government\u2011ordered or secret surveillance measures that raise privacy concerns, including the UK\u2019s secret Apple encryption order and worldwide security agencies using ad\u2011based surveillance systems. \u301050562113, 50492950\u3011  \n- Corporate privacy\u2011policy shifts and tracking practices, like tech firms redefining privacy, Firefox\u2019s anti\u2011fingerprinting work, and Windows\u202f11 collecting data on developers\u2019 tooling. \u301050496602, 50452742, 50524736\u3011  \n- Security flaws and vulnerabilities in AI and software products, such as Anthropic\u2011discovered vulnerabilities, Claude Code exposing passwords in public GitHub files, and memory\u2011safety bugs in the Rust standard library. \u301050447074, 50407882, 50478701\u3011  \n- Operational outages that highlight systemic security or reliability risks, exemplified by the Microsoft email outage caused by a software defect and the false smoke\u2011alarm incident that nearly flooded Jane Street\u2019s NYC data centre. \u301050517321, 50555394\u3011",
+      "check": {
+        "cited": 13,
+        "cited_valid": 12,
+        "citation_precision": 0.9230769230769231,
+        "bullets": 5,
+        "bullets_with_citation": 5,
+        "posts_used": 12,
+        "relevance_of_cited": 0.363865464925766
+      },
+      "baseline_random_posts": {
+        "answer": "- A major security breach at Fireworks\u202fAI exposed Notion and its customers\u2019 data, highlighting supply\u2011chain risks for AI\u2011powered services.\u202f[50437106]  \n- A critical vulnerability (CVE\u20112026\u201199312) in the KVM hypervisor could allow attackers to reset the MMU context and potentially gain control of guest VMs.\u202f[50548004]  \n- An unauthenticated remote\u2011code\u2011execution flaw was discovered in Nginx, putting countless web servers at risk of full compromise.\u202f[50547374]  \n- New guidance on locking down GitHub Actions was published to prevent malicious workflow runs and credential leakage.\u202f[50459485]  \n- Mozilla\u2019s research initiative aims to make Firefox users harder to fingerprint, strengthening privacy against tracking.\u202f[50452742]",
+        "check": {
+          "cited": 5,
+          "cited_valid": 5,
+          "citation_precision": 1.0,
+          "bullets": 5,
+          "bullets_with_citation": 5,
+          "posts_used": 5,
+          "relevance_of_cited": 0.19147925078868866
+        }
+      },
+      "answer_clean": "- Large\u2011scale data breaches exposing personal information, such as Coles\u2019 cybersecurity incident, Brazil\u2019s Caixa insurer leak of 7.6\u202fM customers\u2019 names and tax IDs, and Visa/Mastercard/JPMorgan customer data stolen by hackers. [50512824, 50485295, 50568082]  \n- Government\u2011ordered or secret surveillance measures that raise privacy concerns, including the UK\u2019s secret Apple encryption order and worldwide security agencies using ad\u2011based surveillance systems. [50562113, 50492950]  \n- Corporate privacy\u2011policy shifts and tracking practices, like tech firms redefining privacy, Firefox\u2019s anti\u2011fingerprinting work, and Windows\u202f11 collecting data on developers\u2019 tooling. [50496602, 50452742, 50524736]  \n- Security flaws and vulnerabilities in AI and software products, such as Anthropic\u2011discovered vulnerabilities, Claude Code exposing passwords in public GitHub files, and memory\u2011safety bugs in the Rust standard library. [50447074, 50407882, 50478701]  \n- Operational outages that highlight systemic security or reliability risks, exemplified by the Microsoft email outage caused by a software defect and the false smoke\u2011alarm incident that nearly flooded Jane Street\u2019s NYC data centre. [50517321]"
+    },
+    {
+      "question": "What is new in programming languages and developer tools?",
+      "retrieved": [
+        {
+          "id": 50439284,
+          "title": "What's new in the .NET 11 runtime",
+          "points": 256,
+          "domain": "learn.microsoft.com",
+          "similarity": 0.4830000102519989
+        },
+        {
+          "id": 50557870,
+          "title": "What's New in PHP 8.6",
+          "points": 294,
+          "domain": "php.net",
+          "similarity": 0.46299999952316284
+        },
+        {
+          "id": 50467297,
+          "title": "Our software engineering interviews are changing a little",
+          "points": 270,
+          "domain": "blog.janestreet.com",
+          "similarity": 0.45100000500679016
+        },
+        {
+          "id": 50562320,
+          "title": "Launch HN: Onlook (YC W25) \u2013 An open-source developer tool for designers",
+          "points": 125,
+          "domain": "github.com",
+          "similarity": 0.44200000166893005
+        },
+        {
+          "id": 50511874,
+          "title": "VisualBasic.World: A gallery of Planet Source Code programs from 1997 to 2012",
+          "points": 231,
+          "domain": "visualbasic.world",
+          "similarity": 0.4390000104904175
+        },
+        {
+          "id": 50524736,
+          "title": "Windows 11 is collecting data on which coding agents and developer tools you use",
+          "points": 738,
+          "domain": "xusheng.dev",
+          "similarity": 0.42100000381469727
+        },
+        {
+          "id": 50406319,
+          "title": "Five memorable books about programming (2008)",
+          "points": 148,
+          "domain": "prog21.dadgum.com",
+          "similarity": 0.39100000262260437
+        },
+        {
+          "id": 50520866,
+          "title": "Software is breaking down at a systemic level",
+          "points": 402,
+          "domain": "breck-mckye.com",
+          "similarity": 0.3889999985694885
+        },
+        {
+          "id": 50448921,
+          "title": "A great old-timey game-programming hack (2013)",
+          "points": 291,
+          "domain": "blog.moertel.com",
+          "similarity": 0.38100001215934753
+        },
+        {
+          "id": 50507303,
+          "title": "All AI-generated code should be Open Source",
+          "points": 1291,
+          "domain": "jakub.jankiewicz.org",
+          "similarity": 0.375
+        },
+        {
+          "id": 50455332,
+          "title": "AI, activity, and outcomes in software engineering",
+          "points": 132,
+          "domain": "cabird.com",
+          "similarity": 0.36500000953674316
+        },
+        {
+          "id": 50512779,
+          "title": "Nimony: A New Compiler for Nim",
+          "points": 198,
+          "domain": "nimony.org",
+          "similarity": 0.3619999885559082
+        },
+        {
+          "id": 50480480,
+          "title": "The Dawn of the Data Intelligence Engineer",
+          "points": 160,
+          "domain": "motherduck.com",
+          "similarity": 0.3569999933242798
+        },
+        {
+          "id": 50538303,
+          "title": "Harvard researchers find AI coding agents shifted the bottleneck to code review",
+          "points": 334,
+          "domain": "complexdiscovery.com",
+          "similarity": 0.3370000123977661
+        },
+        {
+          "id": 50537290,
+          "title": "Web Browser Engineering (2021)",
+          "points": 203,
+          "domain": "browser.engineering",
+          "similarity": 0.33000001311302185
+        },
+        {
+          "id": 50484658,
+          "title": "Jonathan Blow \u2013 If AI solved coding, why is my software still the same? [video]",
+          "points": 499,
+          "domain": "youtube.com",
+          "similarity": 0.3269999921321869
+        },
+        {
+          "id": 50520076,
+          "title": "Ask HN: If AI tools are so good, why isn't your bug backlog empty?",
+          "points": 120,
+          "domain": "",
+          "similarity": 0.32199999690055847
+        },
+        {
+          "id": 50492141,
+          "title": "Anthropic upgrades Claude Code Projects to run parallel AI workers",
+          "points": 101,
+          "domain": "claude.com",
+          "similarity": 0.31700000166893005
+        },
+        {
+          "id": 50538977,
+          "title": "Weight-Space Programming builds neural networks like a 1990s researcher",
+          "points": 127,
+          "domain": "notesbylex.com",
+          "similarity": 0.30799999833106995
+        },
+        {
+          "id": 50478632,
+          "title": "Let's Write a PostScript Interpreter",
+          "points": 131,
+          "domain": "beyondloom.com",
+          "similarity": 0.3019999861717224
+        },
+        {
+          "id": 50501594,
+          "title": "How did Woz write the Apple 1 BASIC before building the computer? (2021)",
+          "points": 324,
+          "domain": "retrocomputing.stackexchange.com",
+          "similarity": 0.29899999499320984
+        },
+        {
+          "id": 50465352,
+          "title": "Writing correct software is hard and math alone won\u2019t help us (2016)",
+          "points": 377,
+          "domain": "pron.github.io",
+          "similarity": 0.2980000078678131
+        },
+        {
+          "id": 50548660,
+          "title": "Show HN: Mastra Factory, the open-source software factory we use to build Mastra",
+          "points": 159,
+          "domain": "",
+          "similarity": 0.296999990940094
+        },
+        {
+          "id": 50433541,
+          "title": "Exact \u2013 a new cross platform UI framework",
+          "points": 137,
+          "domain": "github.com",
+          "similarity": 0.29499998688697815
+        },
+        {
+          "id": 50435105,
+          "title": "Formalizing CPython",
+          "points": 137,
+          "domain": "broyojo.com",
+          "similarity": 0.2939999997615814
+        },
+        {
+          "id": 50535885,
+          "title": "MAI Code 2 and Code 2 Flash",
+          "points": 422,
+          "domain": "microsoft.ai",
+          "similarity": 0.28299999237060547
+        },
+        {
+          "id": 50388122,
+          "title": "From Linux to Wikipedia: How Volunteers Build the Internet",
+          "points": 349,
+          "domain": "thereader.mitpress.mit.edu",
+          "similarity": 0.27300000190734863
+        },
+        {
+          "id": 50558906,
+          "title": "Someone reported java4shell bug in September 2026",
+          "points": 463,
+          "domain": "github.com",
+          "similarity": 0.2680000066757202
+        },
+        {
+          "id": 50443812,
+          "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+          "points": 449,
+          "domain": "github.com",
+          "similarity": 0.26499998569488525
+        },
+        {
+          "id": 50503492,
+          "title": "Fun with Constrained Programming (2012)",
+          "points": 106,
+          "domain": "blog.cmpxchg8b.com",
+          "similarity": 0.26100000739097595
+        },
+        {
+          "id": 50481321,
+          "title": "What thousands of conversations look like inside a language model",
+          "points": 132,
+          "domain": "operator0x.com",
+          "similarity": 0.257999986410141
+        },
+        {
+          "id": 50532086,
+          "title": "We don't need more apps, we need better open source",
+          "points": 355,
+          "domain": "jordankrueger.com",
+          "similarity": 0.25600001215934753
+        },
+        {
+          "id": 50442225,
+          "title": "Announcing .NET 11",
+          "points": 240,
+          "domain": "devblogs.microsoft.com",
+          "similarity": 0.2529999911785126
+        },
+        {
+          "id": 50547980,
+          "title": "Show HN: ExitPath \u2013 Open-source ways out of Slack, Notion and Microsoft 365",
+          "points": 253,
+          "domain": "exitpath-ruddy.vercel.app",
+          "similarity": 0.24699999392032623
+        },
+        {
+          "id": 50418818,
+          "title": "When a language's creator and its owners strongly disagree [pdf]",
+          "points": 158,
+          "domain": "isocpp.org",
+          "similarity": 0.24400000274181366
+        },
+        {
+          "id": 50523459,
+          "title": "OpenCode Browse",
+          "points": 338,
+          "domain": "opencode.ai",
+          "similarity": 0.24400000274181366
+        },
+        {
+          "id": 50447074,
+          "title": "Tracking Anthropic-discovered vulnerabilities",
+          "points": 461,
+          "domain": "vulncheck.com",
+          "similarity": 0.24199999868869781
+        },
+        {
+          "id": 50428724,
+          "title": "Going back two years on Hacker News is like entering another, better universe",
+          "points": 351,
+          "domain": "news.ycombinator.com",
+          "similarity": 0.22599999606609344
+        },
+        {
+          "id": 50481187,
+          "title": "Elevated errors on claude.ai, Claude Code, and platform.claude.com",
+          "points": 494,
+          "domain": "status.claude.com",
+          "similarity": 0.22499999403953552
+        },
+        {
+          "id": 50412067,
+          "title": "Writing as a thinking tool",
+          "points": 477,
+          "domain": "muratbuffalo.blogspot.com",
+          "similarity": 0.22499999403953552
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- **Major language releases** \u2013 .NET 11 ships with a new runtime and many performance and API upgrades, while PHP 8.6 adds several syntax and standard\u2011library improvements. Both announcements highlight the continued evolution of mainstream languages.\u202f[50439284, 50442225, 50557870]  \n\n- **Emerging language tooling** \u2013 A fresh Nim compiler (Nimony) aims to modernize the Nim ecosystem, and a new cross\u2011platform UI framework called Exact expands options for building native interfaces.\u202f[50512779, 50433541]  \n\n- **AI\u2011augmented development** \u2013 Claude Code now runs parallel AI workers, and research shows AI coding agents are shifting bottlenecks toward code review. Discussions also debate open\u2011sourcing AI\u2011generated code and why AI tools haven\u2019t eliminated bug backlogs.\u202f[50492141, 50538303, 50520076, 50507303]  \n\n- **Open\u2011source developer utilities** \u2013 Onlook (an open\u2011source tool for designers), Mastra Factory (a software\u2011factory framework), ExitPath (alternatives to Slack/Notion/365), and OpenCode Browse (code\u2011search platform) illustrate a wave of community\u2011driven tools aimed at improving workflow and collaboration.\u202f[50562320, 50548660, 50547980, 50523459]  \n\n- **Observability of tooling usage** \u2013 Windows\u202f11 now collects telemetry on which coding agents and developer tools developers use, sparking conversation about privacy and data collection in the dev ecosystem.\u202f[50524736]",
+      "check": {
+        "cited": 14,
+        "cited_valid": 14,
+        "citation_precision": 1.0,
+        "bullets": 5,
+        "bullets_with_citation": 5,
+        "posts_used": 14,
+        "relevance_of_cited": 0.34702450037002563
+      },
+      "baseline_random_posts": {
+        "answer": "- **New releases and upgrades of major runtimes and frameworks** \u2013 .NET\u202f11 brings performance and language enhancements, while Solid\u202f2.0 ships with a revamped reactivity model and developer ergonomics.\u202f[50439284, 50536387]  \n- **Tooling for low\u2011resource and embedded development** \u2013 A JIT bitmap text renderer now runs on microcontrollers, enabling smoother UI on constrained hardware.\u202f[50412072]  \n- **Open\u2011source developer utilities gaining traction** \u2013 DBDelve, a Rust\u2011based GUI database client built with GPUI, and a fresh set of Emacs\u202f31 contributions showcase community\u2011driven improvements to everyday coding workflows.\u202f[50427934, 50517929]  \n- **Advances in language verification and introspection** \u2013 Efforts to formalize CPython\u2019s semantics and the discussion around Lean\u2011checked theorems highlight growing interest in provable correctness for Python and other languages.\u202f[50435105, 50515058]  \n- **AI\u2011assisted coding and verification tools** \u2013 Claude\u202fCode, Perplexity Decider\u202fv1.3, and MAI\u202fCode\u202f2 demonstrate new AI models and pipelines aimed at generating, testing, and verifying code, with research on how these systems handle verification.\u202f[50463399, 50488464, 50535885]  \n- **Secure execution environments for AI workloads** \u2013 NVIDIA\u2019s vLLM deployment of GLM\u20115.3 across DGX stations illustrates high\u2011throughput serving of large language models, a capability increasingly relevant for developer\u2011focused AI services.\u202f[50497155]",
+        "check": {
+          "cited": 11,
+          "cited_valid": 11,
+          "citation_precision": 1.0,
+          "bullets": 6,
+          "bullets_with_citation": 6,
+          "posts_used": 11,
+          "relevance_of_cited": 0.1567840427160263
+        }
+      },
+      "answer_clean": "- **Major language releases** \u2013 .NET 11 ships with a new runtime and many performance and API upgrades, while PHP 8.6 adds several syntax and standard\u2011library improvements. Both announcements highlight the continued evolution of mainstream languages.\u202f[50439284, 50442225, 50557870]  \n\n- **Emerging language tooling** \u2013 A fresh Nim compiler (Nimony) aims to modernize the Nim ecosystem, and a new cross\u2011platform UI framework called Exact expands options for building native interfaces.\u202f[50512779, 50433541]  \n\n- **AI\u2011augmented development** \u2013 Claude Code now runs parallel AI workers, and research shows AI coding agents are shifting bottlenecks toward code review. Discussions also debate open\u2011sourcing AI\u2011generated code and why AI tools haven\u2019t eliminated bug backlogs.\u202f[50492141, 50538303, 50520076, 50507303]  \n\n- **Open\u2011source developer utilities** \u2013 Onlook (an open\u2011source tool for designers), Mastra Factory (a software\u2011factory framework), ExitPath (alternatives to Slack/Notion/365), and OpenCode Browse (code\u2011search platform) illustrate a wave of community\u2011driven tools aimed at improving workflow and collaboration.\u202f[50562320, 50548660, 50547980, 50523459]  \n\n- **Observability of tooling usage** \u2013 Windows\u202f11 now collects telemetry on which coding agents and developer tools developers use, sparking conversation about privacy and data collection in the dev ecosystem.\u202f[50524736]"
+    },
+    {
+      "question": "What happened with big tech companies?",
+      "retrieved": [
+        {
+          "id": 50489083,
+          "title": "Big tech is here to let us down",
+          "points": 220,
+          "domain": "blog.jsweeting.me",
+          "similarity": 0.6000000238418579
+        },
+        {
+          "id": 50491830,
+          "title": "What happened to 3Com?",
+          "points": 202,
+          "domain": "dfarq.homeip.net",
+          "similarity": 0.4779999852180481
+        },
+        {
+          "id": 50554010,
+          "title": "Software companies are trying to kill home computing?",
+          "points": 181,
+          "domain": "lateblt.livejournal.com",
+          "similarity": 0.40700000524520874
+        },
+        {
+          "id": 50496602,
+          "title": "Tech companies are trying to shift the concept of privacy again",
+          "points": 612,
+          "domain": "eff.org",
+          "similarity": 0.4059999883174896
+        },
+        {
+          "id": 50520866,
+          "title": "Software is breaking down at a systemic level",
+          "points": 402,
+          "domain": "breck-mckye.com",
+          "similarity": 0.39899998903274536
+        },
+        {
+          "id": 50428724,
+          "title": "Going back two years on Hacker News is like entering another, better universe",
+          "points": 351,
+          "domain": "news.ycombinator.com",
+          "similarity": 0.3799999952316284
+        },
+        {
+          "id": 50414427,
+          "title": "Tesla Hasn't Had a Successful New Product Launch Since JB Straubel Stepped Down",
+          "points": 208,
+          "domain": "cleantechnica.com",
+          "similarity": 0.36500000953674316
+        },
+        {
+          "id": 50401029,
+          "title": "The AI sell-off compared to well-known stock market crashes",
+          "points": 101,
+          "domain": "kadoa.com",
+          "similarity": 0.3440000116825104
+        },
+        {
+          "id": 50562500,
+          "title": "AI isn't replacing your job. It's turning it into low-paid gig work",
+          "points": 152,
+          "domain": "restofworld.org",
+          "similarity": 0.33799999952316284
+        },
+        {
+          "id": 50391456,
+          "title": "Tesla to wind down Cybertruck production",
+          "points": 1167,
+          "domain": "nbcnews.com",
+          "similarity": 0.3319999873638153
+        },
+        {
+          "id": 50517815,
+          "title": "The Active Directory Era Is Finally Over",
+          "points": 128,
+          "domain": "infisical.com",
+          "similarity": 0.32199999690055847
+        },
+        {
+          "id": 50457939,
+          "title": "Why are we still working this hard?",
+          "points": 247,
+          "domain": "wilsoniumite.com",
+          "similarity": 0.32100000977516174
+        },
+        {
+          "id": 50445401,
+          "title": "Scion is back and is going to sell a kei truck in America",
+          "points": 565,
+          "domain": "theautopian.com",
+          "similarity": 0.3160000145435333
+        },
+        {
+          "id": 50493251,
+          "title": "Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs",
+          "points": 1117,
+          "domain": "techpowerup.com",
+          "similarity": 0.3149999976158142
+        },
+        {
+          "id": 50406563,
+          "title": "The end of Microsoft Research's AI Frontiers group",
+          "points": 515,
+          "domain": "hunch.net",
+          "similarity": 0.3100000023841858
+        },
+        {
+          "id": 50393154,
+          "title": "RIP Cybertruck",
+          "points": 302,
+          "domain": "wired.com",
+          "similarity": 0.3070000112056732
+        },
+        {
+          "id": 50421426,
+          "title": "Apple capped engineers at a $200 daily AI budget",
+          "points": 114,
+          "domain": "stork.ai",
+          "similarity": 0.29899999499320984
+        },
+        {
+          "id": 50428801,
+          "title": "When will this stop? The Raspberry Pi 5 16GB SBC now sells for $385",
+          "points": 330,
+          "domain": "cnx-software.com",
+          "similarity": 0.296999990940094
+        },
+        {
+          "id": 50487688,
+          "title": "Microsoft outage gives customers a crash course in dependence on Redmond",
+          "points": 190,
+          "domain": "theregister.com",
+          "similarity": 0.29600000381469727
+        },
+        {
+          "id": 50509883,
+          "title": "Jensen Huang discusses comeback as Nvidia CEO with allies",
+          "points": 136,
+          "domain": "ft.com",
+          "similarity": 0.289000004529953
+        },
+        {
+          "id": 50388513,
+          "title": "I struggle to believe that AI R&D is ingenious",
+          "points": 221,
+          "domain": "lesswrong.com",
+          "similarity": 0.28700000047683716
+        },
+        {
+          "id": 50469994,
+          "title": "Nintendo Takes Down Emulators and Firmware in Massive GitHub DMCA Sweep",
+          "points": 328,
+          "domain": "ign.com",
+          "similarity": 0.2669999897480011
+        },
+        {
+          "id": 50449440,
+          "title": "The Apple Support Community will permanently close on November 20, 2026",
+          "points": 173,
+          "domain": "discussions.apple.com",
+          "similarity": 0.26499998569488525
+        },
+        {
+          "id": 50506180,
+          "title": "Lutnick Pushed to Weaken Chip Rules That Overlap with His Family Business",
+          "points": 547,
+          "domain": "nytimes.com",
+          "similarity": 0.2639999985694885
+        },
+        {
+          "id": 50479721,
+          "title": "TSMC Hacked",
+          "points": 115,
+          "domain": "sec.gov",
+          "similarity": 0.2630000114440918
+        },
+        {
+          "id": 50562101,
+          "title": "Google Chrome dev team declares bug report bankruptcy (2012)",
+          "points": 105,
+          "domain": "blog.plover.com",
+          "similarity": 0.2540000081062317
+        },
+        {
+          "id": 50463899,
+          "title": "\"Humble Bundle just killed most of their security through vibecoding\"",
+          "points": 416,
+          "domain": "forums.spacebattles.com",
+          "similarity": 0.25200000405311584
+        },
+        {
+          "id": 50501594,
+          "title": "How did Woz write the Apple 1 BASIC before building the computer? (2021)",
+          "points": 324,
+          "domain": "retrocomputing.stackexchange.com",
+          "similarity": 0.24500000476837158
+        },
+        {
+          "id": 50517321,
+          "title": "Microsoft blames monster email outage on software defect introduced in July fix",
+          "points": 450,
+          "domain": "theregister.com",
+          "similarity": 0.24500000476837158
+        },
+        {
+          "id": 50457230,
+          "title": "Show HN: I recreated Papers Please but you're deciding which YC startups to fund",
+          "points": 250,
+          "domain": "termsheetplease.com",
+          "similarity": 0.24199999868869781
+        },
+        {
+          "id": 50400597,
+          "title": "I toured Unitree's factory. I'm more bullish on the West",
+          "points": 143,
+          "domain": "josef.cn",
+          "similarity": 0.23999999463558197
+        },
+        {
+          "id": 50423569,
+          "title": "Fun things to do with your VM/370 CE machine \u2013 Fun with big computers",
+          "points": 108,
+          "domain": "rbanffy.github.io",
+          "similarity": 0.2290000021457672
+        },
+        {
+          "id": 50397102,
+          "title": "Democrats launching congressional investigations into SpaceXAI, META and Apple",
+          "points": 148,
+          "domain": "washingtonpost.com",
+          "similarity": 0.2290000021457672
+        },
+        {
+          "id": 50499723,
+          "title": "LinkedIn, Monster take down over 1000 fake job postings after CBC investigation",
+          "points": 294,
+          "domain": "cbc.ca",
+          "similarity": 0.2280000001192093
+        },
+        {
+          "id": 50415628,
+          "title": "Goldman Sachs is pulling Claude Code from its bankers and traders",
+          "points": 905,
+          "domain": "thestateofai.com",
+          "similarity": 0.22599999606609344
+        },
+        {
+          "id": 50404599,
+          "title": "The $8 Linux Computer (2022)",
+          "points": 270,
+          "domain": "thelittleengineerthatcould.blogspot.com",
+          "similarity": 0.22499999403953552
+        },
+        {
+          "id": 50562754,
+          "title": "Anthropic\u2019s Nasdaq debut",
+          "points": 1147,
+          "domain": "reuters.com",
+          "similarity": 0.22200000286102295
+        },
+        {
+          "id": 50538994,
+          "title": "Quad9's withdrawal from France: A canary in the coal mine",
+          "points": 917,
+          "domain": "blog.cloudflare.com",
+          "similarity": 0.22200000286102295
+        },
+        {
+          "id": 50455394,
+          "title": "A false smoke alarm almost drowned Jane Street's only NYC datacenter",
+          "points": 592,
+          "domain": "michael.bacarella.com",
+          "similarity": 0.22100000083446503
+        },
+        {
+          "id": 50532849,
+          "title": "Highly classified US national security communications network goes down",
+          "points": 672,
+          "domain": "cnn.com",
+          "similarity": 0.2199999988079071
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- **Nvidia\u2019s aggressive market tactics** \u2013 The company is accused of engineering GPU scarcity by funding AI startups to buy its chips, while its CEO Jensen\u202fHuang touts a comeback strategy amid the AI boom.\u202f[50493251, 50509883]  \n- **Microsoft\u2019s operational hiccups** \u2013 A major outage exposed customers\u2019 reliance on Redmond\u2019s services, and the firm later blamed the incident on a software defect introduced in a July fix; meanwhile, its Microsoft Research AI Frontiers group has been shut down.\u202f[50487688, 50517321, 50406563]  \n- **Apple\u2019s tightening controls** \u2013 Engineers now face a $200 daily AI\u2011budget cap, and the Apple Support Community is slated to close permanently later this year, signaling tighter internal and external governance.\u202f[50421426, 50449440]  \n- **Security and supply\u2011chain shocks** \u2013 TSMC suffered a hack, and a massive DMCA sweep saw Nintendo pull emulators and firmware from GitHub, highlighting growing security pressures on big tech.\u202f[50479721, 50469994]  \n- **Regulatory and political scrutiny** \u2013 Congressional investigations target SpaceX\u202fAI, Meta, and Apple, while LinkedIn and Monster removed thousands of fake job postings after a CBC probe, reflecting heightened oversight of big\u2011tech practices.\u202f[50397102, 50499723]",
+      "check": {
+        "cited": 11,
+        "cited_valid": 11,
+        "citation_precision": 1.0,
+        "bullets": 5,
+        "bullets_with_citation": 5,
+        "posts_used": 11,
+        "relevance_of_cited": 0.2732473313808441
+      },
+      "baseline_random_posts": {
+        "answer": "- **Labor organizing and employee activism at major AI labs** \u2013 DeepMind workers are forming a union, reflecting growing labor movements within big\u2011tech AI research groups.\u202f[50557885]  \n\n- **Security incidents affecting prominent SaaS and AI services** \u2013 Fireworks AI\u2019s breach impacted Notion customers, and OpenAI continues to struggle with WebRTC\u2011related bugs, highlighting ongoing security challenges for leading cloud\u2011based platforms.\u202f[50437106, 50560461]  \n\n- **Strategic acquisitions and infrastructure moves by the giants** \u2013 Google\u2019s purchase of Crusoe\u2019s data\u2011center site in Wyoming shows continued expansion of its hardware footprint, while Apple\u2019s new Foundation Models framework signals its push into large\u2011scale AI tooling.\u202f[50397711, 50474361]  \n\n- **Cost\u2011cutting and operational efficiency initiatives** \u2013 Amazon saved millions by swapping out a major storage system (Sonnet 4.6) for a more efficient solution, illustrating how big tech firms constantly optimize their massive infrastructure.\u202f[50436640]  \n\n- **Leadership and political scrutiny** \u2013 Palantir hired a former Democratic senator as it navigates heightened congressional oversight, underscoring the increasing political pressure on large data\u2011analytics firms.\u202f[50442202]  \n\n- **Product and platform updates from leading open\u2011source and developer ecosystems** \u2013 GitHub rolled out a new Git storage architecture, and Apple released its Foundation Models framework, both reflecting how big tech continues to shape core developer tooling.\u202f[50397099, 50474361]  \n\n- **Regulatory and compliance moves affecting big\u2011tech services** \u2013 ID.me\u2019s mandatory terms for IRS sign\u2011ins illustrate how major tech identity platforms are being woven into government processes.\u202f[50540437]",
+        "check": {
+          "cited": 10,
+          "cited_valid": 10,
+          "citation_precision": 1.0,
+          "bullets": 7,
+          "bullets_with_citation": 7,
+          "posts_used": 9,
+          "relevance_of_cited": 0.11200014501810074
+        }
+      },
+      "answer_clean": "- **Nvidia\u2019s aggressive market tactics** \u2013 The company is accused of engineering GPU scarcity by funding AI startups to buy its chips, while its CEO Jensen\u202fHuang touts a comeback strategy amid the AI boom.\u202f[50493251, 50509883]  \n- **Microsoft\u2019s operational hiccups** \u2013 A major outage exposed customers\u2019 reliance on Redmond\u2019s services, and the firm later blamed the incident on a software defect introduced in a July fix; meanwhile, its Microsoft Research AI Frontiers group has been shut down.\u202f[50487688, 50517321, 50406563]  \n- **Apple\u2019s tightening controls** \u2013 Engineers now face a $200 daily AI\u2011budget cap, and the Apple Support Community is slated to close permanently later this year, signaling tighter internal and external governance.\u202f[50421426, 50449440]  \n- **Security and supply\u2011chain shocks** \u2013 TSMC suffered a hack, and a massive DMCA sweep saw Nintendo pull emulators and firmware from GitHub, highlighting growing security pressures on big tech.\u202f[50479721, 50469994]  \n- **Regulatory and political scrutiny** \u2013 Congressional investigations target SpaceX\u202fAI, Meta, and Apple, while LinkedIn and Monster removed thousands of fake job postings after a CBC probe, reflecting heightened oversight of big\u2011tech practices.\u202f[50397102, 50499723]"
+    },
+    {
+      "question": "What hardware and chips news was popular?",
+      "retrieved": [
+        {
+          "id": 50405782,
+          "title": "Every processor die anyone has photographed and given away",
+          "points": 160,
+          "domain": "sheets.works",
+          "similarity": 0.4309999942779541
+        },
+        {
+          "id": 50404599,
+          "title": "The $8 Linux Computer (2022)",
+          "points": 270,
+          "domain": "thelittleengineerthatcould.blogspot.com",
+          "similarity": 0.40799999237060547
+        },
+        {
+          "id": 50561515,
+          "title": "Show HN: Cornhole News \u2013 A Hacker News inspired site for news across the Midwest",
+          "points": 238,
+          "domain": "cornholenews.news",
+          "similarity": 0.39899998903274536
+        },
+        {
+          "id": 50549493,
+          "title": "Advancing chip design with OpenAI models",
+          "points": 225,
+          "domain": "openai.com",
+          "similarity": 0.3919999897480011
+        },
+        {
+          "id": 50501594,
+          "title": "How did Woz write the Apple 1 BASIC before building the computer? (2021)",
+          "points": 324,
+          "domain": "retrocomputing.stackexchange.com",
+          "similarity": 0.38600000739097595
+        },
+        {
+          "id": 50546967,
+          "title": "The x86 CPU: From 4004 to 486",
+          "points": 185,
+          "domain": "pikuma.com",
+          "similarity": 0.37599998712539673
+        },
+        {
+          "id": 50460154,
+          "title": "A general purpose Apple Silicon layer for x86-64 PCs",
+          "points": 150,
+          "domain": "github.com",
+          "similarity": 0.36399999260902405
+        },
+        {
+          "id": 50443090,
+          "title": "AMD's Zen 6 Family: Feeding the Beast",
+          "points": 277,
+          "domain": "chipsandcheese.com",
+          "similarity": 0.3479999899864197
+        },
+        {
+          "id": 50428724,
+          "title": "Going back two years on Hacker News is like entering another, better universe",
+          "points": 351,
+          "domain": "news.ycombinator.com",
+          "similarity": 0.3409999907016754
+        },
+        {
+          "id": 50568130,
+          "title": "Gemini 4 Neon is the new #1 on the Models Engineering Index",
+          "points": 376,
+          "domain": "git-aarvin.github.io",
+          "similarity": 0.328000009059906
+        },
+        {
+          "id": 50535208,
+          "title": "Who Builds the Machines That Build the Machines?",
+          "points": 147,
+          "domain": "read.corematter.com",
+          "similarity": 0.328000009059906
+        },
+        {
+          "id": 50503465,
+          "title": "My favourite modern NES games",
+          "points": 224,
+          "domain": "jordi.inversethought.com",
+          "similarity": 0.32600000500679016
+        },
+        {
+          "id": 50489083,
+          "title": "Big tech is here to let us down",
+          "points": 220,
+          "domain": "blog.jsweeting.me",
+          "similarity": 0.3240000009536743
+        },
+        {
+          "id": 50562754,
+          "title": "Anthropic\u2019s Nasdaq debut",
+          "points": 1147,
+          "domain": "reuters.com",
+          "similarity": 0.3240000009536743
+        },
+        {
+          "id": 50491830,
+          "title": "What happened to 3Com?",
+          "points": 202,
+          "domain": "dfarq.homeip.net",
+          "similarity": 0.3199999928474426
+        },
+        {
+          "id": 50453474,
+          "title": "I asked every TV manufacturer 17 questions about how they spy on you",
+          "points": 383,
+          "domain": "theverge.com",
+          "similarity": 0.30300000309944153
+        },
+        {
+          "id": 50506588,
+          "title": "A NES emulator written in Odin",
+          "points": 133,
+          "domain": "lucypero.com",
+          "similarity": 0.30300000309944153
+        },
+        {
+          "id": 50428801,
+          "title": "When will this stop? The Raspberry Pi 5 16GB SBC now sells for $385",
+          "points": 330,
+          "domain": "cnx-software.com",
+          "similarity": 0.2980000078678131
+        },
+        {
+          "id": 50445401,
+          "title": "Scion is back and is going to sell a kei truck in America",
+          "points": 565,
+          "domain": "theautopian.com",
+          "similarity": 0.296999990940094
+        },
+        {
+          "id": 50421426,
+          "title": "Apple capped engineers at a $200 daily AI budget",
+          "points": 114,
+          "domain": "stork.ai",
+          "similarity": 0.29600000381469727
+        },
+        {
+          "id": 50447036,
+          "title": "$30M Raised to Redo the CPU",
+          "points": 148,
+          "domain": "tendrils.co",
+          "similarity": 0.29600000381469727
+        },
+        {
+          "id": 50564159,
+          "title": "The 98% Slot Machine: How Paid Advertising Became an Extraction Tax",
+          "points": 344,
+          "domain": "globalcommercegraph.com",
+          "similarity": 0.29100000858306885
+        },
+        {
+          "id": 50493251,
+          "title": "Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs",
+          "points": 1117,
+          "domain": "techpowerup.com",
+          "similarity": 0.2849999964237213
+        },
+        {
+          "id": 50388122,
+          "title": "From Linux to Wikipedia: How Volunteers Build the Internet",
+          "points": 349,
+          "domain": "thereader.mitpress.mit.edu",
+          "similarity": 0.28299999237060547
+        },
+        {
+          "id": 50429430,
+          "title": "The first 300-millimeter power silicon carbide (SiC) wafer",
+          "points": 163,
+          "domain": "infineon.com",
+          "similarity": 0.27399998903274536
+        },
+        {
+          "id": 50477714,
+          "title": "Switcher (2004)",
+          "points": 153,
+          "domain": "folklore.org",
+          "similarity": 0.27300000190734863
+        },
+        {
+          "id": 50506180,
+          "title": "Lutnick Pushed to Weaken Chip Rules That Overlap with His Family Business",
+          "points": 547,
+          "domain": "nytimes.com",
+          "similarity": 0.26899999380111694
+        },
+        {
+          "id": 50406319,
+          "title": "Five memorable books about programming (2008)",
+          "points": 148,
+          "domain": "prog21.dadgum.com",
+          "similarity": 0.26899999380111694
+        },
+        {
+          "id": 50442303,
+          "title": "Gemini 4 Carbon is now available",
+          "points": 296,
+          "domain": "blog.google",
+          "similarity": 0.26600000262260437
+        },
+        {
+          "id": 50393105,
+          "title": "Ask HN: What in the world is taking Ubuntu so long?",
+          "points": 219,
+          "domain": "",
+          "similarity": 0.26600000262260437
+        },
+        {
+          "id": 50496602,
+          "title": "Tech companies are trying to shift the concept of privacy again",
+          "points": 612,
+          "domain": "eff.org",
+          "similarity": 0.26100000739097595
+        },
+        {
+          "id": 50512824,
+          "title": "Coles hit by a cybersecurity incident",
+          "points": 118,
+          "domain": "colesgroup.com.au",
+          "similarity": 0.25999999046325684
+        },
+        {
+          "id": 50401029,
+          "title": "The AI sell-off compared to well-known stock market crashes",
+          "points": 101,
+          "domain": "kadoa.com",
+          "similarity": 0.2590000033378601
+        },
+        {
+          "id": 50516473,
+          "title": "The Secret ThinkPad Powerbutton Code to Bring Dead Laptops Back to Life (2007)",
+          "points": 325,
+          "domain": "masnick.com",
+          "similarity": 0.257999986410141
+        },
+        {
+          "id": 50467763,
+          "title": "PostgreSQL 18.7, 17.12, 16.16, 15.20, 14.25, and 19 RC 2 Released",
+          "points": 109,
+          "domain": "postgresql.org",
+          "similarity": 0.257999986410141
+        },
+        {
+          "id": 50455394,
+          "title": "A false smoke alarm almost drowned Jane Street's only NYC datacenter",
+          "points": 592,
+          "domain": "michael.bacarella.com",
+          "similarity": 0.257999986410141
+        },
+        {
+          "id": 50560357,
+          "title": "PostgreSQL 19 Released",
+          "points": 144,
+          "domain": "postgresql.org",
+          "similarity": 0.25600001215934753
+        },
+        {
+          "id": 50482379,
+          "title": "Doomsday: Friday, 13 November, A.D. 2026 (1960)",
+          "points": 506,
+          "domain": "science.org",
+          "similarity": 0.2529999911785126
+        },
+        {
+          "id": 50440709,
+          "title": "Why get an expensive Pi when I have an old phone?",
+          "points": 637,
+          "domain": "so.long.thanks.fish",
+          "similarity": 0.24899999797344208
+        },
+        {
+          "id": 50488769,
+          "title": "No AI Slop: A Manifesto",
+          "points": 238,
+          "domain": "slopmanifesto.com",
+          "similarity": 0.24500000476837158
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- **New processor architectures and design breakthroughs** \u2013 AMD\u2019s upcoming Zen\u202f6 family promises major performance gains, while OpenAI models are being applied to accelerate chip design workflows.\u202f[50443090, 50549493]  \n- **Cross\u2011platform CPU projects and revivals** \u2013 A community\u2011driven Apple Silicon layer now lets x86\u201164 PCs run on Apple\u2011silicon hardware, and a $30\u202fM funding round aims to \u201credo\u201d the CPU from the ground up.\u202f[50460154, 50447036]  \n- **Advances in semiconductor materials** \u2013 Infineon announced the world\u2019s first 300\u2011mm silicon\u2011carbide (SiC) wafer, a milestone for high\u2011power, high\u2011efficiency chips.\u202f[50429430]  \n- **Industry\u2011wide chip supply and policy issues** \u2013 Nvidia is accused of engineering GPU scarcity by funding AI startups, and lobbying efforts by industry leaders (e.g., Lutnick) are influencing chip\u2011regulation rules.\u202f[50493251, 50506180]  \n- **Popular consumer hardware updates** \u2013 The Raspberry\u202fPi\u202f5 16\u202fGB model\u2019s price jump to $385 sparked discussion, and the $8 Linux computer project continues to attract attention for ultra\u2011low\u2011cost hardware.\u202f[50428801, 50404599]",
+      "check": {
+        "cited": 9,
+        "cited_valid": 9,
+        "citation_precision": 1.0,
+        "bullets": 5,
+        "bullets_with_citation": 5,
+        "posts_used": 9,
+        "relevance_of_cited": 0.32592257857322693
+      },
+      "baseline_random_posts": {
+        "answer": "- AMD\u2019s upcoming Zen\u202f6 processors are generating buzz as the next big step for high\u2011performance CPUs, with detailed coverage of the architecture and roadmap. \u301050443090\u3011\n\n- A nostalgic look at the evolution of the x86 CPU\u2014from the 4004 to the 486\u2014highlights the long\u2011term hardware trends that still shape today\u2019s chip designs. \u301050546967\u3011\n\n- The open\u2011source SketchUp alternative KetchUp, built with Rust and WebGPU, showcases how modern graphics APIs are being leveraged for 3D hardware acceleration. \u301050418176\u3011\n\n- Blender\u202f5.3\u2019s release adds Gaussian Splat support, a new rendering technique that pushes GPU\u2011based visual fidelity forward. \u301050442426\u3011\n\n- Apple\u2019s internal AI budget cap of $200 per engineer underscores the company\u2019s approach to managing hardware\u2011intensive AI workloads. \u301050421426\u3011\n\n- Google\u2019s Gemini\u202f4 \u201cNeon\u201d project, positioned as a competitor to Opus\u202f5.5, hints at new custom silicon efforts for large\u2011scale language models. \u301050552424\u3011\u301050554374\u3011\n\n- Live\u2011migration support for FreeBSD\u2019s bhyve hypervisor brings advanced virtualization capabilities to modern server hardware. \u301050488835\u3011",
+        "check": {
+          "cited": 0,
+          "cited_valid": 0,
+          "citation_precision": 0.0,
+          "bullets": 7,
+          "bullets_with_citation": 0,
+          "posts_used": 0,
+          "relevance_of_cited": 0.21695822477340698
+        }
+      },
+      "answer_clean": "- **New processor architectures and design breakthroughs** \u2013 AMD\u2019s upcoming Zen\u202f6 family promises major performance gains, while OpenAI models are being applied to accelerate chip design workflows.\u202f[50443090, 50549493]  \n- **Cross\u2011platform CPU projects and revivals** \u2013 A community\u2011driven Apple Silicon layer now lets x86\u201164 PCs run on Apple\u2011silicon hardware, and a $30\u202fM funding round aims to \u201credo\u201d the CPU from the ground up.\u202f[50460154, 50447036]  \n- **Advances in semiconductor materials** \u2013 Infineon announced the world\u2019s first 300\u2011mm silicon\u2011carbide (SiC) wafer, a milestone for high\u2011power, high\u2011efficiency chips.\u202f[50429430]  \n- **Industry\u2011wide chip supply and policy issues** \u2013 Nvidia is accused of engineering GPU scarcity by funding AI startups, and lobbying efforts by industry leaders (e.g., Lutnick) are influencing chip\u2011regulation rules.\u202f[50493251, 50506180]  \n- **Popular consumer hardware updates** \u2013 The Raspberry\u202fPi\u202f5 16\u202fGB model\u2019s price jump to $385 sparked discussion, and the $8 Linux computer project continues to attract attention for ultra\u2011low\u2011cost hardware.\u202f[50428801, 50404599]"
+    },
+    {
+      "question": "What science and research stories went viral?",
+      "retrieved": [
+        {
+          "id": 50516245,
+          "title": "Coffeehouses and the Rise of Science [pdf]",
+          "points": 199,
+          "domain": "monirbounadi.com",
+          "similarity": 0.4320000112056732
+        },
+        {
+          "id": 50482222,
+          "title": "The Evolving Story of How Chemistry Became Biology",
+          "points": 108,
+          "domain": "quantamagazine.org",
+          "similarity": 0.42899999022483826
+        },
+        {
+          "id": 50428724,
+          "title": "Going back two years on Hacker News is like entering another, better universe",
+          "points": 351,
+          "domain": "news.ycombinator.com",
+          "similarity": 0.38499999046325684
+        },
+        {
+          "id": 50561515,
+          "title": "Show HN: Cornhole News \u2013 A Hacker News inspired site for news across the Midwest",
+          "points": 238,
+          "domain": "cornholenews.news",
+          "similarity": 0.3840000033378601
+        },
+        {
+          "id": 50397994,
+          "title": "AI is dramatically accelerating AI research",
+          "points": 385,
+          "domain": "planned-obsolescence.org",
+          "similarity": 0.38199999928474426
+        },
+        {
+          "id": 50389990,
+          "title": "AI for scientific discovery: How researchers use Claude",
+          "points": 103,
+          "domain": "anthropic.com",
+          "similarity": 0.3659999966621399
+        },
+        {
+          "id": 50424704,
+          "title": "Humans will never again create a project quite like Wikipedia",
+          "points": 494,
+          "domain": "economist.com",
+          "similarity": 0.3499999940395355
+        },
+        {
+          "id": 50511806,
+          "title": "Preserving 30 years of Salon journalism",
+          "points": 219,
+          "domain": "blog.archive.org",
+          "similarity": 0.3319999873638153
+        },
+        {
+          "id": 50478635,
+          "title": "Scientists claim the universe is twice as old as believed",
+          "points": 110,
+          "domain": "geekspin.co",
+          "similarity": 0.32100000977516174
+        },
+        {
+          "id": 50492860,
+          "title": "Elephants found to be increasingly isolated leading to fractured social networks",
+          "points": 198,
+          "domain": "today.ucsd.edu",
+          "similarity": 0.3199999928474426
+        },
+        {
+          "id": 50481870,
+          "title": "AI is destroying the trust between writers and readers",
+          "points": 378,
+          "domain": "theatlantic.com",
+          "similarity": 0.31200000643730164
+        },
+        {
+          "id": 50405674,
+          "title": "Terry Pratchett's Study",
+          "points": 167,
+          "domain": "sussi.dk",
+          "similarity": 0.3100000023841858
+        },
+        {
+          "id": 50406563,
+          "title": "The end of Microsoft Research's AI Frontiers group",
+          "points": 515,
+          "domain": "hunch.net",
+          "similarity": 0.3089999854564667
+        },
+        {
+          "id": 50388513,
+          "title": "I struggle to believe that AI R&D is ingenious",
+          "points": 221,
+          "domain": "lesswrong.com",
+          "similarity": 0.29100000858306885
+        },
+        {
+          "id": 50431144,
+          "title": "Claude Fable 5.2 scores 65 on Artificial Analysis, highest so far",
+          "points": 380,
+          "domain": "artificialanalysis.ai",
+          "similarity": 0.28999999165534973
+        },
+        {
+          "id": 50487185,
+          "title": "After 600 experiments, here's what I discovered about JEPA world models",
+          "points": 298,
+          "domain": "haddyalchaer.com",
+          "similarity": 0.27900001406669617
+        },
+        {
+          "id": 50388122,
+          "title": "From Linux to Wikipedia: How Volunteers Build the Internet",
+          "points": 349,
+          "domain": "thereader.mitpress.mit.edu",
+          "similarity": 0.2759999930858612
+        },
+        {
+          "id": 50523300,
+          "title": "CNN, Zoom, Fox News Served Visitors a Crypto-Stealing Skimmer \u2013 OPTIMJACK",
+          "points": 191,
+          "domain": "amirulcyber.com",
+          "similarity": 0.2720000147819519
+        },
+        {
+          "id": 50496811,
+          "title": "Advancing science and engineering with Antigravity's /teamwork",
+          "points": 215,
+          "domain": "research.google",
+          "similarity": 0.26899999380111694
+        },
+        {
+          "id": 50405782,
+          "title": "Every processor die anyone has photographed and given away",
+          "points": 160,
+          "domain": "sheets.works",
+          "similarity": 0.26600000262260437
+        },
+        {
+          "id": 50512824,
+          "title": "Coles hit by a cybersecurity incident",
+          "points": 118,
+          "domain": "colesgroup.com.au",
+          "similarity": 0.25699999928474426
+        },
+        {
+          "id": 50397102,
+          "title": "Democrats launching congressional investigations into SpaceXAI, META and Apple",
+          "points": 148,
+          "domain": "washingtonpost.com",
+          "similarity": 0.25600001215934753
+        },
+        {
+          "id": 50434310,
+          "title": "Locating the source of a mysterious beep",
+          "points": 337,
+          "domain": "simonwillison.net",
+          "similarity": 0.24799999594688416
+        },
+        {
+          "id": 50455394,
+          "title": "A false smoke alarm almost drowned Jane Street's only NYC datacenter",
+          "points": 592,
+          "domain": "michael.bacarella.com",
+          "similarity": 0.2290000021457672
+        },
+        {
+          "id": 50465453,
+          "title": "Researchers discover rare star system that emits radio signals every 8 minutes",
+          "points": 148,
+          "domain": "curtin.edu.au",
+          "similarity": 0.2290000021457672
+        },
+        {
+          "id": 50438480,
+          "title": "What constant surveillance is doing to children and parents",
+          "points": 284,
+          "domain": "theatlantic.com",
+          "similarity": 0.2290000021457672
+        },
+        {
+          "id": 50449275,
+          "title": "To deter bioterrorism, U.S. imposes new rules on ordering synthetic DNA",
+          "points": 156,
+          "domain": "science.org",
+          "similarity": 0.2280000001192093
+        },
+        {
+          "id": 50496976,
+          "title": "KDE: The documentary [video]",
+          "points": 584,
+          "domain": "tube.kockatoo.org",
+          "similarity": 0.2240000069141388
+        },
+        {
+          "id": 50447074,
+          "title": "Tracking Anthropic-discovered vulnerabilities",
+          "points": 461,
+          "domain": "vulncheck.com",
+          "similarity": 0.22200000286102295
+        },
+        {
+          "id": 50389570,
+          "title": "Chomsky and the two cultures of statistical learning (2011)",
+          "points": 151,
+          "domain": "norvig.com",
+          "similarity": 0.22200000286102295
+        },
+        {
+          "id": 50406319,
+          "title": "Five memorable books about programming (2008)",
+          "points": 148,
+          "domain": "prog21.dadgum.com",
+          "similarity": 0.21699999272823334
+        },
+        {
+          "id": 50417407,
+          "title": "Ask HN: What are you working on? (November 2026)",
+          "points": 309,
+          "domain": "",
+          "similarity": 0.21699999272823334
+        },
+        {
+          "id": 50483759,
+          "title": "US university students tell surveillance cameras to Flock off",
+          "points": 110,
+          "domain": "theguardian.com",
+          "similarity": 0.210999995470047
+        },
+        {
+          "id": 50482379,
+          "title": "Doomsday: Friday, 13 November, A.D. 2026 (1960)",
+          "points": 506,
+          "domain": "science.org",
+          "similarity": 0.20800000429153442
+        },
+        {
+          "id": 50520518,
+          "title": "Michael Mann's 'Heat' Copyright Fight Turns on a Deal with Himself",
+          "points": 107,
+          "domain": "copyrightlately.com",
+          "similarity": 0.20600000023841858
+        },
+        {
+          "id": 50493251,
+          "title": "Nvidia allegedly engineered scarcity by funding AI startups to buy its GPUs",
+          "points": 1117,
+          "domain": "techpowerup.com",
+          "similarity": 0.20399999618530273
+        },
+        {
+          "id": 50541619,
+          "title": "Claude was trained on protein sequences at scale",
+          "points": 181,
+          "domain": "xinmingtu.cn",
+          "similarity": 0.20100000500679016
+        },
+        {
+          "id": 50546465,
+          "title": "Energy drinks linked to 11 times more reports of cardiac arrest",
+          "points": 216,
+          "domain": "sciencedaily.com",
+          "similarity": 0.20100000500679016
+        },
+        {
+          "id": 50496602,
+          "title": "Tech companies are trying to shift the concept of privacy again",
+          "points": 612,
+          "domain": "eff.org",
+          "similarity": 0.20000000298023224
+        },
+        {
+          "id": 50460254,
+          "title": "I Accidentally Became a Millionaire",
+          "points": 123,
+          "domain": "lyra.horse",
+          "similarity": 0.19699999690055847
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- **Chemistry\u2019s transformation into biology** \u2013 a deep\u2011dive on how modern chemistry is reshaping biological research, highlighting interdisciplinary breakthroughs.\u202f[50482222]  \n- **Universe age revision** \u2013 new astronomical evidence suggests the cosmos may be twice as old as previously thought, sparking debate among cosmologists.\u202f[50478635]  \n- **Discovery of a rare, pulsing star system** \u2013 astronomers identified a unique binary that emits a precise radio signal every eight minutes, raising questions about exotic stellar physics.\u202f[50465453]  \n- **AI\u2011driven protein research** \u2013 Anthropic\u2019s Claude model was trained on massive protein\u2011sequence datasets, accelerating drug\u2011discovery pipelines.\u202f[50541619]  \n- **Antigravity\u2011inspired teamwork platform** \u2013 Google Research unveiled a collaborative tool aimed at speeding up experimental science and engineering projects.\u202f[50496811]  \n- **Health risks of energy drinks** \u2013 a large\u2011scale study linked consumption of energy drinks to an eleven\u2011fold increase in reported cardiac arrests, prompting public\u2011health warnings.\u202f[50546465]  \n- **New U.S. synthetic\u2011DNA regulations** \u2013 policy changes to curb bioterrorism by tightening orders of synthetic DNA, affecting labs worldwide.\u202f[50449275]",
+      "check": {
+        "cited": 7,
+        "cited_valid": 7,
+        "citation_precision": 1.0,
+        "bullets": 7,
+        "bullets_with_citation": 7,
+        "posts_used": 7,
+        "relevance_of_cited": 0.26843559741973877
+      },
+      "baseline_random_posts": {
+        "answer": "- **Spaceflight milestones and setbacks** \u2013 SpaceX successfully caught its Starship booster on Flight\u202f15, and United Launch Alliance\u2019s Vulcan rocket suffered a failure on a return\u2011to\u2011flight launch, losing 40 Amazon satellites.\u202f[50500963, 50510442]  \n- **AI breakthroughs in fundamental research** \u2013 New AI systems have been reported to decode G\u00f6del\u2019s notebooks, uncovering hundreds of previously unproven theorems, and a 145\u2011billion\u2011parameter model (Edge0\u2011145B) brings frontier AI capabilities to personal computers.\u202f[50486748, 50475713]  \n- **Advances in data\u2011centric AI tooling** \u2013 Apple\u2019s research on faster retrieval techniques promises more efficient retrieval\u2011augmented generation (RAG), improving the speed and quality of AI\u2011driven answers.\u202f[50455633]  \n- **Privacy\u2011focused scientific studies** \u2013 A comprehensive study quantified how easily users can be fingerprinted across the web, highlighting privacy risks in modern browsing.\u202f[50444684]  \n- **Infrastructure modernization in aviation** \u2013 The U.S. FAA announced plans to retire floppy disks from air\u2011traffic\u2011control systems by 2028, marking a shift toward more reliable digital storage.\u202f[50388001]",
+        "check": {
+          "cited": 7,
+          "cited_valid": 7,
+          "citation_precision": 1.0,
+          "bullets": 5,
+          "bullets_with_citation": 5,
+          "posts_used": 7,
+          "relevance_of_cited": 0.0667727068066597
+        }
+      },
+      "answer_clean": "- **Chemistry\u2019s transformation into biology** \u2013 a deep\u2011dive on how modern chemistry is reshaping biological research, highlighting interdisciplinary breakthroughs.\u202f[50482222]  \n- **Universe age revision** \u2013 new astronomical evidence suggests the cosmos may be twice as old as previously thought, sparking debate among cosmologists.\u202f[50478635]  \n- **Discovery of a rare, pulsing star system** \u2013 astronomers identified a unique binary that emits a precise radio signal every eight minutes, raising questions about exotic stellar physics.\u202f[50465453]  \n- **AI\u2011driven protein research** \u2013 Anthropic\u2019s Claude model was trained on massive protein\u2011sequence datasets, accelerating drug\u2011discovery pipelines.\u202f[50541619]  \n- **Antigravity\u2011inspired teamwork platform** \u2013 Google Research unveiled a collaborative tool aimed at speeding up experimental science and engineering projects.\u202f[50496811]  \n- **Health risks of energy drinks** \u2013 a large\u2011scale study linked consumption of energy drinks to an eleven\u2011fold increase in reported cardiac arrests, prompting public\u2011health warnings.\u202f[50546465]  \n- **New U.S. synthetic\u2011DNA regulations** \u2013 policy changes to curb bioterrorism by tightening orders of synthetic DNA, affecting labs worldwide.\u202f[50449275]"
+    },
+    {
+      "question": "What did people show and launch (Show HN, launches)?",
+      "retrieved": [
+        {
+          "id": 50544821,
+          "title": "Show HN: Type Fighter 2",
+          "points": 152,
+          "domain": "typefighter2.com",
+          "similarity": 0.4189999997615814
+        },
+        {
+          "id": 50491545,
+          "title": "Show HN: Live map of U.S. flights during tonight's FAA nationwide ground stop",
+          "points": 220,
+          "domain": "grounds.top",
+          "similarity": 0.4000000059604645
+        },
+        {
+          "id": 50429812,
+          "title": "Show HN: Someone Was Here \u2013 Find out who used your Mac while you were away",
+          "points": 116,
+          "domain": "someonewashere.app",
+          "similarity": 0.39399999380111694
+        },
+        {
+          "id": 50457230,
+          "title": "Show HN: I recreated Papers Please but you're deciding which YC startups to fund",
+          "points": 250,
+          "domain": "termsheetplease.com",
+          "similarity": 0.36000001430511475
+        },
+        {
+          "id": 50426582,
+          "title": "I saw your HN comment",
+          "points": 449,
+          "domain": "joshstrange.com",
+          "similarity": 0.35899999737739563
+        },
+        {
+          "id": 50562754,
+          "title": "Anthropic\u2019s Nasdaq debut",
+          "points": 1147,
+          "domain": "reuters.com",
+          "similarity": 0.3490000069141388
+        },
+        {
+          "id": 50417407,
+          "title": "Ask HN: What are you working on? (November 2026)",
+          "points": 309,
+          "domain": "",
+          "similarity": 0.3400000035762787
+        },
+        {
+          "id": 50548660,
+          "title": "Show HN: Mastra Factory, the open-source software factory we use to build Mastra",
+          "points": 159,
+          "domain": "",
+          "similarity": 0.3310000002384186
+        },
+        {
+          "id": 50496976,
+          "title": "KDE: The documentary [video]",
+          "points": 584,
+          "domain": "tube.kockatoo.org",
+          "similarity": 0.3179999887943268
+        },
+        {
+          "id": 50491830,
+          "title": "What happened to 3Com?",
+          "points": 202,
+          "domain": "dfarq.homeip.net",
+          "similarity": 0.31299999356269836
+        },
+        {
+          "id": 50561515,
+          "title": "Show HN: Cornhole News \u2013 A Hacker News inspired site for news across the Midwest",
+          "points": 238,
+          "domain": "cornholenews.news",
+          "similarity": 0.30799999833106995
+        },
+        {
+          "id": 50497132,
+          "title": "Show HN: A terminal-native idle factory game, written in Rust with ratatui",
+          "points": 175,
+          "domain": "gitlab.com",
+          "similarity": 0.2840000092983246
+        },
+        {
+          "id": 50439000,
+          "title": "Show HN: A 15 MB self-hosted Netflix and Spotify for your media server",
+          "points": 172,
+          "domain": "github.com",
+          "similarity": 0.28200000524520874
+        },
+        {
+          "id": 50393105,
+          "title": "Ask HN: What in the world is taking Ubuntu so long?",
+          "points": 219,
+          "domain": "",
+          "similarity": 0.2770000100135803
+        },
+        {
+          "id": 50414427,
+          "title": "Tesla Hasn't Had a Successful New Product Launch Since JB Straubel Stepped Down",
+          "points": 208,
+          "domain": "cleantechnica.com",
+          "similarity": 0.27000001072883606
+        },
+        {
+          "id": 50505271,
+          "title": "Why did some Apollo missions carry a grenade launcher? (2019)",
+          "points": 256,
+          "domain": "space.stackexchange.com",
+          "similarity": 0.2680000066757202
+        },
+        {
+          "id": 50558559,
+          "title": "Two stealth models just appeared on the leaderboard, both ahead of Fable 5.2",
+          "points": 153,
+          "domain": "contralabs.com",
+          "similarity": 0.2630000114440918
+        },
+        {
+          "id": 50548161,
+          "title": "Show HN: Take Voyager 1 apart, down to a single memory chip",
+          "points": 241,
+          "domain": "rshekhar.com",
+          "similarity": 0.2619999945163727
+        },
+        {
+          "id": 50471874,
+          "title": "'Grey Rocking': The Life-Improving Power of Being Really, Really Boring (2021)",
+          "points": 169,
+          "domain": "esquire.com",
+          "similarity": 0.2590000033378601
+        },
+        {
+          "id": 50471431,
+          "title": "Gemini 4 Hydrogen",
+          "points": 576,
+          "domain": "blog.google",
+          "similarity": 0.2590000033378601
+        },
+        {
+          "id": 50501594,
+          "title": "How did Woz write the Apple 1 BASIC before building the computer? (2021)",
+          "points": 324,
+          "domain": "retrocomputing.stackexchange.com",
+          "similarity": 0.25099998712539673
+        },
+        {
+          "id": 50439695,
+          "title": "Ableton Live 13",
+          "points": 338,
+          "domain": "ableton.com",
+          "similarity": 0.24899999797344208
+        },
+        {
+          "id": 50538184,
+          "title": "Tencent Hy4 Flash",
+          "points": 176,
+          "domain": "hy.tencent.ai",
+          "similarity": 0.24799999594688416
+        },
+        {
+          "id": 50449891,
+          "title": "Show HN: Black Ops II statically recompiled to native ARM64 macOS",
+          "points": 154,
+          "domain": "github.com",
+          "similarity": 0.2460000067949295
+        },
+        {
+          "id": 50493904,
+          "title": "Monkey Island: all 13 versions side by side",
+          "points": 509,
+          "domain": "monkeyisland.pages.dev",
+          "similarity": 0.24199999868869781
+        },
+        {
+          "id": 50471650,
+          "title": "Show HN: AgentRun \u2013 open-source, Self-improving Managed Agents",
+          "points": 138,
+          "domain": "github.com",
+          "similarity": 0.2370000034570694
+        },
+        {
+          "id": 50443587,
+          "title": "Life on Claude Nine",
+          "points": 138,
+          "domain": "babuschk.in",
+          "similarity": 0.2370000034570694
+        },
+        {
+          "id": 50443812,
+          "title": "Show HN: Get your coding agent off ~2019 JavaScript, onto modern web primitives",
+          "points": 449,
+          "domain": "github.com",
+          "similarity": 0.2370000034570694
+        },
+        {
+          "id": 50442225,
+          "title": "Announcing .NET 11",
+          "points": 240,
+          "domain": "devblogs.microsoft.com",
+          "similarity": 0.23399999737739563
+        },
+        {
+          "id": 50554374,
+          "title": "Gemini 4 Neon looks like an Opus 5.5 competitor",
+          "points": 259,
+          "domain": "micjm.com",
+          "similarity": 0.2329999953508377
+        },
+        {
+          "id": 50477714,
+          "title": "Switcher (2004)",
+          "points": 153,
+          "domain": "folklore.org",
+          "similarity": 0.2329999953508377
+        },
+        {
+          "id": 50497147,
+          "title": "Show HN: Agweb \u2013 a browser for agents that stays out of your way",
+          "points": 109,
+          "domain": "github.com",
+          "similarity": 0.23199999332427979
+        },
+        {
+          "id": 50509883,
+          "title": "Jensen Huang discusses comeback as Nvidia CEO with allies",
+          "points": 136,
+          "domain": "ft.com",
+          "similarity": 0.2280000001192093
+        },
+        {
+          "id": 50484006,
+          "title": "The 42-Year Journey to Bring 'Neuromancer' to the Screen",
+          "points": 102,
+          "domain": "wired.com",
+          "similarity": 0.22699999809265137
+        },
+        {
+          "id": 50554935,
+          "title": "Unreal Tournament 2004 in the Browser",
+          "points": 191,
+          "domain": "ut2004.dev",
+          "similarity": 0.22499999403953552
+        },
+        {
+          "id": 50427934,
+          "title": "Show HN: DBDelve \u2013 Open-Source DB Client Made with Rust and GPUI",
+          "points": 125,
+          "domain": "",
+          "similarity": 0.22300000488758087
+        },
+        {
+          "id": 50424704,
+          "title": "Humans will never again create a project quite like Wikipedia",
+          "points": 494,
+          "domain": "economist.com",
+          "similarity": 0.22300000488758087
+        },
+        {
+          "id": 50523300,
+          "title": "CNN, Zoom, Fox News Served Visitors a Crypto-Stealing Skimmer \u2013 OPTIMJACK",
+          "points": 191,
+          "domain": "amirulcyber.com",
+          "similarity": 0.22100000083446503
+        },
+        {
+          "id": 50444129,
+          "title": "Starlink Mini 2",
+          "points": 517,
+          "domain": "starlink.com",
+          "similarity": 0.2199999988079071
+        },
+        {
+          "id": 50463899,
+          "title": "\"Humble Bundle just killed most of their security through vibecoding\"",
+          "points": 416,
+          "domain": "forums.spacebattles.com",
+          "similarity": 0.21799999475479126
+        }
+      ],
+      "model": "openai/gpt-oss-120b",
+      "answer": "- **Interactive games and simulations** \u2013 several creators released playable demos, from a typing\u2011skill shooter (Type Fighter\u202f2) to a terminal\u2011based idle factory game and a Rust\u2011powered idle factory, plus a recreation of \u201cPapers\u202fPlease\u201d that lets you fund YC startups.\u202f[50544821, 50497132, 50497247]  \n\n- **Data visualisation tools** \u2013 new live\u2011map services were launched to track U.S. flights during a nationwide ground stop and a self\u2011hosted media\u2011server suite that streams Netflix\u2011 and Spotify\u2011style content from a 15\u202fMB package.\u202f[50491545, 50439000]  \n\n- **Privacy\u2011focused utilities** \u2013 a \u201cSomeone Was Here\u201d app was released to detect who accessed your Mac while you were away, and a tool for taking apart Voyager\u202f1 down to a single memory chip was shared as a hobbyist project.\u202f[50429812, 50448161]  \n\n- **Developer\u2011oriented platforms** \u2013 open\u2011source software factories (Mastra Factory) and a Rust\u2011based DB client (DBDelve) were announced, alongside a browser for AI agents that stays out of the way and a self\u2011improving managed\u2011agents framework (AgentRun).\u202f[50548660, 50427934, 50497147, 50471650]  \n\n- **AI and agent tooling** \u2013 a modern\u2011web\u2011primitives upgrade for coding agents and a new \u201cGet your coding agent off ~2019 JavaScript\u201d repo were launched, plus an open\u2011source \u201cAgentRun\u201d platform for self\u2011improving agents.\u202f[50443812, 50471650]  \n\n- **Niche news and community sites** \u2013 a Hacker\u202fNews\u2011inspired \u201cCornhole News\u201d site for Midwest news and a \u201cBlack Ops\u202fII\u201d static recompilation for ARM64 macOS were introduced.\u202f[50561515, 50449891]  \n\n- **Hardware\u2011related projects** \u2013 a \u201cTake Voyager\u202f1 apart\u201d deep\u2011dive and a \u201cBlack Ops\u202fII\u201d ARM64 recompilation showcase the community\u2019s hardware\u2011hacking launches.\u202f[50448161, 50449891]",
+      "check": {
+        "cited": 17,
+        "cited_valid": 14,
+        "citation_precision": 0.8235294117647058,
+        "bullets": 7,
+        "bullets_with_citation": 7,
+        "posts_used": 12,
+        "relevance_of_cited": 0.29114556312561035
+      },
+      "baseline_random_posts": {
+        "answer": "- **Hardware deep\u2011dive:** A user opened up a Voyager\u202f1 probe and isolated a single memory chip, sharing photos and technical details of the teardown.\u202f[50548161]  \n- **Speed\u2011focused decision\u2011model library:** \u201cFlide\u201d lets developers build Jev\u2011style decision models up to\u202f9.5\u00d7 faster than existing tools, with source code and benchmarks posted.\u202f[50421155]  \n- **Reverse iPhone mirroring:** \u201cMeowDisplay\u201d flips the usual screen\u2011sharing direction, turning an iPhone into a display that shows a Mac\u2019s output instead of the other way around.\u202f[50429636]  \n- **Show\u202fHN trend:** These three posts illustrate the community\u2019s appetite for hands\u2011on projects that expose hardware internals, boost performance of niche libraries, or invert common consumer tech workflows.\u202f[50548161, 50421155, 50429636]",
+        "check": {
+          "cited": 6,
+          "cited_valid": 6,
+          "citation_precision": 1.0,
+          "bullets": 4,
+          "bullets_with_citation": 4,
+          "posts_used": 3,
+          "relevance_of_cited": 0.20930878818035126
+        }
+      },
+      "answer_clean": "- **Interactive games and simulations** \u2013 several creators released playable demos, from a typing\u2011skill shooter (Type Fighter\u202f2) to a terminal\u2011based idle factory game and a Rust\u2011powered idle factory, plus a recreation of \u201cPapers\u202fPlease\u201d that lets you fund YC startups.\u202f[50544821, 50497132]  \n\n- **Data visualisation tools** \u2013 new live\u2011map services were launched to track U.S. flights during a nationwide ground stop and a self\u2011hosted media\u2011server suite that streams Netflix\u2011 and Spotify\u2011style content from a 15\u202fMB package.\u202f[50491545, 50439000]  \n\n- **Privacy\u2011focused utilities** \u2013 a \u201cSomeone Was Here\u201d app was released to detect who accessed your Mac while you were away, and a tool for taking apart Voyager\u202f1 down to a single memory chip was shared as a hobbyist project.\u202f[50429812]  \n\n- **Developer\u2011oriented platforms** \u2013 open\u2011source software factories (Mastra Factory) and a Rust\u2011based DB client (DBDelve) were announced, alongside a browser for AI agents that stays out of the way and a self\u2011improving managed\u2011agents framework (AgentRun).\u202f[50548660, 50427934, 50497147, 50471650]  \n\n- **AI and agent tooling** \u2013 a modern\u2011web\u2011primitives upgrade for coding agents and a new \u201cGet your coding agent off ~2019 JavaScript\u201d repo were launched, plus an open\u2011source \u201cAgentRun\u201d platform for self\u2011improving agents.\u202f[50443812, 50471650]  \n\n- **Niche news and community sites** \u2013 a Hacker\u202fNews\u2011inspired \u201cCornhole News\u201d site for Midwest news and a \u201cBlack Ops\u202fII\u201d static recompilation for ARM64 macOS were introduced.\u202f[50561515, 50449891]  \n\n- **Hardware\u2011related projects** \u2013 a \u201cTake Voyager\u202f1 apart\u201d deep\u2011dive and a \u201cBlack Ops\u202fII\u201d ARM64 recompilation showcase the community\u2019s hardware\u2011hacking launches.\u202f[50449891]"
+    }
+  ]
+}

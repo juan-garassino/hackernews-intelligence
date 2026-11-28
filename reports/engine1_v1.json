@@ -1,0 +1,219 @@
+{
+  "scored_at": "2026-11-28T05:08:26.661424+00:00",
+  "rows": {
+    "train": 548509,
+    "val": 46697,
+    "test": 27493
+  },
+  "test_window": [
+    "2026-10-24 00:02:46+00:00",
+    "2026-11-19 23:59:46+00:00"
+  ],
+  "viral_rate_test": 0.04292001600407377,
+  "features": {
+    "meta": [
+      "hour_sin",
+      "hour_cos",
+      "weekday",
+      "chars",
+      "words",
+      "caps",
+      "has_url",
+      "show",
+      "ask",
+      "launch",
+      "tell",
+      "kw_politics",
+      "kw_death",
+      "kw_ai",
+      "kw_release",
+      "kw_old",
+      "kw_pdf",
+      "kw_question",
+      "kw_number"
+    ],
+    "history": [
+      "author_n",
+      "author_rate",
+      "author_any",
+      "domain_n",
+      "domain_rate",
+      "url_seen",
+      "url_best"
+    ],
+    "queue": [
+      "queue_1h",
+      "queue_6h",
+      "domain_today",
+      "url_today",
+      "author_today"
+    ],
+    "embeddings": true
+  },
+  "gbm_rounds": 692,
+  "blend_weight": 0.30000000000000004,
+  "gbm_fit_seconds": 567.8640419049916,
+  "test": {
+    "dummy: base rate": {
+      "precision_at_10_per_day": 0.03333333333333334,
+      "lift_at_10": 0.762949275773211,
+      "recall_at_30_per_day": 0.0266814261077001,
+      "spearman_daily": NaN,
+      "pr_auc": 0.04292001600407377,
+      "roc_auc": 0.5,
+      "brier_skill": -8.554414049632975e-05
+    },
+    "metadata only (logistic)": {
+      "precision_at_10_per_day": 0.11481481481481483,
+      "lift_at_10": 2.6279363943299487,
+      "recall_at_30_per_day": 0.0771472085630253,
+      "spearman_daily": 0.0760885217808012,
+      "pr_auc": 0.07198590156970988,
+      "roc_auc": 0.629286870509969,
+      "brier_skill": 0.010418842274263707
+    },
+    "title only (TF-IDF logistic)": {
+      "precision_at_10_per_day": 0.14814814814814814,
+      "lift_at_10": 3.390885670103159,
+      "recall_at_30_per_day": 0.098554606427846,
+      "spearman_daily": 0.201039069230713,
+      "pr_auc": 0.08971356204415956,
+      "roc_auc": 0.6885623172666472,
+      "brier_skill": 0.019812573539716105
+    },
+    "title + metadata (team's model)": {
+      "precision_at_10_per_day": 0.19629629629629625,
+      "lift_at_10": 4.492923512886685,
+      "recall_at_30_per_day": 0.10667778933647463,
+      "spearman_daily": 0.1747706683457507,
+      "pr_auc": 0.10632320123818265,
+      "roc_auc": 0.7025132901375681,
+      "brier_skill": 0.02773088499632914
+    },
+    "+ author, domain, URL history": {
+      "precision_at_10_per_day": 0.2185185185185185,
+      "lift_at_10": 5.00155636340216,
+      "recall_at_30_per_day": 0.1345355437064669,
+      "spearman_daily": 0.19609017577716953,
+      "pr_auc": 0.12668280878831506,
+      "roc_auc": 0.7415221386348307,
+      "brier_skill": 0.03342242297537856
+    },
+    "LightGBM: metadata + history + MiniLM title embedding": {
+      "precision_at_10_per_day": 0.2962962962962963,
+      "lift_at_10": 6.781771340206318,
+      "recall_at_30_per_day": 0.1437057810138242,
+      "spearman_daily": 0.22304052812493821,
+      "pr_auc": 0.14082185861516905,
+      "roc_auc": 0.7569225303983917,
+      "brier_skill": 0.048237145616714217
+    },
+    "LightGBM regression on log(points) + embeddings": {
+      "precision_at_10_per_day": 0.2555555555555556,
+      "lift_at_10": 5.849277780927951,
+      "recall_at_30_per_day": 0.1380038322907082,
+      "spearman_daily": 0.3922872245051741,
+      "pr_auc": 0.1333473662145287,
+      "roc_auc": 0.7446195957788475
+    },
+    "LightGBM lambdarank per day + embeddings": {
+      "precision_at_10_per_day": 0.2518518518518519,
+      "lift_at_10": 5.764505639175372,
+      "recall_at_30_per_day": 0.13597788713773634,
+      "spearman_daily": 0.22509873570366545,
+      "pr_auc": 0.1273892340531017,
+      "roc_auc": 0.7306225188683559
+    },
+    "blend (classifier + regression + ranker)": {
+      "precision_at_10_per_day": 0.288888888888889,
+      "lift_at_10": 6.612227056701163,
+      "recall_at_30_per_day": 0.14316440408831352,
+      "spearman_daily": 0.3001006537341941,
+      "pr_auc": 0.139367778168847,
+      "roc_auc": 0.7593768498782905,
+      "brier_skill": -6.3382747393558905
+    },
+    "blend (LightGBM + TF-IDF logistic)": {
+      "precision_at_10_per_day": 0.27037037037037037,
+      "lift_at_10": 6.188366347938266,
+      "recall_at_30_per_day": 0.14625563474919023,
+      "spearman_daily": 0.21355803611345217,
+      "pr_auc": 0.1368538214019401,
+      "roc_auc": 0.756213239959368,
+      "brier_skill": -6.434855934097432
+    }
+  },
+  "best": "LightGBM: metadata + history + MiniLM title embedding",
+  "diff_vs_team_model_ci95": {
+    "dummy: base rate": [
+      -0.07535136008898001,
+      -0.054386709410447695
+    ],
+    "metadata only (logistic)": [
+      -0.044271810770349314,
+      -0.02627409099177606
+    ],
+    "title only (TF-IDF logistic)": [
+      -0.023297223228191173,
+      -0.010514964199696457
+    ],
+    "+ author, domain, URL history": [
+      0.010272072322173165,
+      0.0303974413342974
+    ],
+    "LightGBM: metadata + history + MiniLM title embedding": [
+      0.020657897449517706,
+      0.04825330983689736
+    ],
+    "LightGBM regression on log(points) + embeddings": [
+      0.010049828314569713,
+      0.04203597515146941
+    ],
+    "LightGBM lambdarank per day + embeddings": [
+      0.006113200594962095,
+      0.03653760710670198
+    ],
+    "blend (classifier + regression + ranker)": [
+      0.01769504455813215,
+      0.047433464510024725
+    ],
+    "blend (LightGBM + TF-IDF logistic)": [
+      0.01877024969710811,
+      0.04240078174372381
+    ]
+  },
+  "shuffled_target": {
+    "precision_at_10_per_day": 0.048148148148148155,
+    "lift_at_10": 1.102037842783527,
+    "recall_at_30_per_day": 0.03494739197489036,
+    "spearman_daily": -0.018930417064343303,
+    "pr_auc": 0.04363361976300199,
+    "roc_auc": 0.49890675615005026,
+    "brier_skill": -0.0007243846802027498
+  },
+  "gbm_regression_rounds": 2340,
+  "ranker_rounds": 266,
+  "importance": {
+    "domain_rate": 81693.0,
+    "author_rate": 46094.0,
+    "caps": 40947.0,
+    "chars": 17256.0,
+    "domain_n": 13911.0,
+    "author_n": 10271.0,
+    "has_url": 9069.0,
+    "show": 7241.0,
+    "kw_politics": 6821.0,
+    "kw_number": 5171.0,
+    "kw_old": 4839.0,
+    "words": 4707.0,
+    "hour_sin": 4612.0,
+    "weekday": 4142.0,
+    "author_today": 4048.0
+  },
+  "peak_ram_gb": 4.626987457275391,
+  "total_seconds": 3099.5672224040027,
+  "data": {
+    "version": "v1",
+    "settings_from": "/home/garassino-juan/.claude-tmp/claude-1000/-home-garassino-juan-Code-004-lewagon-spiced-lewagon/1ac59ce5-be23-4612-8d3e-076e4289142b/scratchpad/hn_reports_backup/engine1_v1.json"
+  }
+}

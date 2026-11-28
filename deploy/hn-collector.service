@@ -1,0 +1,8 @@
+[Unit]
+Description=HN live collector (one snapshot)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/garassino-juan/Code/004-lewagon-spiced/lewagon/project-mvps/hackernews
+ExecStart=/home/garassino-juan/.local/bin/uv run --frozen python -m hnintel.collector
+TimeoutStartSec=240
