@@ -71,11 +71,11 @@ p { font-size: 32px; line-height: 1.35; }
 .legend span { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; color: var(--soft); }
 .sw { width: 28px; height: 28px; border-radius: 5px; display: inline-block; }
 table { width: 100%; border-collapse: collapse; }
-td { font-size: 32px; padding: 22px 16px; border-bottom: 2px solid #D5CEC0; }
+td { font-size: 30px; padding: 14px 16px; border-bottom: 2px solid #D5CEC0; }
 td.v { font-family: 'Space Grotesk'; font-weight: 600; width: 220px; }
 td.r { text-align: right; font-weight: 600; width: 260px; }
 .ok { color: var(--soft); } .bad { color: var(--accent); }
-.statement { font-family: 'Space Grotesk'; font-size: 104px; font-weight: 700; line-height: 1.08; }
+.statement { font-family: 'Space Grotesk'; font-size: 92px; font-weight: 700; line-height: 1.08; }
 .cols { display: flex; gap: 80px; }
 .col { flex: 1; display: flex; flex-direction: column; gap: 22px; }
 .col h3 { font-family: 'Space Grotesk'; font-size: 44px; font-weight: 600; border-bottom: 4px solid var(--accent); padding-bottom: 12px; }
@@ -92,6 +92,15 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
   #hint { display: none; }
   @page { size: 1920px 1080px; margin: 0; }
 }
+
+section { gap: 26px; }
+h2 { font-size: 64px; }
+.subtitle { font-size: 34px; color: var(--soft); margin-top: -16px; }
+.dark .subtitle { color: #C9D3DE; } .red .subtitle { color: #FFE0D6; }
+.explain { font-size: 28px; line-height: 1.45; color: var(--ink); border-left: 6px solid var(--kick); padding-left: 24px; max-width: 1640px; }
+.dark .explain { color: #E6ECF2; } .red .explain { color: #FFF3EE; border-color: #FFE0D6; }
+.bars { gap: 9px; } .bar-track { height: 30px; } .bar-label { font-size: 27px; } .bar-val { font-size: 28px; }
+table.grid td, table.grid th { font-size: 26px; padding: 9px 14px; }
 </style>
 </head>
 <body>
@@ -102,11 +111,13 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <p class="kicker">Reference MVPs · 28 Nov 2026</p>
 <h1>📊 Chart Check<br>🔥 HackerNews</h1>
 <p class="sub">Images · text: what raised the bar 📈 and what didn’t 🧹</p>
+<p class="explain">Two one-week ML bootcamp projects, built end to end as references for the teams. Every number comes from test data that no choice ever saw.</p>
 </section>
 
 <!-- index -->
 <section class="dark">
 <p class="kicker">Index</p>
+<p class="subtitle">From the question to what moved each project</p>
 <div class="index rise">
 <div><span class="n">01</span><span class="t">📖 Preface</span></div>
 <div><span class="n">02</span><span class="t">🎯 How to read the results</span></div>
@@ -120,16 +131,19 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <section>
 <p class="kicker">📖 01 · Preface</p>
 <h2>Two projects, two kinds of data</h2>
+<p class="subtitle">Images and text: one week each, the same method</p>
 <div class="row rise">
 <div class="card cc"><p class="label">📊 Chart Check · images</p><p class="big" style="font-size:56px">Is this chart misleading?</p><p class="small">2,599 real charts · 12 issue types</p></div>
 <div class="card hn"><p class="label">🔥 HackerNews · text</p><p class="big" style="font-size:56px">Will this story go viral?</p><p class="small">630k stories · &gt; 100 points</p></div>
 </div>
+<p class="explain"><b>Chart Check</b> reads a chart image and flags design tricks: a cut axis, 3D, a pie that doesn’t add up. <b>HackerNews</b> reads a new story’s title and who posted it, then ranks the day’s stories by their chance to pass 100 points.</p>
 </section>
 
 <!-- preface: the ladder -->
 <section>
 <p class="kicker">📖 01 · Preface</p>
 <h2>🪜 The same ladder for both</h2>
+<p class="subtitle">Each step adds one idea; every step is scored the same way</p>
 <div class="steps rise">
 <span class="step">🎲 Baseline</span><span class="arrow">→</span>
 <span class="step">🧱 ML / DL</span><span class="arrow">→</span>
@@ -143,38 +157,45 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <div class="card"><p class="label">🗂️ Never edit v1</p><p class="small">cleaned data = a new version</p></div>
 <div class="card"><p class="label">📏 Paired intervals</p><p class="small">same test items, 95% interval</p></div>
 </div>
+<p class="explain">Start with a baseline anyone could build, then models from scratch, then pretrained models (transfer), then fine-tuning them, then new features, with an LLM only as a comparison. Three rules keep it honest: test once, never overwrite the original data, give every gain an interval.</p>
 </section>
 
 <!-- how to read -->
 <section class="alt">
 <p class="kicker">🎯 02 · How to read the results</p>
 <h2>🎯 Two numbers a user would feel</h2>
+<p class="subtitle">Metrics a user would feel, not accuracy</p>
 <div class="row rise">
 <div class="card cc"><p class="label">📊 Chart Check</p><p class="big">93%</p><p style="font-size:32px">misleading charts caught</p><p class="small">only 1 in 10 clean charts gets a false warning</p></div>
 <div class="card hn"><p class="label">🔥 HackerNews</p><p class="big">3 / 10</p><p style="font-size:32px">viral stories in the daily top 10</p><p class="small">random picks: 0.4</p></div>
 </div>
+<p class="explain"><b>Chart Check:</b> we set the alarm so only 1 clean chart in 10 gets a false warning, then count how many misleading charts are caught. <b>HackerNews:</b> each day the model picks its 10 favourite new stories; we count how many pass 100 points. Random picks get 0.4.</p>
 </section>
 
 <!-- results: the five steps -->
 <section>
 <p class="kicker">📈 03 · Results · the ladder</p>
 <h2>🪜 Every step, both projects</h2>
+<p class="subtitle">Where each project gained, and where it stopped</p>
 <table class="grid rise">
 <tr><th style="width:26%">Step</th><th>📊 misleading charts caught</th><th>🔥 viral stories / 10</th></tr>
 <tr><td>🎲 Baseline</td><td class="c">0%</td><td class="h">0.3</td></tr>
+<tr><td>📋 Team’s baseline</td><td class="c">70% EfficientNet</td><td class="h">2.0 title + metadata</td></tr>
 <tr><td>🧱 ML / DL</td><td class="c">58% CNN</td><td class="h">2.2 TF-IDF + history</td></tr>
 <tr><td>🧠 Transfer</td><td class="c">89% SigLIP + CLIP</td><td class="h"><b>3.0</b> MiniLM + LightGBM</td></tr>
 <tr><td>🔧 Fine-tuning</td><td class="c"><b>93%</b> SigLIP</td><td class="h">2.8 BERT ➖</td></tr>
 <tr><td>🆕 New features</td><td class="c">zoomed views ➖</td><td class="h">topics, events ➖</td></tr>
 <tr><td>🤖 AI (compare)</td><td class="c">92% Haiku</td><td class="h">3.0 Haiku ➖</td></tr>
 </table>
-<p class="foot">test data never used for choices · bold = best · ➖ = within noise of the step before</p>
+<p class="explain">Chart Check climbs at every step and peaks with fine-tuning (93%). HackerNews peaks with transfer learning (3.0): a fine-tuned BERT, new features and an LLM all land on the same number.</p>
+<p class="foot">📊 second split (522 test charts; paper’s split: 57% → 90%) · bold = best · ➖ = within noise of the step before</p>
 </section>
 
 <!-- results: chart check -->
 <section class="cc">
 <p class="kicker">📊 03 · Results · Chart Check · images</p>
 <h2>🔧 Fine-tuning a strong encoder wins</h2>
+<p class="subtitle">Misleading charts caught, 522 test charts</p>
 <div class="bars">
 <div class="bar-row"><p class="bar-label">🎲 Dummy</p><div class="bar-track"><div class="fill base" style="width:0.8%"></div></div><p class="bar-val">0%</p></div>
 <div class="bar-row"><p class="bar-label">🧱 CNN from scratch</p><div class="bar-track"><div class="fill ml" style="width:58%"></div></div><p class="bar-val">58%</p></div>
@@ -187,19 +208,22 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <div class="sep"></div>
 <div class="bar-row"><p class="bar-label" style="color:var(--soft)">⚠️ Shortcut check: website only<br><span style="font-size:24px">not a model</span></p><div class="bar-track"><div class="fill shortcut" style="width:76%"></div></div><p class="bar-val" style="color:var(--soft)">76%</p></div>
 </div>
-<p class="foot">% of misleading charts caught at 10% false warnings · 2,077 real training charts, 522 sealed test charts</p>
+<p class="explain">From scratch, 2,000 charts reach 58%. A model pretrained on millions of images jumps to 89%, and fine-tuning its last layers on our charts reaches 93%, the level of the LLM. The striped bar is a warning: knowing only the website already scores 76%.</p>
+<p class="foot">% caught at 10% false warnings · 2,077 training, 522 test charts · paper’s split: 57% → 90%</p>
 </section>
 
 <!-- results: new website -->
 <section class="cc">
 <p class="kicker">📊 03 · Results · Chart Check · images</p>
 <h2>🌐 A website it never saw</h2>
+<p class="subtitle">Is the model reading the chart, or recognising the website?</p>
 <div class="row rise">
 <div class="card"><p class="label">✅ Known websites</p><p class="big">0.98</p></div>
 <div class="card"><p class="label">🌐 Unseen website</p><p class="big">0.89</p></div>
 <div class="card"><p class="label">🪙 Coin flip</p><p class="big grey">0.50</p></div>
 </div>
 <p style="font-size:36px">Weaker, but it still reads the chart.</p>
+<p class="explain">We hide one website from training at a time and test on it. ROC (0.5 = coin flip, 1 = perfect) drops from 0.98 to 0.89: the model still reads charts, but part of its score comes from knowing where a chart was posted.</p>
 <p class="foot">ROC · unseen = each website left out of training in turn (embedding model) · 2,077 real charts</p>
 </section>
 
@@ -207,6 +231,7 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <section class="hn">
 <p class="kicker">🔥 03 · Results · HackerNews · text</p>
 <h2>👤 Who posts + 💬 what the title means</h2>
+<p class="subtitle">Viral stories in each day’s top 10, last 4 weeks</p>
 <div class="bars">
 <div class="bar-row"><p class="bar-label">🎲 Dummy</p><div class="bar-track"><div class="fill base" style="width:10%"></div></div><p class="bar-val">0.3</p></div>
 <div class="bar-row"><p class="bar-label">🧱 Title only</p><div class="bar-track"><div class="fill ml" style="width:46%"></div></div><p class="bar-val">1.5</p></div>
@@ -214,9 +239,10 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <div class="bar-row"><p class="bar-label">🧱 + author &amp; domain history</p><div class="bar-track"><div class="fill ml" style="width:68%"></div></div><p class="bar-val">2.2</p></div>
 <div class="bar-row"><p class="bar-label"><b>🧠 LightGBM + embeddings</b></p><div class="bar-track"><div class="fill ml" style="width:92%"></div></div><p class="bar-val"><b>3.0</b></p></div>
 <div class="bar-row"><p class="bar-label">🔧 Fine-tuned BERT, two towers</p><div class="bar-track"><div class="fill ml" style="width:88%"></div></div><p class="bar-val">2.8</p></div>
-<div class="bar-row"><p class="bar-label">🆕 + same-event, rising topics</p><div class="bar-track"><div class="fill ml" style="width:92%"></div></div><p class="bar-val">3.0</p></div>
+<div class="bar-row"><p class="bar-label">🆕 + same-event crowding</p><div class="bar-track"><div class="fill ml" style="width:92%"></div></div><p class="bar-val">3.0</p></div>
 <div class="bar-row"><p class="bar-label">🤖 + Haiku title score</p><div class="bar-track"><div class="fill llm" style="width:92%"></div></div><p class="bar-val">3.0</p></div>
 </div>
+<p class="explain">The title alone gives 1.5. Adding who posts and from where gives 2.2, and title embeddings in LightGBM reach 3.0. Everything after that stays at 3.0: that is all the information a story has at the moment it is posted.</p>
 <p class="foot">viral stories in each day’s top 10 · test, last 4 weeks, 27,493 stories · the ceiling at posting time</p>
 </section>
 
@@ -224,26 +250,30 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <section class="alt">
 <p class="kicker">🧹 03 · Results · AI curation</p>
 <h2>Cleaner data, same score</h2>
+<p class="subtitle">We cleaned the training data with AI; the test data stayed untouched</p>
 <table class="rise">
 <tr><td class="v">📊 v2</td><td>👀 3 labels fixed by eye</td><td class="r ok">➖ noise</td></tr>
-<tr><td class="v">📊 v3</td><td>🤖 57 labels changed by Sonnet</td><td class="r bad">🔻 worse</td></tr>
+<tr><td class="v">📊 v3</td><td>🤖 57 labels changed by Sonnet</td><td class="r bad" style="width:420px; white-space:nowrap">🔻 worse for simple models</td></tr>
 <tr><td class="v">🔥 v2</td><td>🗑️ 85k junk posts removed</td><td class="r ok">➖ noise</td></tr>
 <tr><td class="v">🔥 v3</td><td>📅 last 12 months only</td><td class="r ok">➖ noise</td></tr>
 <tr><td class="v">🔥 v4</td><td>🤖 23k Haiku-flagged spam removed</td><td class="r ok">➖ noise</td></tr>
 </table>
+<p class="explain">Each row is a new version of the data, compared with the original on the same test. Fixing a few labels or removing junk changed nothing; relabelling 57 charts with Sonnet made simple models worse, because the test follows the original annotators.</p>
 <p class="foot">paired difference vs v1 on the same test · noise = 95% interval contains zero</p>
 </section>
 
 <!-- conclusion -->
 <section class="red center">
 <p class="kicker">🏁 04 · Conclusion</p>
-<p class="statement">🧠 Transfer +<br>🔧 fine-tuning raised the bar.<br>🧹 Cleaning good data<br>did not.</p>
+<p class="statement">🧠 Transfer and 🔧 fine-tuning<br>raised the bar.<br>🧹 Cleaning good data did not.</p>
+<p class="explain">Pretrained models and fine-tuning added information the data already held; cleaning data that was already good did not.</p>
 </section>
 
 <!-- conclusion: what moved each project -->
 <section>
 <p class="kicker">🏁 04 · Conclusion</p>
 <h2>🧗 What moved each project</h2>
+<p class="subtitle">From the team’s baseline to our best, and what made the difference</p>
 <div class="cols rise">
 <div class="col cc"><h3>📊 70% → 93%</h3>
 <p>✅ <b>Fine-tuned SigLIP</b></p>
@@ -255,12 +285,14 @@ td.r { text-align: right; font-weight: 600; width: 260px; }
 <p>⏳ early votes, Dec 1</p></div>
 </div>
 <p style="font-size:34px">🎓 The product is ML. LLM rows are only a comparison.</p>
+<p class="explain"><b>Chart Check:</b> fine-tuning a strong image model. <b>HackerNews:</b> who posts and what the title means; the next level needs early votes, which the live collector is measuring now.</p>
 </section>
 
 <!-- thanks -->
 <section class="dark center" style="gap:36px">
 <p class="kicker">05</p>
 <h1>🙏 Thanks</h1>
+<p class="subtitle">github.com/juan-garassino/chart-check · github.com/juan-garassino/hackernews-intelligence</p>
 <p class="sub">Questions? 💬</p>
 </section>
 
