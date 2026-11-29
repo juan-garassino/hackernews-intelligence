@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs inside the pod (any public image with python3). Env from launch.py:
 #   JOB, RUN_ID, BUCKET, PREFIX, GCS_ACCESS_TOKEN (~1 h), RUNPOD_API_KEY (self-terminate), TIME_BUDGET (s), DATA_FILES, PIP
+#   optional GIT_REPO (owner/repo) + GIT_REF (commit): code from GitHub instead of the storage bundle
 # Pulls code + data from gs://$BUCKET/$PREFIX/, runs `python -m $JOB`, pushes /out to gs://$BUCKET/$PREFIX/runs/$RUN_ID/,
 # then deletes its own pod, whatever happened. A rerun after a container restart stops at once (STATUS already there).
 set -uo pipefail
@@ -34,7 +35,13 @@ trap 'finish "failed: signal"' TERM
 
 if get "$PREFIX/runs/$RUN_ID/STATUS" /tmp/old_status 2>/dev/null; then log "already ran ($(cat /tmp/old_status)), stopping"; terminate; fi
 log "GPU: $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || echo none)"
-get "$PREFIX/code/bundle.tgz" code.tgz && tar xzf code.tgz || finish "failed: code"
+if [ -n "${GIT_REPO:-}" ]; then  # code from GitHub: the exact commit, no git needed (GitHub serves any commit as a tar.gz)
+  log "code: github.com/$GIT_REPO @ ${GIT_REF:-main}"
+  python3 -c "import urllib.request,sys; urllib.request.urlretrieve(sys.argv[1], 'code.tgz')" "https://codeload.github.com/$GIT_REPO/tar.gz/${GIT_REF:-main}" \
+    && tar xzf code.tgz --strip-components=1 && rm code.tgz || finish "failed: code from github"
+else             # code from storage: the bundle uploaded by run_*.sh (works for code not pushed yet)
+  get "$PREFIX/code/bundle.tgz" code.tgz && tar xzf code.tgz || finish "failed: code"
+fi
 for f in ${DATA_FILES:-}; do get "$PREFIX/data/$f" "$f" && tar xf "$f" && rm "$f" || finish "failed: data $f"; done
 log "installing: ${PIP:-nothing}"
 [ -n "${PIP:-}" ] && PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m pip install -q --no-cache-dir ${PIP} 2>&1 | tail -3
