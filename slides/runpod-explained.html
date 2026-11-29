@@ -118,35 +118,36 @@ table.grid td code, .explain code { font-family:'JetBrains Mono','DejaVu Sans Mo
 
 .flow .box { font-size:46px; min-width:420px; padding:34px 36px; } .flow .box small { font-size:28px; }
 .dark .explain code { background:#2C3A4E; color:#E6ECF2; }
+pre.code { flex-shrink: 0; }
 </style>
 </head>
 <body>
 <div id="stage">
 <!-- cover -->
 <section class="dark center" style="gap:30px">
-<p class="kicker">🎓 A beginner’s guide · RunPod</p>
-<h1>☁️ Train on a rented GPU<br>in 4 steps</h1>
-<p class="subtitle">Rent a powerful computer by the minute, use it, give it back</p>
-<p class="explain">Our laptop is too slow to fine-tune big models. So we rent a graphics card (GPU) in the cloud for about <b>$0.89 an hour</b>, only while it trains. Everything in this guide is what we really did for Chart Check and HackerNews: all the training together cost about <b>$6</b>.</p>
+<p class="kicker">🎓 A guide for beginners · RunPod</p>
+<h1>☁️ Train on a rented GPU<br>in 5 steps</h1>
+<p class="subtitle">Rent a powerful computer. Use it. Give it back.</p>
+<p class="explain">A laptop is too slow to fine-tune large models. Thus, we rent a graphics card (GPU) in the cloud. It costs approximately <b>$0.89 per hour</b>, and we pay only while it trains. This guide shows the setup that we used for Chart Check and HackerNews. All the training cost approximately <b>$6</b>.</p>
 </section>
 
 <!-- why -->
 <section>
-<p class="kicker">🤔 Why rent a GPU?</p>
-<h2>Some training is too big for a laptop</h2>
-<p class="subtitle">Same code, very different speed</p>
+<p class="kicker">🤔 Why do we rent a GPU?</p>
+<h2>Some training is too large for a laptop</h2>
+<p class="subtitle">The code is the same. The speed is very different.</p>
 <div class="row rise">
-<div class="card"><p class="label">💻 Laptop CPU</p><p class="big grey" style="font-size:72px">days</p><p class="small">fine-tuning a 400-million-parameter model</p></div>
-<div class="card"><p class="label">🖥️ Rented GPU (RTX 4090)</p><p class="big" style="font-size:72px">24 min</p><p class="small">the same job, about 35 cents</p></div>
+<div class="card"><p class="label">💻 Laptop CPU</p><p class="big grey" style="font-size:72px">days</p><p class="small">to fine-tune a model with 400 million parameters</p></div>
+<div class="card"><p class="label">🖥️ Rented GPU (RTX 4090)</p><p class="big" style="font-size:72px">24 min</p><p class="small">the same task, approximately 35 cents</p></div>
 </div>
-<p class="explain">A GPU does thousands of small calculations at the same time, which is exactly what training a neural network needs. Buying one is expensive; renting one for half an hour is cheap. <b>RunPod</b> is one of the websites that rents them.</p>
+<p class="explain">A GPU does thousands of small calculations at the same time. Neural networks need this type of calculation. A GPU is expensive to buy, but it is cheap to rent for 30 minutes. <b>RunPod</b> is a website that rents GPUs.</p>
 </section>
 
 <!-- analogy -->
 <section class="alt">
 <p class="kicker">🧑‍🍳 The idea in one picture</p>
-<h2>Renting a kitchen to cook one dish</h2>
-<p class="subtitle">You never go to the kitchen: you leave things in a locker</p>
+<h2>Rent a kitchen to cook one dish</h2>
+<p class="subtitle">You do not go to the kitchen. You use a locker.</p>
 <div class="flow rise">
 <div class="box">🏠 Your home<small>= your laptop<br>you write the recipe</small></div>
 <span class="arrow big">→</span>
@@ -154,113 +155,131 @@ table.grid td code, .explain code { font-family:'JetBrains Mono','DejaVu Sans Mo
 <span class="arrow big">⇄</span>
 <div class="box">🍳 Rented kitchen<small>= the GPU pod<br>cooks, then closes</small></div>
 </div>
-<p class="explain">You put the <b>recipe</b> (our code) and the <b>ingredients</b> (our data) in a locker. You rent a kitchen for a short time. A cook there takes everything from the locker, cooks (trains), puts the <b>dish</b> (the results) back in the locker and <b>closes the kitchen so you stop paying</b>. You pick up the dish at home.</p>
+<p class="explain">Put the <b>recipe</b> (our code) and the <b>ingredients</b> (our data) in a locker. Rent a kitchen for a short time. A cook takes everything from the locker and cooks (trains the model). Then the cook puts the <b>dish</b> (the results) in the locker and <b>closes the kitchen</b>. You stop paying. You collect the dish at home. And before all of this, you cook a small portion at home to test the recipe.</p>
 </section>
 
 <!-- 4 steps -->
 <section>
 <p class="kicker">🗺️ The plan</p>
-<h2>Four steps, every time</h2>
-<p class="subtitle">You type steps 1, 2 and 4; step 3 happens by itself</p>
+<h2>Five steps, each time</h2>
+<p class="subtitle">You type steps 0, 1, 2 and 4. Step 3 occurs automatically.</p>
 <div class="steps4 rise">
-<div class="card"><span class="stepnum">1</span><div><p class="label">Put code + data in the locker</p><p class="small">upload to cloud storage</p></div></div>
+<div class="card" style="grid-column:1 / span 2"><span class="stepnum">0</span><div><p class="label">Get the code and data on the laptop, and do a nano run</p><p class="small">test the recipe with a small portion, for free</p></div></div>
+<div class="card"><span class="stepnum">1</span><div><p class="label">Put the code and data in the locker</p><p class="small">upload them to cloud storage</p></div></div>
 <div class="card"><span class="stepnum">2</span><div><p class="label">Rent the kitchen</p><p class="small">one command starts a GPU pod</p></div></div>
-<div class="card"><span class="stepnum">3</span><div><p class="label">It trains and closes itself</p><p class="small">you just wait (and can watch)</p></div></div>
-<div class="card"><span class="stepnum">4</span><div><p class="label">Pick up the results</p><p class="small">download and score them</p></div></div>
+<div class="card"><span class="stepnum">3</span><div><p class="label">The pod trains and stops</p><p class="small">you wait, and you can monitor it</p></div></div>
+<div class="card"><span class="stepnum">4</span><div><p class="label">Collect the results</p><p class="small">download them and score them</p></div></div>
 </div>
-<p class="explain">The next four slides take one step each, with the exact commands we typed in the terminal and what each line means.</p>
+<p class="explain">Each of the next five slides shows one step, with the commands that we typed.</p>
+</section>
+
+<!-- step 0 -->
+<section>
+<p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">0</span> Start on the laptop</p>
+<h2>Get the code and data, then do a nano run</h2>
+<p class="subtitle">Find the problems on the laptop, where they cost nothing</p>
+<pre class="code rise"><span class="c"># the code</span>
+git clone https://github.com/juan-garassino/chart-check &amp;&amp; cd chart-check &amp;&amp; uv sync
+<span class="c"># the data: download the charts, then make them all the same size</span>
+make data &amp;&amp; make prepare</pre>
+<div class="row rise" style="animation-delay:150ms">
+<div class="card"><p class="label">✅ The code runs</p><p class="small">no errors from start to end</p></div>
+<div class="card"><p class="label">✅ The data is correct</p><p class="small">the files are where the code expects them</p></div>
+<div class="card"><p class="label">✅ The result makes sense</p><p class="small">better than the baseline</p></div>
+</div>
+<p class="explain">We did this first, with a nano version of each project. A nano run uses little data and a small model, so it finishes in minutes on the CPU. A mistake on the laptop is free; the same mistake on a rented GPU costs money and time. When the nano run works, go to step 1.</p>
 </section>
 
 <!-- step 1 -->
 <section>
-<p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">1</span> Put code + data in the locker</p>
+<p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">1</span> Put the code and data in the locker</p>
 <h2>Two uploads</h2>
-<p class="subtitle">The code (tiny) before every run, the data (big) once</p>
-<pre class="code rise"><span class="c"># the code: pack the folder into one file, then upload it  (59 KB)</span>
+<p class="subtitle">Upload the code (small) before each run. Upload the data (large) one time.</p>
+<pre class="code rise"><span class="c"># the code: put the folder in one file, then upload it  (59 KB)</span>
 tar czf /tmp/bundle.tgz chartcheck
 gcloud storage cp /tmp/bundle.tgz gs://<span class="s">my-bucket</span>/code/bundle.tgz
 
-<span class="c"># the data: pack the images and the table, then upload  (455 MB, only once)</span>
+<span class="c"># the data: put the images and the table in one file, then upload it  (455 MB, one time)</span>
 tar cf charts.tar data/img data/charts.parquet
 gcloud storage cp charts.tar gs://<span class="s">my-bucket</span>/data/</pre>
-<p class="explain"><code>tar</code> packs a whole folder into one file, like a zip. <code>gcloud storage cp</code> copies a file to the cloud storage (our locker is called a <b>bucket</b>, its addresses start with <code>gs://</code>). We upload the code again before every run so the GPU always gets the latest version.</p>
+<p class="explain"><code>tar</code> puts a full folder into one file, as a zip file does. <code>gcloud storage cp</code> copies a file to cloud storage. Our locker is a <b>bucket</b>, and its addresses start with <code>gs://</code>. Upload the code again before each run. Then the GPU always gets the latest version.</p>
 </section>
 
 <!-- step 2 -->
 <section>
 <p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">2</span> Rent the kitchen</p>
 <h2>One command starts the GPU</h2>
-<p class="subtitle">It says which computer, which program, and which settings</p>
+<p class="subtitle">It sets the computer, the program and the settings</p>
 <pre class="code rise">uv run launch.py start <span class="k">--job</span> chartcheck.gpu.finetune <span class="k">--gpu</span> <span class="s">"NVIDIA GeForce RTX 4090"</span> \
     <span class="k">--data</span> charts.tar <span class="k">--env</span> PRESET=siglip_so400m UNFREEZE=6 <span class="k">--budget</span> 2900</pre>
 <table class="grid rise" style="animation-delay:150ms">
-<tr><th style="width:24%">Option</th><th>In plain words</th></tr>
-<tr><td><code>--job</code></td><td>the Python program to run on the GPU (our training script)</td></tr>
-<tr><td><code>--gpu</code></td><td>which graphics card to rent</td></tr>
-<tr><td><code>--data</code></td><td>which file from the locker to unpack before starting</td></tr>
-<tr><td><code>--env</code></td><td>settings for the program (which model, how many layers to train)</td></tr>
-<tr><td><code>--budget</code></td><td>maximum seconds of training: a time limit, so it can never run forever</td></tr>
+<tr><th style="width:24%">Option</th><th>Meaning</th></tr>
+<tr><td><code>--job</code></td><td>the Python program that runs on the GPU (our training script)</td></tr>
+<tr><td><code>--gpu</code></td><td>the graphics card to rent</td></tr>
+<tr><td><code>--data</code></td><td>the file from the locker to unpack before the start</td></tr>
+<tr><td><code>--env</code></td><td>the settings for the program (the model, the number of layers to train)</td></tr>
+<tr><td><code>--budget</code></td><td>the maximum training time in seconds, so that a run cannot continue forever</td></tr>
 </table>
 </section>
 
 <!-- step 3 -->
 <section>
-<p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">3</span> It trains and closes itself</p>
-<h2>What happens inside the GPU</h2>
-<p class="subtitle">A small script on the GPU does everything in order</p>
+<p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">3</span> The pod trains and stops</p>
+<h2>What occurs inside the GPU</h2>
+<p class="subtitle">A short script on the GPU does all the steps in sequence</p>
 <div class="steps4 rise">
-<div class="card"><p class="label">📥 Takes code + data</p><p class="small">from the locker</p></div>
+<div class="card"><p class="label">📥 Gets the code and data</p><p class="small">from the locker</p></div>
 <div class="card"><p class="label">📦 Installs the libraries</p><p class="small">Keras, pandas…</p></div>
-<div class="card"><p class="label">🏋️ Trains the model</p><p class="small">saving results every 5 minutes</p></div>
-<div class="card"><p class="label">📤 Puts results back, then deletes itself</p><p class="small">you stop paying</p></div>
+<div class="card"><p class="label">🏋️ Trains the model</p><p class="small">saves the results every 5 minutes</p></div>
+<div class="card"><p class="label">📤 Returns the results, then deletes itself</p><p class="small">you stop paying</p></div>
 </div>
-<pre class="code rise" style="animation-delay:150ms">uv run launch.py pods                                   <span class="c"># what is running, and its cost per hour</span>
+<pre class="code rise" style="animation-delay:150ms">uv run launch.py pods                                   <span class="c"># the pods that run, and their cost per hour</span>
 gcloud storage cat gs://<span class="s">my-bucket</span>/runs/<span class="s">&lt;id&gt;</span>/STATUS        <span class="c"># "done" or "failed: ..."</span></pre>
-<p class="explain">We never log into the GPU. A short script (<code>boot.sh</code>) runs there by itself. Its last action is to <b>delete its own GPU</b>, so a forgotten machine never keeps billing.</p>
+<p class="explain">You do not log in to the GPU. A short script (<code>boot.sh</code>) runs there automatically. Its last step deletes its own GPU. Thus, a GPU that you forget does not continue to cost money.</p>
 </section>
 
 <!-- step 4 -->
 <section>
-<p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">4</span> Pick up the results</p>
+<p class="kicker"><span class="stepnum" style="width:40px;height:40px;font-size:24px">4</span> Collect the results</p>
 <h2>Download, then score on the test set</h2>
-<p class="subtitle">Back on the laptop, like any other model</p>
-<pre class="code rise"><span class="c"># copy this run's results from the locker to the laptop</span>
+<p class="subtitle">Do this on the laptop, as for all other models</p>
+<pre class="code rise"><span class="c"># copy the results of this run from the locker to the laptop</span>
 gcloud storage cp <span class="s">"gs://my-bucket/runs/&lt;id&gt;/ft/*"</span> data/ft_next/
 
-<span class="c"># score them on the test charts, against the best model so far</span>
+<span class="c"># score them on the test charts, against the best model</span>
 uv run python -m chartcheck.next_steps</pre>
-<p class="explain">The GPU only <b>trains</b>; judging the model happens on the laptop, on the same test data as every other model. That is how we found that fine-tuning SigLIP raised Chart Check from 89% to 93%.</p>
+<p class="explain">The GPU only <b>trains</b> the model. The laptop measures the model, on the same test data as all other models. With this method, we found that fine-tuning SigLIP increased Chart Check from 89% to 93%.</p>
 </section>
 
 <!-- safety -->
 <section class="alt">
-<p class="kicker">🛡️ Don’t pay for nothing</p>
+<p class="kicker">🛡️ Do not pay for a GPU that does no work</p>
 <h2>Three safety nets</h2>
-<p class="subtitle">A GPU left running costs about $21 a day</p>
+<p class="subtitle">A GPU that you forget costs approximately $21 per day</p>
 <div class="row rise">
-<div class="card"><p class="label">⏱️ Time limit</p><p class="small"><code>--budget</code>: the training stops after N seconds, whatever happens</p></div>
+<div class="card"><p class="label">⏱️ Time limit</p><p class="small"><code>--budget</code> stops the training after N seconds, in all cases</p></div>
 <div class="card"><p class="label">🗑️ Self-delete</p><p class="small">the GPU deletes itself when it finishes or fails</p></div>
-<div class="card"><p class="label">👀 Watcher</p><p class="small">the laptop deletes it at a deadline, just in case</p></div>
+<div class="card"><p class="label">👀 Watcher</p><p class="small">the laptop deletes the GPU at a deadline, if necessary</p></div>
 </div>
 <pre class="code rise" style="animation-delay:150ms">uv run launch.py watch <span class="s">&lt;pod id&gt;</span> --run <span class="s">&lt;id&gt;</span> --deadline 55 &amp;     <span class="c"># the watcher</span>
-uv run launch.py stop <span class="s">&lt;pod id&gt;</span>                                <span class="c"># stop one by hand</span></pre>
-<p class="explain">The watcher was useful for real: one GPU got stuck for 17 minutes on a slow download, and the watcher deleted it.</p>
+uv run launch.py stop <span class="s">&lt;pod id&gt;</span>                                <span class="c"># stop a pod manually</span></pre>
+<p class="explain">The watcher was necessary in a real run. One GPU stopped for 17 minutes on a slow download, and the watcher deleted it.</p>
 </section>
 
 <!-- words -->
 <section>
 <p class="kicker">📖 Words to know</p>
-<h2>Seven words, plain meaning</h2>
-<p class="subtitle">Everything else in this guide is built from these</p>
+<h2>Seven words and their meanings</h2>
+<p class="subtitle">This guide uses these words on all slides</p>
 <table class="grid rise">
 <tr><th style="width:24%">Word</th><th>Meaning</th></tr>
-<tr><td>🖥️ GPU</td><td>a graphics card: very fast at the maths neural networks need</td></tr>
+<tr><td>🖥️ GPU</td><td>a graphics card. It does the calculations of neural networks very quickly.</td></tr>
 <tr><td>📦 Pod</td><td>one rented computer with a GPU, on RunPod</td></tr>
-<tr><td>🪣 Bucket</td><td>a folder in cloud storage (Google Cloud), addresses start with <code>gs://</code></td></tr>
-<tr><td>🧳 Bundle</td><td>our code packed into one file (<code>bundle.tgz</code>)</td></tr>
-<tr><td>🐳 Image</td><td>a ready-made system the pod starts from (we use a public one with PyTorch)</td></tr>
-<tr><td>⚙️ Environment variable</td><td>a named setting given to a program at start, like <code>PRESET=siglip_so400m</code></td></tr>
-<tr><td>📄 STATUS</td><td>a file the pod writes at the end: “done” or “failed”</td></tr>
+<tr><td>🪣 Bucket</td><td>a folder in cloud storage (Google Cloud). Its addresses start with <code>gs://</code>.</td></tr>
+<tr><td>🧳 Bundle</td><td>our code in one file (<code>bundle.tgz</code>)</td></tr>
+<tr><td>🐳 Image</td><td>a ready system that the pod starts from. We use a public image with PyTorch.</td></tr>
+<tr><td>⚙️ Environment variable</td><td>a named setting that a program gets at the start, for example <code>PRESET=siglip_so400m</code></td></tr>
+<tr><td>📄 STATUS</td><td>a file that the pod writes at the end: “done” or “failed”</td></tr>
 </table>
 </section>
 
@@ -268,19 +287,22 @@ uv run launch.py stop <span class="s">&lt;pod id&gt;</span>                     
 <section class="dark">
 <p class="kicker">📋 Cheat sheet</p>
 <h2>All the commands on one slide</h2>
-<p class="subtitle">Once per machine, then four steps per training</p>
-<pre class="code rise" style="font-size:24px; background:#0E1621"><span class="c"># once</span>
+<p class="subtitle">Do the setup one time. Then do the steps for each training.</p>
+<pre class="code rise" style="font-size:21px; background:#0E1621"><span class="c"># one time</span>
 export RUNPOD_API_KEY=…   ·   gcloud auth application-default login   ·   cd runpod &amp;&amp; uv sync
+<span class="c"># 0 laptop: code, data, then a nano run</span>
+git clone https://github.com/juan-garassino/chart-check &amp;&amp; cd chart-check &amp;&amp; uv sync
+make data &amp;&amp; make prepare   ·   then a nano run: a small model on a small part of the data
 <span class="c"># 1 locker</span>
 tar czf /tmp/bundle.tgz chartcheck &amp;&amp; gcloud storage cp /tmp/bundle.tgz gs://my-bucket/code/
 tar cf charts.tar data/img data/charts.parquet &amp;&amp; gcloud storage cp charts.tar gs://my-bucket/data/
-<span class="c"># 2 rent  (or simply: ./runpod/run_siglip.sh, which does 1 + 2 + the watcher)</span>
+<span class="c"># 2 rent  (or use ./runpod/run_siglip.sh: it does steps 1 and 2 and starts the watcher)</span>
 uv run launch.py start --job chartcheck.gpu.finetune --data charts.tar --env PRESET=… --budget 2900
 <span class="c"># 3 wait</span>
 uv run launch.py pods   ·   gcloud storage cat gs://my-bucket/runs/&lt;id&gt;/STATUS
 <span class="c"># 4 collect</span>
 gcloud storage cp "gs://my-bucket/runs/&lt;id&gt;/ft/*" data/ft_next/ &amp;&amp; uv run python -m chartcheck.next_steps</pre>
-<p class="explain">Keep the RunPod key in your shell, never in a file in the repo. The full scripts are in the <code>runpod/</code> folder of each project repo.</p>
+<p class="explain">Keep the RunPod key in your shell. Do not put it in a file in the repo. The full scripts are in the <code>runpod/</code> folder of each project repo.</p>
 </section>
 </div>
 <div id="hint">← → · F fullscreen · P PDF</div>
