@@ -122,13 +122,16 @@ pre.code .c { color: #8FA3B8; } pre.code .k { color: #F08A73; } pre.code .s { co
 .steps4 { display:grid; grid-template-columns:1fr 1fr; gap:20px; } .steps4 .label { font-size:32px; }
 .two { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
 .two .col-head { font-family:'Space Grotesk'; font-size:34px; font-weight:600; margin-bottom:10px; }
-.two pre.code { font-size:23px; }
+.two pre.code { font-size:21px; }
 table.grid td, table.grid th { font-size:27px; padding:11px 14px; border-bottom:2px solid #D5CEC0; text-align:left; vertical-align:top; }
 table.grid th { font-family:'Space Grotesk'; border-bottom:4px solid var(--ink); }
 table.grid td.good { color:#1E8C5A; font-weight:600; } table.grid td.bad { color:var(--accent); font-weight:600; }
 code { font-family:'JetBrains Mono','DejaVu Sans Mono',monospace; font-size:0.9em; background:#ECE8DF; padding:2px 8px; border-radius:6px; }
 .dark code { background:#2C3A4E; color:#E6ECF2; }
-table.grid.tight td, table.grid.tight th { padding:7px 14px; }
+table.grid.tight td, table.grid.tight th { padding:6px 14px; font-size:25px; }
+pre.code.src { font-size:19px; line-height:1.34; padding:16px 22px; }
+pre.code.src .l { display:block; } pre.code.src .l.hl { background:rgba(240,138,115,.16); border-left:4px solid #F08A73; margin-left:-22px; padding-left:18px; }
+pre.code.src .n { color:#5F7389; margin-right:18px; user-select:none; } pre.code.src .gap .n { color:#8FA3B8; }
 .result { font-family:'Space Grotesk'; font-size:120px; font-weight:700; color:var(--blue); line-height:1; }
 </style>
 </head>
@@ -232,11 +235,11 @@ make data &amp;&amp; make prepare                                 <span class="c
 <pre class="code rise">git push   <span class="c"># the pod gets this exact commit</span></pre></div>
 <div><p class="col-head">🔐 B · code from storage</p>
 <pre class="code rise">tar czf bundle.tgz chartcheck   <span class="c"># the code in one file</span>
-gcloud storage cp bundle.tgz gs://<span class="s">my-bucket</span>/code/</pre></div>
+gcloud storage cp bundle.tgz gs://<span class="s">my-bucket</span>/project-mvps/code/</pre></div>
 </div>
 <p class="col-head rise" style="font-family:'Space Grotesk'; font-size:34px; font-weight:600; margin-top:6px">🔐 The data, for A and B (455 MB, one time)</p>
-<pre class="code rise">tar cf charts.tar data/img data/charts.parquet      <span class="c"># the data in one file</span>
-gcloud storage cp charts.tar gs://<span class="s">my-bucket</span>/data/   <span class="c"># upload it</span></pre>
+<pre class="code rise">tar cf charts.tar data/img data/charts.parquet                   <span class="c"># the data in one file</span>
+gcloud storage cp charts.tar gs://<span class="s">my-bucket</span>/project-mvps/data/   <span class="c"># upload it</span></pre>
 <p class="explain">Use A by default. For B, leave out <code>GIT_REPO</code> in step 2.</p>
 </section>
 
@@ -244,14 +247,16 @@ gcloud storage cp charts.tar gs://<span class="s">my-bucket</span>/data/   <span
 <section>
 <p class="kicker"><span class="stepnum">2</span> Rent the pod</p>
 <h2>One command rents the pod</h2>
-<p class="subtitle">Which GPU, which program, which code, which data (simplified)</p>
-<pre class="code rise" style="font-size:23px">uv run launch.py start <span class="k">--job</span> chartcheck.gpu.finetune <span class="k">--gpu</span> <span class="s">"NVIDIA GeForce RTX 4090"</span> \
-  <span class="k">--env</span> GIT_REPO=juan-garassino/chart-check GIT_REF=$(git rev-parse HEAD) PRESET=siglip_so400m_patch14_384 \
-  <span class="k">--pip</span> <span class="s">"keras-hub pandas pyarrow pillow"</span> <span class="k">--data</span> charts.tar <span class="k">--budget</span> 2900</pre>
+<p class="subtitle">Shortened: the full command is in <code>runpod/run_siglip.sh</code></p>
+<pre class="code rise" style="font-size:22px">uv run launch.py start <span class="k">--job</span> chartcheck.gpu.finetune <span class="k">--gpu</span> <span class="s">"NVIDIA GeForce RTX 4090"</span> \
+  <span class="k">--image</span> pytorch/pytorch:2.14.1-cuda12.6-cudnn9-runtime <span class="k">--pip</span> <span class="s">"keras-hub pandas pyarrow pillow"</span> \
+  <span class="k">--env</span> GIT_REPO=juan-garassino/chart-check GIT_REF=$(git rev-parse HEAD) \
+        KERAS_BACKEND=torch PRESET=siglip_so400m_patch14_384 <span class="k">--data</span> charts.tar <span class="k">--budget</span> 2900</pre>
 <table class="grid tight rise" style="animation-delay:150ms">
 <tr><th style="width:18%">Option</th><th>Meaning</th></tr>
 <tr><td><code>--job</code></td><td>the training program to run</td></tr>
-<tr><td><code>--gpu</code></td><td>the graphics card to rent</td></tr>
+<tr><td><code>--gpu</code></td><td>the graphics card to rent (busy? the next one on a list)</td></tr>
+<tr><td><code>--image</code></td><td>the software on the pod: a public Docker image, nothing to build</td></tr>
 <tr><td><code>--env</code></td><td>environment variables: <code>GIT_REPO</code> + <code>GIT_REF</code> (the code, way A), <code>PRESET</code> (the model)</td></tr>
 <tr><td><code>--pip</code></td><td>the libraries to install on the pod</td></tr>
 <tr><td><code>--data</code></td><td>the file to get from storage</td></tr>
@@ -272,9 +277,9 @@ gcloud storage cp charts.tar gs://<span class="s">my-bucket</span>/data/   <span
 <div class="card"><p class="label">📤 Saves results, deletes the pod</p></div>
 </div>
 <pre class="code rise" style="animation-delay:150ms"><span class="c"># on the laptop, while you wait</span>
-uv run launch.py pods                                     <span class="c"># what runs, and its cost</span>
-gcloud storage cat gs://<span class="s">my-bucket</span>/runs/<span class="s">&lt;run id&gt;</span>/STATUS    <span class="c"># "done" or "failed"</span>
-gcloud storage cat gs://<span class="s">my-bucket</span>/runs/<span class="s">&lt;run id&gt;</span>/run.log   <span class="c"># if it failed: why</span></pre>
+uv run launch.py pods                                                  <span class="c"># what runs, and its cost</span>
+gcloud storage cat gs://<span class="s">my-bucket</span>/project-mvps/runs/<span class="s">&lt;run id&gt;</span>/STATUS    <span class="c"># "done" or "failed"</span>
+gcloud storage cat gs://<span class="s">my-bucket</span>/project-mvps/runs/<span class="s">&lt;run id&gt;</span>/run.log   <span class="c"># if it failed: why</span></pre>
 <p class="explain">You do not log in to the pod. Its last step deletes the pod, so you stop paying.</p>
 </section>
 
@@ -283,8 +288,8 @@ gcloud storage cat gs://<span class="s">my-bucket</span>/runs/<span class="s">&l
 <p class="kicker"><span class="stepnum">4</span> Collect the results</p>
 <h2>Download, then score on the test set</h2>
 <p class="subtitle">On the laptop, as for all other models</p>
-<pre class="code rise">gcloud storage cp "gs://<span class="s">my-bucket</span>/runs/<span class="s">&lt;run id&gt;</span>/ft/*" data/ft_next/   <span class="c"># get the results</span>
-uv run python -m chartcheck.next_steps                                <span class="c"># score them</span></pre>
+<pre class="code rise">gcloud storage cp "gs://<span class="s">my-bucket</span>/project-mvps/runs/<span class="s">&lt;run id&gt;</span>/ft/*" data/ft_next/   <span class="c"># get the results</span>
+uv run python -m chartcheck.next_steps                                             <span class="c"># score them</span></pre>
 <div class="row rise" style="animation-delay:150ms">
 <div class="card" style="align-items:center"><p class="label">📊 Misleading charts caught</p><p class="result">89% → 93%</p><p class="small">after fine-tuning SigLIP on the pod</p></div>
 </div>
@@ -311,14 +316,14 @@ uv run launch.py stop <span class="s">&lt;pod id&gt;</span>                     
 <p class="kicker">🧪 Another way · Colab</p>
 <h2>A free GPU in the browser</h2>
 <p class="subtitle">Good for step 0 and for notebooks</p>
-<pre class="code rise"><span class="c"># Runtime → Change runtime type → T4 GPU</span>
-!git clone https://github.com/juan-garassino/chart-check                   <span class="c"># the code</span>
+<pre class="code rise" style="font-size:23px"><span class="c"># Runtime → Change runtime type → T4 GPU</span>
+!git clone https://github.com/juan-garassino/chart-check                                <span class="c"># the code</span>
 %cd chart-check
 !pip install -q keras-hub
-from google.colab import auth; auth.authenticate_user()                    <span class="c"># access to storage</span>
-!gcloud storage cp gs://<span class="s">my-bucket</span>/data/charts.tar . &amp;&amp; tar xf charts.tar   <span class="c"># the data</span>
-!python -m chartcheck.gpu.finetune                                         <span class="c"># train</span>
-!gcloud storage cp -r /out/ft gs://<span class="s">my-bucket</span>/colab/                        <span class="c"># save the results</span></pre>
+from google.colab import auth; auth.authenticate_user()                                 <span class="c"># access to storage</span>
+!gcloud storage cp gs://<span class="s">my-bucket</span>/project-mvps/data/charts.tar . &amp;&amp; tar xf charts.tar   <span class="c"># the data</span>
+!python -m chartcheck.gpu.finetune                                                      <span class="c"># train</span>
+!gcloud storage cp -r /out/ft gs://<span class="s">my-bucket</span>/project-mvps/colab/                        <span class="c"># save the results</span></pre>
 <p class="explain">Free, with time limits. It stops when you close the tab. Do not use SSH tunnels.</p>
 </section>
 
@@ -365,13 +370,14 @@ gcloud run jobs execute train   <span class="c"># run it once</span></pre></div>
 <p class="kicker">📋 Cheat sheet · 1 of 2</p>
 <h2>Set up one time</h2>
 <p class="subtitle">You need a RunPod account with credit and a Google Cloud bucket</p>
-<pre class="code rise" style="background:#0E1621">export RUNPOD_API_KEY=…                             <span class="c"># from the RunPod website, Settings</span>
-gcloud auth login                                   <span class="c"># for gcloud storage</span>
-gcloud auth application-default login               <span class="c"># for launch.py</span>
+<pre class="code rise" style="background:#0E1621">export RUNPOD_API_KEY=…                                          <span class="c"># from the RunPod website, Settings</span>
+<span class="c"># in runpod/launch.py, line 29: BUCKET = your bucket</span>
+gcloud auth login                                                <span class="c"># for gcloud storage</span>
+gcloud auth application-default login                            <span class="c"># for launch.py</span>
 git clone https://github.com/juan-garassino/chart-check &amp;&amp; cd chart-check
-uv sync &amp;&amp; make data &amp;&amp; make prepare                <span class="c"># code + data on the laptop</span>
+uv sync &amp;&amp; make data &amp;&amp; make prepare                             <span class="c"># code + data on the laptop</span>
 tar cf charts.tar data/img data/charts.parquet
-gcloud storage cp charts.tar gs://my-bucket/data/   <span class="c"># the data, one time</span></pre>
+gcloud storage cp charts.tar gs://my-bucket/project-mvps/data/   <span class="c"># the data, one time</span></pre>
 <p class="explain">Keep the RunPod key in your shell, never in a file.</p>
 </section>
 
@@ -385,14 +391,95 @@ gcloud storage cp charts.tar gs://my-bucket/data/   <span class="c"># the data, 
 git push
 cd runpod
 <span class="c"># 2  rent the pod: it shows the pod id and the run id</span>
-uv run launch.py start --job … --gpu … --env GIT_REPO=… GIT_REF=… --pip "…" --data charts.tar --budget 2900
+uv run launch.py start --job … --gpu … --image … --env GIT_REPO=… GIT_REF=… --pip "…" --data charts.tar --budget 2900
 uv run launch.py watch &lt;pod id&gt; --run &lt;run id&gt; --deadline 55 &amp;
 <span class="c"># 3  wait</span>
-gcloud storage cat gs://my-bucket/runs/&lt;run id&gt;/STATUS
+gcloud storage cat gs://my-bucket/project-mvps/runs/&lt;run id&gt;/STATUS
 <span class="c"># 4  collect and score</span>
-gcloud storage cp "gs://my-bucket/runs/&lt;run id&gt;/ft/*" ../data/ft_next/
+gcloud storage cp "gs://my-bucket/project-mvps/runs/&lt;run id&gt;/ft/*" ../data/ft_next/
 cd .. &amp;&amp; uv run python -m chartcheck.next_steps</pre>
 <p class="explain">Keep <code>--budget</code> under 3000 (50 min): the storage access lasts 1 hour.</p>
+</section>
+
+<!-- code divider -->
+<section class="dark center" style="gap:30px">
+<p class="kicker">📎 Nothing hidden</p>
+<h2>The code, line by line</h2>
+<p class="subtitle"><code>launch.py</code> runs on your laptop. <code>boot.sh</code> runs on the pod.</p>
+<p class="explain">Two small files, no SDK: plain HTTP to RunPod, to Google Cloud Storage and to GitHub.</p>
+<p class="mini">Not shown: <code>launch.py</code> lines 1–26 (description, imports), 119–148 (the command-line options), and <code>boot.sh</code> lines 1–6 (a comment).</p>
+</section>
+
+<!-- code 1 -->
+<section>
+<p class="kicker">📎 The code · 1 of 8</p>
+<h2>Settings, and one function for the API</h2>
+<p class="subtitle"><code>runpod/launch.py</code>, lines 27–42</p>
+<pre class="code src rise"><span class="l"><span class="n"> 27</span>GQL = &quot;https://api.runpod.io/graphql&quot;</span><span class="l"><span class="n"> 28</span>HERE = Path(__file__).parent</span><span class="l hl"><span class="n"> 29</span>BUCKET, PREFIX = &quot;garassino-ml-artifacts&quot;, &quot;project-mvps&quot;</span><span class="l"><span class="n"> 30</span>IMAGE = &quot;tensorflow/tensorflow:2.21.0-gpu&quot;</span><span class="l"><span class="n"> 31</span>FALLBACK = [&quot;NVIDIA RTX A5000&quot;, &quot;NVIDIA RTX A4500&quot;, &quot;NVIDIA RTX A4000&quot;, &quot;NVIDIA RTX 4000 Ada Generation&quot;,</span><span class="l"><span class="n"> 32</span>            &quot;NVIDIA RTX 2000 Ada Generation&quot;, &quot;NVIDIA GeForce RTX 3090&quot;, &quot;NVIDIA GeForce RTX 4090&quot;, &quot;NVIDIA A40&quot;,</span><span class="l"><span class="n"> 33</span>            &quot;NVIDIA L4&quot;]<span class="c">  # no Blackwell: these images lack sm_120</span></span><span class="l"><span class="n"> 34</span> </span><span class="l"><span class="n"> 35</span> </span><span class="l"><span class="n"> 36</span>def gql(query: str) -&gt; dict:</span><span class="l hl"><span class="n"> 37</span>    r = requests.post(GQL, params={&quot;api_key&quot;: os.environ[&quot;RUNPOD_API_KEY&quot;]}, json={&quot;query&quot;: query}, timeout=60)</span><span class="l"><span class="n"> 38</span>    r.raise_for_status()</span><span class="l"><span class="n"> 39</span>    out = r.json()</span><span class="l"><span class="n"> 40</span>    if out.get(&quot;errors&quot;):</span><span class="l"><span class="n"> 41</span>        raise RuntimeError(out[&quot;errors&quot;])</span><span class="l"><span class="n"> 42</span>    return out[&quot;data&quot;]</span></pre>
+<p class="explain">Plain HTTP to RunPod's GraphQL API. Change <code>BUCKET</code> (line 29) to your bucket.</p>
+</section>
+
+<!-- code 2 -->
+<section>
+<p class="kicker">📎 The code · 2 of 8</p>
+<h2>start: build the pod request</h2>
+<p class="subtitle"><code>runpod/launch.py</code>, lines 56–72</p>
+<pre class="code src rise"><span class="l"><span class="n"> 56</span>def start(a) -&gt; None:</span><span class="l"><span class="n"> 57</span>    run_id = a.run or datetime.now(timezone.utc).strftime(&quot;%Y%m%d-%H%M%S&quot;)</span><span class="l"><span class="n"> 58</span>    token = fresh_token()</span><span class="l"><span class="n"> 59</span>    env = {&quot;JOB&quot;: a.job, &quot;RUN_ID&quot;: run_id, &quot;BUCKET&quot;: BUCKET, &quot;PREFIX&quot;: PREFIX, &quot;GCS_ACCESS_TOKEN&quot;: token,</span><span class="l hl"><span class="n"> 60</span>           &quot;RUNPOD_API_KEY&quot;: os.environ[&quot;RUNPOD_API_KEY&quot;], &quot;TIME_BUDGET&quot;: str(a.budget),</span><span class="l"><span class="n"> 61</span>           &quot;DATA_FILES&quot;: &quot; &quot;.join(a.data), &quot;PIP&quot;: a.pip,</span><span class="l hl"><span class="n"> 62</span>           &quot;BOOT_B64&quot;: base64.b64encode((HERE / &quot;boot.sh&quot;).read_bytes()).decode(),</span><span class="l"><span class="n"> 63</span>           **dict(kv.split(&quot;=&quot;, 1) for kv in a.env)}</span><span class="l"><span class="n"> 64</span>    env_gql = &quot;, &quot;.join(f&#x27;{{key: &quot;{k}&quot;, value: {json.dumps(v)}}}&#x27; for k, v in env.items())</span><span class="l hl"><span class="n"> 65</span>    args = &#x27;bash -c \\&quot;echo $BOOT_B64 | base64 -d &gt; /boot.sh &amp;&amp; bash /boot.sh\\&quot;&#x27;</span><span class="l"><span class="n"> 66</span>    q = (f&#x27;mutation {{ podFindAndDeployOnDemand(input: {{ cloudType: {a.cloud}, gpuCount: 1, gpuTypeId: &quot;{a.gpu}&quot;, &#x27;</span><span class="l"><span class="n"> 67</span>         f&#x27;name: &quot;project-mvps-{run_id}&quot;, imageName: &quot;{a.image}&quot;, containerDiskInGb: {a.disk}, volumeInGb: 0, &#x27;</span><span class="l"><span class="n"> 68</span>         f&#x27;minVcpuCount: 4, minMemoryInGb: 15, dockerArgs: &quot;{args}&quot;, env: [{env_gql}] }}) &#x27;</span><span class="l"><span class="n"> 69</span>         f&#x27;{{ id machineId costPerHr }} }}&#x27;)</span><span class="l"><span class="n"> 70</span>    if a.dry_run:</span><span class="l"><span class="n"> 71</span>        print(q.replace(token, &quot;***&quot;).replace(os.environ[&quot;RUNPOD_API_KEY&quot;], &quot;***&quot;)[:3000])</span><span class="l"><span class="n"> 72</span>        return</span></pre>
+<p class="explain">The pod gets <code>boot.sh</code>, your RunPod key (to delete itself) and a 1-hour storage token.</p>
+</section>
+
+<!-- code 3 -->
+<section>
+<p class="kicker">📎 The code · 3 of 8</p>
+<h2>Rent a GPU, or delete a pod</h2>
+<p class="subtitle"><code>runpod/launch.py</code>, lines 73–85, 95–97</p>
+<pre class="code src rise"><span class="l hl"><span class="n"> 73</span>    gpus = [a.gpu] + [g for g in FALLBACK if g != a.gpu]</span><span class="l hl"><span class="n"> 74</span>    for cloud in (&quot;SECURE&quot;, &quot;COMMUNITY&quot;) if a.cloud == &quot;SECURE&quot; else (&quot;COMMUNITY&quot;,):</span><span class="l"><span class="n"> 75</span>        for gpu in gpus:</span><span class="l"><span class="n"> 76</span>            try:</span><span class="l"><span class="n"> 77</span>                pod = gql(q.replace(f&#x27;gpuTypeId: &quot;{a.gpu}&quot;&#x27;, f&#x27;gpuTypeId: &quot;{gpu}&quot;&#x27;)</span><span class="l"><span class="n"> 78</span>                          .replace(f&quot;cloudType: {a.cloud}&quot;, f&quot;cloudType: {cloud}&quot;))[&quot;podFindAndDeployOnDemand&quot;]</span><span class="l"><span class="n"> 79</span>            except RuntimeError as e:</span><span class="l"><span class="n"> 80</span>                print(f&quot;{gpu} ({cloud}): {str(e)[:80]}&quot;, file=sys.stderr)</span><span class="l"><span class="n"> 81</span>                continue</span><span class="l"><span class="n"> 82</span>            print(json.dumps({&quot;pod&quot;: pod[&quot;id&quot;], &quot;run&quot;: run_id, &quot;gpu&quot;: gpu, &quot;cloud&quot;: cloud,</span><span class="l"><span class="n"> 83</span>                              &quot;cost_per_hr&quot;: pod[&quot;costPerHr&quot;]}))</span><span class="l"><span class="n"> 84</span>            return</span><span class="l"><span class="n"> 85</span>    sys.exit(&quot;no GPU available in the list&quot;)</span><span class="l gap"><span class="n">  ⋮</span></span><span class="l"><span class="n"> 95</span>def stop(a) -&gt; None:</span><span class="l hl"><span class="n"> 96</span>    gql(f&#x27;mutation {{ podTerminate(input: {{podId: &quot;{a.pod}&quot;}}) }}&#x27;)</span><span class="l"><span class="n"> 97</span>    print(&quot;deleted&quot;, a.pod)</span></pre>
+<p class="explain">Your <code>--gpu</code> first, then the list on lines 31–33. It prints which GPU you got.</p>
+</section>
+
+<!-- code 4 -->
+<section>
+<p class="kicker">📎 The code · 4 of 8</p>
+<h2>The storage token, and the list of pods</h2>
+<p class="subtitle"><code>runpod/launch.py</code>, lines 45–53, 88–92</p>
+<pre class="code src rise"><span class="l"><span class="n"> 45</span>def fresh_token() -&gt; str:</span><span class="l"><span class="n"> 46</span>    &quot;&quot;&quot;A new 60-minute token from the gcloud application-default refresh token (gcloud&#x27;s own may be half used up).&quot;&quot;&quot;</span><span class="l"><span class="n"> 47</span>    adc = json.loads((Path.home() / &quot;.config&quot; / &quot;gcloud&quot; / &quot;application_default_credentials.json&quot;).read_text())</span><span class="l"><span class="n"> 48</span>    r = requests.post(&quot;https://oauth2.googleapis.com/token&quot;, timeout=30, data={</span><span class="l"><span class="n"> 49</span>        &quot;client_id&quot;: adc[&quot;client_id&quot;], &quot;client_secret&quot;: adc[&quot;client_secret&quot;],</span><span class="l"><span class="n"> 50</span>        &quot;refresh_token&quot;: adc[&quot;refresh_token&quot;], &quot;grant_type&quot;: &quot;refresh_token&quot;})</span><span class="l"><span class="n"> 51</span>    r.raise_for_status()</span><span class="l hl"><span class="n"> 52</span>    assert r.json()[&quot;expires_in&quot;] &gt; 3000</span><span class="l"><span class="n"> 53</span>    return r.json()[&quot;access_token&quot;]</span><span class="l gap"><span class="n">  ⋮</span></span><span class="l"><span class="n"> 88</span>def pods(_=None) -&gt; list:</span><span class="l"><span class="n"> 89</span>    data = gql(&quot;query { myself { pods { id name desiredStatus costPerHr runtime { uptimeInSeconds } } } }&quot;)</span><span class="l"><span class="n"> 90</span>    out = data[&quot;myself&quot;][&quot;pods&quot;]</span><span class="l"><span class="n"> 91</span>    print(json.dumps(out, indent=1))</span><span class="l"><span class="n"> 92</span>    return out</span></pre>
+<p class="explain">The token lasts 1 hour, so the job must end before that.</p>
+</section>
+
+<!-- code 5 -->
+<section>
+<p class="kicker">📎 The code · 5 of 8</p>
+<h2>watch: the safety net on the laptop</h2>
+<p class="subtitle"><code>runpod/launch.py</code>, lines 100–118</p>
+<pre class="code src rise"><span class="l"><span class="n">100</span>def watch(a) -&gt; None:</span><span class="l"><span class="n">101</span>    &quot;&quot;&quot;Wait until the run&#x27;s STATUS file exists or the deadline passes; delete the pod either way.&quot;&quot;&quot;</span><span class="l"><span class="n">102</span>    t0, status = time.time(), None</span><span class="l"><span class="n">103</span>    while time.time() - t0 &lt; a.deadline * 60:</span><span class="l hl"><span class="n">104</span>        r = subprocess.run([&quot;gcloud&quot;, &quot;storage&quot;, &quot;cat&quot;, f&quot;gs://{BUCKET}/{PREFIX}/runs/{a.run}/STATUS&quot;],</span><span class="l"><span class="n">105</span>                           capture_output=True, text=True)</span><span class="l"><span class="n">106</span>        if r.returncode == 0:</span><span class="l"><span class="n">107</span>            status = r.stdout.strip()</span><span class="l"><span class="n">108</span>            break</span><span class="l hl"><span class="n">109</span>        if not any(p[&quot;id&quot;] == a.pod for p in gql(&quot;query { myself { pods { id } } }&quot;)[&quot;myself&quot;][&quot;pods&quot;]):</span><span class="l"><span class="n">110</span>            status = &quot;pod gone without a STATUS file&quot;</span><span class="l"><span class="n">111</span>            break</span><span class="l"><span class="n">112</span>        time.sleep(30)</span><span class="l"><span class="n">113</span>    time.sleep(20)</span><span class="l"><span class="n">114</span>    alive = [p for p in pods() if p[&quot;id&quot;] == a.pod]</span><span class="l"><span class="n">115</span>    if alive:</span><span class="l hl"><span class="n">116</span>        stop(argparse.Namespace(pod=a.pod))</span><span class="l"><span class="n">117</span>    print(&quot;status:&quot;, status or f&quot;deadline {a.deadline} min reached&quot;)</span><span class="l"><span class="n">118</span>    sys.exit(0 if status == &quot;done&quot; else 1)</span></pre>
+<p class="explain">Every 30 s: is there a STATUS file? Is the pod still there? At the deadline: delete it.</p>
+</section>
+
+<!-- code 6 -->
+<section>
+<p class="kicker">📎 The code · 6 of 8</p>
+<h2>boot.sh: setup and helpers</h2>
+<p class="subtitle"><code>runpod/boot.sh</code>, lines 7–11, 34–45</p>
+<pre class="code src rise"><span class="l"><span class="n">  7</span>set -uo pipefail</span><span class="l"><span class="n">  8</span>mkdir -p /out /work &amp;&amp; cd /work</span><span class="l hl"><span class="n">  9</span>exec &gt; &gt;(tee -a /out/run.log) 2&gt;&amp;1</span><span class="l"><span class="n"> 10</span>log() { echo &quot;[$(date -u +%H:%M:%S)] $*&quot;; }</span><span class="l"><span class="n"> 11</span>cat &gt; /gcs.py &lt;&lt;&#x27;PY&#x27;</span><span class="l gap"><span class="n">  ⋮</span></span><span class="l"><span class="n"> 34</span>PY</span><span class="l"><span class="n"> 35</span>get() { python3 /gcs.py get &quot;$1&quot; &quot;$2&quot;; }</span><span class="l"><span class="n"> 36</span>push() {<span class="c">  # every file in /out → gs://$BUCKET/$PREFIX/runs/$RUN_ID/</span></span><span class="l"><span class="n"> 37</span>  for f in $(cd /out &amp;&amp; find . -type f | sed &#x27;s|^\./||&#x27;); do</span><span class="l"><span class="n"> 38</span>    python3 /gcs.py put &quot;/out/$f&quot; &quot;$PREFIX/runs/$RUN_ID/$f&quot; || log &quot;upload failed: $f&quot;</span><span class="l"><span class="n"> 39</span>  done</span><span class="l"><span class="n"> 40</span>}</span><span class="l"><span class="n"> 41</span>terminate() {<span class="c">  # RunPod API: delete this pod, then wait for the end</span></span><span class="l"><span class="n"> 42</span>  log &quot;deleting pod ${RUNPOD_POD_ID:-?}&quot;; python3 /gcs.py terminate || log &quot;self-terminate failed&quot;; sleep infinity</span><span class="l"><span class="n"> 43</span>}</span><span class="l hl"><span class="n"> 44</span>finish() { trap - TERM; echo &quot;$1&quot; &gt; /out/STATUS; log &quot;$1&quot;; push; terminate; }<span class="c">  # runs once</span></span><span class="l"><span class="n"> 45</span>trap &#x27;finish &quot;failed: signal&quot;&#x27; TERM</span></pre>
+<p class="explain">Everything goes to <code>run.log</code>. <code>finish</code> runs once: STATUS, upload, delete.</p>
+</section>
+
+<!-- code 7 -->
+<section>
+<p class="kicker">📎 The code · 7 of 8</p>
+<h2>gcs.py: storage, and the self-delete</h2>
+<p class="subtitle"><code>runpod/boot.sh</code>, lines 12–33</p>
+<pre class="code src rise"><span class="l"><span class="n"> 12</span>import json, os, sys, urllib.parse, urllib.request</span><span class="l"><span class="n"> 13</span>B, T = os.environ[&quot;BUCKET&quot;], os.environ[&quot;GCS_ACCESS_TOKEN&quot;]</span><span class="l hl"><span class="n"> 14</span>def req(url, data=None, method=&quot;GET&quot;, ctype=None):</span><span class="l hl"><span class="n"> 15</span>    headers = {&quot;Authorization&quot;: f&quot;Bearer {T}&quot;, **({&quot;Content-Type&quot;: ctype} if ctype else {})}</span><span class="l hl"><span class="n"> 16</span>    r = urllib.request.Request(url, data=data, method=method, headers=headers)</span><span class="l hl"><span class="n"> 17</span>    return urllib.request.urlopen(r, timeout=600)</span><span class="l"><span class="n"> 18</span>cmd = sys.argv[1]</span><span class="l"><span class="n"> 19</span>if cmd == &quot;get&quot;:</span><span class="l"><span class="n"> 20</span>    url = f&quot;https://storage.googleapis.com/storage/v1/b/{B}/o/{urllib.parse.quote(sys.argv[2], safe=&#x27;&#x27;)}?alt=media&quot;</span><span class="l"><span class="n"> 21</span>    with req(url) as r, open(sys.argv[3], &quot;wb&quot;) as f:</span><span class="l"><span class="n"> 22</span>        while chunk := r.read(1 &lt;&lt; 20):</span><span class="l"><span class="n"> 23</span>            f.write(chunk)</span><span class="l"><span class="n"> 24</span>elif cmd == &quot;put&quot;:</span><span class="l"><span class="n"> 25</span>    name = urllib.parse.quote(sys.argv[3], safe=&quot;&quot;)</span><span class="l"><span class="n"> 26</span>    with open(sys.argv[2], &quot;rb&quot;) as f:</span><span class="l"><span class="n"> 27</span>        url = f&quot;https://storage.googleapis.com/upload/storage/v1/b/{B}/o?uploadType=media&amp;name={name}&quot;</span><span class="l"><span class="n"> 28</span>        req(url, f.read(), &quot;POST&quot;, &quot;application/octet-stream&quot;).read()</span><span class="l hl"><span class="n"> 29</span>elif cmd == &quot;terminate&quot;:</span><span class="l hl"><span class="n"> 30</span>    q = json.dumps({&quot;query&quot;: &#x27;mutation { podTerminate(input: {podId: &quot;%s&quot;}) }&#x27; % os.environ[&quot;RUNPOD_POD_ID&quot;]}).encode()</span><span class="l"><span class="n"> 31</span>    url = f&quot;https://api.runpod.io/graphql?api_key={os.environ[&#x27;RUNPOD_API_KEY&#x27;]}&quot;</span><span class="l"><span class="n"> 32</span>    r = urllib.request.Request(url, data=q, headers={&quot;Content-Type&quot;: &quot;application/json&quot;})</span><span class="l"><span class="n"> 33</span>    print(urllib.request.urlopen(r, timeout=60).read().decode())</span></pre>
+<p class="explain">Storage with the token. The delete with your RunPod key.</p>
+</section>
+
+<!-- code 8 -->
+<section>
+<p class="kicker">📎 The code · 8 of 8</p>
+<h2>boot.sh: the run</h2>
+<p class="subtitle"><code>runpod/boot.sh</code>, lines 47–64</p>
+<pre class="code src rise"><span class="l"><span class="n"> 47</span>if get &quot;$PREFIX/runs/$RUN_ID/STATUS&quot; /tmp/old_status 2&gt;/dev/null; then<span class="c">  # a container restart: do not train twice</span></span><span class="l"><span class="n"> 48</span>  log &quot;already ran ($(cat /tmp/old_status)), stopping&quot;; terminate</span><span class="l"><span class="n"> 49</span>fi</span><span class="l"><span class="n"> 50</span>log &quot;GPU: $(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2&gt;/dev/null || echo none)&quot;</span><span class="l hl"><span class="n"> 51</span>if [ -n &quot;${GIT_REPO:-}&quot; ]; then<span class="c">  # code from GitHub: this exact commit as a tar.gz, no git needed</span></span><span class="l"><span class="n"> 52</span>  log &quot;code: github.com/$GIT_REPO @ ${GIT_REF:-main}&quot;</span><span class="l"><span class="n"> 53</span>  url=&quot;https://codeload.github.com/$GIT_REPO/tar.gz/${GIT_REF:-main}&quot;</span><span class="l"><span class="n"> 54</span>  python3 -c &quot;import urllib.request, sys; urllib.request.urlretrieve(sys.argv[1], &#x27;code.tgz&#x27;)&quot; &quot;$url&quot; \</span><span class="l"><span class="n"> 55</span>    &amp;&amp; tar xzf code.tgz --strip-components=1 &amp;&amp; rm code.tgz || finish &quot;failed: code from github&quot;</span><span class="l hl"><span class="n"> 56</span>else<span class="c">  # code from storage: the bundle uploaded by run_*.sh (works for code not pushed yet)</span></span><span class="l"><span class="n"> 57</span>  get &quot;$PREFIX/code/bundle.tgz&quot; code.tgz &amp;&amp; tar xzf code.tgz || finish &quot;failed: code&quot;</span><span class="l"><span class="n"> 58</span>fi</span><span class="l"><span class="n"> 59</span>for f in ${DATA_FILES:-}; do get &quot;$PREFIX/data/$f&quot; &quot;$f&quot; &amp;&amp; tar xf &quot;$f&quot; &amp;&amp; rm &quot;$f&quot; || finish &quot;failed: data $f&quot;; done</span><span class="l"><span class="n"> 60</span>log &quot;installing: ${PIP:-nothing}&quot;</span><span class="l"><span class="n"> 61</span>[ -n &quot;${PIP:-}&quot; ] &amp;&amp; PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m pip install -q --no-cache-dir ${PIP} 2&gt;&amp;1 | tail -3</span><span class="l"><span class="n"> 62</span>( while true; do sleep 300; push; done ) &amp;<span class="c">  # partial results survive a crash or an expired token</span></span><span class="l"><span class="n"> 63</span>log &quot;running $JOB&quot;</span><span class="l hl"><span class="n"> 64</span>if timeout &quot;${TIME_BUDGET:-2700}&quot; python3 -m $JOB; then finish &quot;done&quot;; else finish &quot;failed: exit $?&quot;; fi</span></pre>
+<p class="explain">Code, data, libraries, then the job with a time limit. Each failure goes to <code>finish</code>.</p>
 </section>
 </div>
 <div id="hint">← → · F fullscreen · P PDF</div>
