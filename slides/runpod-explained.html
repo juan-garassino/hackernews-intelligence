@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training on a rented GPU</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root { --dark:#16202E; --light:#F6F4EF; --paper2:#ECE8DF; --ink:#16202E; --soft:#5A6474; --accent:#D9472F; --blue:#2F6FB0; --grey:#9AA3AE; --track:#E2DDD2; --ml:#2F6FB0; --llm:#8E44AD; --kick:#D9472F; --cc:#2F6FB0; --hn:#E8590C; }
+section.cc { background:#EDF3FA; --ml:#2F6FB0; --kick:#2F6FB0; --track:#D6E2EF; }
+section.hn { background:#FFF3E8; --ml:#E8590C; --kick:#E8590C; --track:#F2DCC8; }
+.card.cc { background:#EDF3FA; border-color:#C9DAEC; --ml:#2F6FB0; }
+.card.hn { background:#FFF3E8; border-color:#F2D3B8; --ml:#E8590C; }
+.emoji { font-size: 1em; margin-right: 14px; }
+section.el { background:#EEF7F1; --ml:#1E8C5A; --kick:#1E8C5A; --track:#D3E8DA; }
+.card.el { background:#EEF7F1; border-color:#C4E0CC; --ml:#1E8C5A; }
+.col.el h3 { color:#1E8C5A; border-color:#1E8C5A; }
+table.grid td, table.grid th { font-size:28px; padding:16px 14px; border-bottom:2px solid #D5CEC0; text-align:left; }
+table.grid th { font-family:'Space Grotesk'; font-size:30px; border-bottom:4px solid var(--ink); }
+table.grid td.c { color:#2F6FB0; font-weight:600; } table.grid td.h { color:#E8590C; font-weight:600; } table.grid td.e { color:#1E8C5A; font-weight:600; }
+.flow { display:flex; align-items:center; gap:22px; }
+.box { background:#FFFDF9; border:2px solid var(--track); border-radius:16px; padding:22px 26px; font-size:30px; font-weight:600; text-align:center; }
+.box small { display:block; font-size:22px; font-weight:400; color:var(--soft); margin-top:6px; }
+.stack { display:flex; flex-direction:column; gap:14px; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0d131c; overflow: hidden; font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+section { position: absolute; inset: 0; padding: 120px 140px 150px; background: var(--light); display: none; flex-direction: column; gap: 48px; overflow: hidden; }
+section.active { display: flex; }
+section.alt { background: var(--paper2); }
+section.dark { background: var(--dark); color: #F6F4EF; }
+section.red { background: var(--accent); color: #FFF8F2; }
+section.center { justify-content: center; }
+h1, h2, .num, .big { font-family: 'Space Grotesk', Arial, sans-serif; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.02; }
+h2 { font-size: 72px; font-weight: 600; line-height: 1.08; }
+p { font-size: 32px; line-height: 1.35; }
+.kicker { font-size: 26px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--kick); }
+.dark .kicker { color: #F08A73; } .red .kicker { color: #FFE0D6; }
+.sub { font-size: 40px; color: #C9D3DE; }
+.small { font-size: 26px; color: var(--soft); }
+.dark .small { color: #AEB9C6; } .red .small { color: #FFE0D6; }
+.pageno { position: absolute; right: 140px; bottom: 60px; font-size: 24px; color: var(--soft); }
+.dark .pageno, .red .pageno { color: #E8D9CF; }
+.foot { position: absolute; left: 140px; bottom: 60px; font-size: 24px; color: var(--soft); }
+.row { display: flex; gap: 40px; }
+.card { flex: 1; background: #FFFDF9; border: 2px solid var(--track); border-radius: 20px; padding: 48px; display: flex; flex-direction: column; gap: 18px; }
+.big { font-size: 110px; font-weight: 700; line-height: 1; color: var(--ml); }
+.big.red { color: var(--accent); } .big.grey { color: var(--grey); }
+.label { font-size: 34px; font-weight: 600; }
+.index { display: flex; flex-direction: column; gap: 26px; }
+.index div { display: flex; align-items: baseline; gap: 40px; border-bottom: 2px solid #2C3A4E; padding-bottom: 22px; }
+.index .n { font-family: 'Space Grotesk'; font-size: 40px; color: #F08A73; width: 90px; }
+.index .t { font-family: 'Space Grotesk'; font-size: 56px; font-weight: 600; }
+.steps { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.step { font-family: "Space Grotesk"; font-size: 30px; font-weight: 600; background: #FFFDF9; border: 2px solid var(--track); border-radius: 999px; padding: 12px 22px; white-space: nowrap; }
+.arrow { font-size: 34px; color: var(--accent); }
+.bars { display: flex; flex-direction: column; gap: 16px; }
+.bar-row { display: flex; align-items: center; gap: 28px; }
+.bar-label { width: 560px; font-size: 30px; }
+.bar-track { flex: 1; height: 40px; background: var(--track); border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; border-radius: 8px; transform-origin: left; }
+.active .fill { animation: grow 700ms ease-out both; }
+.fill.base { background: var(--grey); } .fill.ml { background: var(--ml); } .fill.llm { background: var(--llm); }
+.fill.shortcut { background: repeating-linear-gradient(45deg, #C3C9D1 0 14px, #D8DCE2 14px 28px); }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-val { width: 170px; font-size: 32px; font-weight: 600; text-align: right; }
+.sep { border-top: 2px dashed #C9C2B4; margin: 6px 0; }
+.legend { display: flex; gap: 40px; }
+.legend span { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; color: var(--soft); }
+.sw { width: 28px; height: 28px; border-radius: 5px; display: inline-block; }
+table { width: 100%; border-collapse: collapse; }
+td { font-size: 30px; padding: 14px 16px; border-bottom: 2px solid #D5CEC0; }
+td.v { font-family: 'Space Grotesk'; font-weight: 600; width: 220px; }
+td.r { text-align: right; font-weight: 600; width: 260px; }
+.ok { color: var(--soft); } .bad { color: var(--accent); }
+.statement { font-family: 'Space Grotesk'; font-size: 92px; font-weight: 700; line-height: 1.08; }
+.cols { display: flex; gap: 80px; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 22px; }
+.col h3 { font-family: 'Space Grotesk'; font-size: 44px; font-weight: 600; border-bottom: 4px solid var(--accent); padding-bottom: 12px; }
+.col p { font-size: 34px; }
+.col p b { color: var(--ink); }
+.col.cc h3 { color: var(--cc); border-color: var(--cc); } .col.hn h3 { color: var(--hn); border-color: var(--hn); }
+.active .rise { animation: rise 600ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+#hint { position: fixed; right: 16px; bottom: 12px; color: #6b7685; font: 14px Inter, sans-serif; }
+@media print {
+  html, body { overflow: visible; background: none; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; }
+  section { position: relative; display: flex !important; width: 1920px; height: 1080px; page-break-after: always; }
+  #hint { display: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+
+section { gap: 26px; }
+h2 { font-size: 64px; }
+.subtitle { font-size: 34px; color: var(--soft); margin-top: -16px; }
+.dark .subtitle { color: #C9D3DE; } .red .subtitle { color: #FFE0D6; }
+.explain { font-size: 28px; line-height: 1.45; color: var(--ink); border-left: 6px solid var(--kick); padding-left: 24px; max-width: 1640px; }
+.dark .explain { color: #E6ECF2; } .red .explain { color: #FFF3EE; border-color: #FFE0D6; }
+.bars { gap: 9px; } .bar-track { height: 30px; } .bar-label { font-size: 27px; } .bar-val { font-size: 28px; }
+table.grid td, table.grid th { font-size: 26px; padding: 9px 14px; }
+
+pre.code { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 24px; line-height: 1.5; background: #16202E; color: #E6ECF2; padding: 26px 30px; border-radius: 16px; white-space: pre; overflow: hidden; }
+pre.code .c { color: #8FA3B8; } pre.code .k { color: #F08A73; } pre.code .s { color: #9FD39A; }
+.flow .box { min-width: 330px; font-size: 38px; padding: 30px 34px; } .flow .box small { font-size: 26px; } .flow { justify-content: center; gap: 30px; } .arrow.big { font-size: 46px; color: var(--accent); }
+.mini { font-size: 24px; color: var(--soft); }
+table.grid td.good { color: #1E8C5A; font-weight: 600; } table.grid td.bad { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="stage">
+<!-- cover -->
+<section class="dark center" style="gap:34px">
+<p class="kicker">🎓 How we trained on GPUs · RunPod</p>
+<h1>☁️ Training on a<br>rented GPU</h1>
+<p class="subtitle">No image to build, no repo to clone, no pod left running</p>
+<p class="explain">The fine-tuning in Chart Check and HackerNews ran on RunPod: an RTX 4090 rented by the minute (~$0.89 / hour). Everything in this deck is the real setup: <b>runpod/launch.py</b> on the laptop, <b>runpod/boot.sh</b> in the pod. All the runs together cost about $6.</p>
+</section>
+
+<!-- big picture -->
+<section>
+<p class="kicker">🗺️ The big picture</p>
+<h2>Three places, one trip</h2>
+<p class="subtitle">Laptop → cloud storage → GPU pod → cloud storage → laptop</p>
+<div class="flow rise">
+<div class="box">💻 Laptop<small>code + launch + watch</small></div>
+<span class="arrow big">→</span>
+<div class="stack">
+<div class="box">🪣 Cloud storage<small>code/bundle.tgz · data/*.tar</small></div>
+<div class="box">🪣 Cloud storage<small>runs/&lt;id&gt;/ results + STATUS</small></div>
+</div>
+<span class="arrow big">⇄</span>
+<div class="box">🖥️ GPU pod<small>public PyTorch image<br>boot.sh → python -m JOB</small></div>
+</div>
+<p class="explain">The laptop never talks to the pod directly. It puts the code and data in cloud storage and asks RunPod for a pod. The pod downloads what it needs, trains, uploads its results to the same storage and deletes itself. The laptop then collects the results and scores them on the test set.</p>
+</section>
+
+<!-- launch -->
+<section>
+<p class="kicker">🚀 Step 1 · launch.py, on the laptop</p>
+<h2>One API call starts the pod</h2>
+<p class="subtitle">An image name, some settings, and a start command</p>
+<pre class="code rise"><span class="c"># what launch.py sends to RunPod's API</span>
+imageName: <span class="s">"pytorch/pytorch:2.14.1-cuda12.6-cudnn9-runtime"</span>   <span class="c"># public, nothing to build</span>
+env:  JOB=<span class="s">chartcheck.gpu.finetune</span>  PRESET=<span class="s">siglip_so400m</span>  UNFREEZE=<span class="s">6</span>
+      RUN_ID  GCS_ACCESS_TOKEN <span class="c">(1 hour)</span>  BOOT_B64=<span class="s">&lt;the whole boot.sh, as text&gt;</span>
+dockerArgs: <span class="k">bash -c</span> <span class="s">"echo $BOOT_B64 | base64 -d &gt; /boot.sh &amp;&amp; bash /boot.sh"</span></pre>
+<p class="explain">The trick is the last line. Our startup script travels <b>inside an environment variable</b>; the container’s first command turns it back into a file and runs it. That’s how our code runs in an image we never built. The settings (which model, how many blocks to train) are plain environment variables too.</p>
+</section>
+
+<!-- inside the pod -->
+<section>
+<p class="kicker">🖥️ Step 2 · boot.sh, inside the pod</p>
+<h2>Download, install, train</h2>
+<p class="subtitle">Five lines do the whole job</p>
+<pre class="code rise">get <span class="s">code/bundle.tgz</span> &amp;&amp; tar xzf code.tgz           <span class="c"># 1 our code  → /work/chartcheck/</span>
+get <span class="s">data/charts.tar</span> &amp;&amp; tar xf charts.tar          <span class="c"># 2 the data  → /work/data/</span>
+pip install <span class="s">keras-hub keras pandas pyarrow</span>          <span class="c"># 3 packages</span>
+( while true; do sleep 300; push; done ) &amp;         <span class="c"># 4 save /out every 5 min</span>
+<span class="k">timeout</span> $TIME_BUDGET python3 -m <span class="s">$JOB</span>                <span class="c"># 5 THE TRAINING</span></pre>
+<p class="explain">Line 5 runs <b>chartcheck/gpu/finetune.py</b>: it reads its settings from the environment, trains the 5 folds and the final model, and writes predictions to <b>/out</b>. Line 4 uploads /out every 5 minutes, so a crash or an expired token never loses everything.</p>
+</section>
+
+<!-- the end -->
+<section>
+<p class="kicker">🧹 Step 3 · the end, whatever happened</p>
+<h2>Save, report, delete itself</h2>
+<p class="subtitle">A pod that forgets to stop costs ~$21 a day</p>
+<pre class="code rise"><span class="k">if</span> timeout ... python3 -m $JOB; <span class="k">then</span> finish <span class="s">"done"</span>; <span class="k">else</span> finish <span class="s">"failed: exit $?"</span>; <span class="k">fi</span>
+finish() { echo $1 &gt; /out/STATUS; push; terminate; }   <span class="c"># status → upload → podTerminate(own id)</span>
+trap <span class="s">'finish "failed: signal"'</span> TERM                    <span class="c"># killed? still save and delete</span></pre>
+<div class="row rise" style="animation-delay:150ms">
+<div class="card"><p class="label">⏱️ timeout</p><p class="small">stops a run that goes over its budget</p></div>
+<div class="card"><p class="label">👀 watcher</p><p class="small">the laptop deletes the pod at a deadline</p></div>
+<div class="card"><p class="label">🔁 rerun guard</p><p class="small">a restarted pod sees STATUS and stops</p></div>
+</div>
+<p class="explain">Four safety nets, because GPUs bill by the minute. The watcher was not theory: one pod spent 17 minutes downloading a model on a slow network, and the watcher deleted it at its deadline.</p>
+</section>
+
+<!-- image or not -->
+<section class="alt">
+<p class="kicker">🐳 Do we push a Docker image?</p>
+<h2>Not for this, but sometimes yes</h2>
+<p class="subtitle">A generic image + install at start, or our own image with everything inside</p>
+<table class="grid rise">
+<tr><th style="width:26%"></th><th>Public image + boot.sh (what we did)</th><th>Our own image (GHCR / Docker Hub)</th></tr>
+<tr><td>Build &amp; push</td><td class="good">nothing</td><td class="bad">every change</td></tr>
+<tr><td>Start-up</td><td class="bad">1–3 min (pip, weights)</td><td class="good">seconds</td></tr>
+<tr><td>Same environment every run</td><td class="bad">roughly (versions pinned in pip)</td><td class="good">exactly</td></tr>
+<tr><td>Best for</td><td>experiments, teaching</td><td>a job that runs many times</td></tr>
+</table>
+<p class="explain">For a one-week project, the public image is simpler: change the code, relaunch. For a production training job, bake the packages (and weights) into an image, push it once, and give RunPod that image name instead.</p>
+</section>
+
+<!-- code: bundle or clone -->
+<section class="alt">
+<p class="kicker">📦 How does the code get there?</p>
+<h2>A bundle, not a git clone</h2>
+<p class="subtitle">The package as it is on disk, uploaded at every launch</p>
+<pre class="code rise"><span class="c"># now: in run_siglip.sh, on the laptop</span>
+tar czf bundle.tgz -C .. chartcheck &amp;&amp; gcloud storage cp bundle.tgz gs://…/code/
+<span class="c"># alternative now that the repos are public: in boot.sh, in the pod</span>
+git clone --depth 1 https://github.com/juan-garassino/chart-check /work &amp;&amp; git checkout <span class="s">$GIT_REF</span></pre>
+<p class="explain"><b>Bundle:</b> uncommitted code works and no GitHub token goes into the pod, but a run isn’t tied to a commit (once a pod ran a stale bundle). <b>Clone:</b> every run is reproducible from its commit hash, but you must commit and push before each launch.</p>
+</section>
+
+<!-- lessons -->
+<section>
+<p class="kicker">🎓 What we learned</p>
+<h2>Four rules for rented GPUs</h2>
+<p class="subtitle">Each one cost us a failed run first</p>
+<div class="row rise">
+<div class="card"><p class="label">📦 Ship fresh code</p><p class="small">rebuild the bundle on every launch</p></div>
+<div class="card"><p class="label">🧊 Freeze to fit</p><p class="small">400M parameters fully fine-tuned don’t fit 24 GB: train the last 6 blocks</p></div>
+<div class="card"><p class="label">⏱️ Always a deadline</p><p class="small">a watcher on the laptop, a timeout in the pod</p></div>
+<div class="card"><p class="label">💾 Save as you go</p><p class="small">upload results every 5 min, not only at the end</p></div>
+</div>
+<p class="explain">Total GPU spend for every run in both projects: about $6. The commands: <b>./run_siglip.sh</b> to launch, <b>launch.py pods</b> to see what runs, <b>launch.py stop &lt;id&gt;</b> to stop one, then copy <b>runs/&lt;id&gt;/</b> from storage and score it locally.</p>
+</section>
+</div>
+<div id="hint">← → · F fullscreen · P PDF</div>
+<script>
+const slides = [...document.querySelectorAll('section')];
+slides.forEach((s, i) => { if (i) { const n = document.createElement('p'); n.className = 'pageno'; n.textContent = (i + 1) + ' / ' + slides.length; s.appendChild(n); } });
+let cur = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), slides.length - 1);
+function show(i) { cur = Math.min(Math.max(i, 0), slides.length - 1); slides.forEach((s, j) => s.classList.toggle('active', j === cur)); history.replaceState(null, '', '#' + (cur + 1)); }
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById('stage').style.transform = `scale(${k}) translate(-50%, -50%)`; }
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if (e.key.toLowerCase() === 'p') print();
+});
+addEventListener('click', e => show(cur + (e.clientX > innerWidth / 3 ? 1 : -1)));
+fit(); show(cur);
+</script>
+</body>
+</html>
