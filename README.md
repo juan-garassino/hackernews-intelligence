@@ -19,6 +19,7 @@ afterwards: an assert keeps it (and every post-hoc column) out of the features.
 | `starter/` | the day-1 starter for the team (data, splits, dummy baseline, metrics, `PLAN.md`), no models |
 | `runpod/` | GPU jobs on RunPod (`launch.py`, `boot.sh`, one `run_*.sh` per job); pods delete themselves |
 | `slides/final-set.html` | the results deck (open in a browser: ← → keys, P = PDF) |
+| `slides/runpod-explained.html` | how to train on a rented GPU, step by step (RunPod, plus Colab, a Google Cloud VM and Cloud Run jobs) |
 
 ## Engine 1 results (test: 2026-10-24 .. 2026-11-19, 27,493 stories, 4.3% viral, never used for any choice)
 
