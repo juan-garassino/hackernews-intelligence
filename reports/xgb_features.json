@@ -1,0 +1,119 @@
+{
+ "chosen_on_validation": "LightGBM | base + both + title (MiniLM)",
+ "rounds": {
+  "LightGBM | base + title (MiniLM)": 692,
+  "XGBoost | base + title (MiniLM)": 540,
+  "LightGBM | base + points history + title (MiniLM)": 649,
+  "LightGBM | base + title neighbours + title (MiniLM)": 423,
+  "LightGBM | base + both + title (MiniLM)": 558,
+  "XGBoost | base + both + title (MiniLM)": 324
+ },
+ "validation": {
+  "LightGBM | base + title (MiniLM)": {
+   "precision_at_10_per_day": 0.3382978723404255,
+   "lift_at_10": 7.732587116132146,
+   "recall_at_30_per_day": 0.17834036323718266,
+   "spearman_daily": 0.2045656469813219,
+   "pr_auc": 0.1662878130249944,
+   "roc_auc": 0.7716826070852697,
+   "brier_skill": 0.062350083813993984
+  },
+  "XGBoost | base + title (MiniLM)": {
+   "precision_at_10_per_day": 0.34255319148936175,
+   "lift_at_10": 7.829852362875948,
+   "recall_at_30_per_day": 0.17415233842448472,
+   "spearman_daily": 0.20226821558309116,
+   "pr_auc": 0.16581743821591563,
+   "roc_auc": 0.7704749180812296,
+   "brier_skill": 0.06161630277748886
+  },
+  "LightGBM | base + points history + title (MiniLM)": {
+   "precision_at_10_per_day": 0.3382978723404256,
+   "lift_at_10": 7.732587116132147,
+   "recall_at_30_per_day": 0.17615646949921143,
+   "spearman_daily": 0.22777073875014495,
+   "pr_auc": 0.16991164428306318,
+   "roc_auc": 0.7736894341123549,
+   "brier_skill": 0.06442396539592021
+  },
+  "LightGBM | base + title neighbours + title (MiniLM)": {
+   "precision_at_10_per_day": 0.3127659574468085,
+   "lift_at_10": 7.148995635669343,
+   "recall_at_30_per_day": 0.17716767615822893,
+   "spearman_daily": 0.21268370559797248,
+   "pr_auc": 0.1655669100479287,
+   "roc_auc": 0.7738825561378349,
+   "brier_skill": 0.06211113493775966
+  },
+  "LightGBM | base + both + title (MiniLM)": {
+   "precision_at_10_per_day": 0.35319148936170214,
+   "lift_at_10": 8.07301547973545,
+   "recall_at_30_per_day": 0.1817688454705904,
+   "spearman_daily": 0.23484187344183913,
+   "pr_auc": 0.17031011266810833,
+   "roc_auc": 0.7769893825873299,
+   "brier_skill": 0.06506260835663458
+  },
+  "XGBoost | base + both + title (MiniLM)": {
+   "precision_at_10_per_day": 0.3340425531914894,
+   "lift_at_10": 7.6353218693883464,
+   "recall_at_30_per_day": 0.17177234382509837,
+   "spearman_daily": 0.23240031180256368,
+   "pr_auc": 0.16937642704668304,
+   "roc_auc": 0.774150560181674,
+   "brier_skill": 0.0637004669315806
+  }
+ },
+ "test": {
+  "LightGBM | base + title (MiniLM)": {
+   "precision_at_10_per_day": 0.2962962962962963,
+   "lift_at_10": 6.781771340206318,
+   "recall_at_30_per_day": 0.1437057810138242,
+   "spearman_daily": 0.22304052812493821,
+   "pr_auc": 0.14082185861516905,
+   "roc_auc": 0.7569225303983917,
+   "brier_skill": 0.048237145616714217
+  },
+  "XGBoost | base + title (MiniLM)": {
+   "precision_at_10_per_day": 0.3,
+   "lift_at_10": 6.866543481958898,
+   "recall_at_30_per_day": 0.1543371088113791,
+   "spearman_daily": 0.22281478848828412,
+   "pr_auc": 0.1395453093776494,
+   "roc_auc": 0.7553210631852402,
+   "brier_skill": 0.0472718713572724
+  },
+  "LightGBM | base + both + title (MiniLM)": {
+   "precision_at_10_per_day": 0.2925925925925926,
+   "lift_at_10": 6.6969991984537405,
+   "recall_at_30_per_day": 0.1482663969482073,
+   "spearman_daily": 0.2517375294594757,
+   "pr_auc": 0.14395755768916532,
+   "roc_auc": 0.7623003902820478,
+   "brier_skill": 0.050700753026809986
+  },
+  "XGBoost | base + both + title (MiniLM)": {
+   "precision_at_10_per_day": 0.2962962962962963,
+   "lift_at_10": 6.781771340206318,
+   "recall_at_30_per_day": 0.15139536878032353,
+   "spearman_daily": 0.25009475016791793,
+   "pr_auc": 0.14205897967775763,
+   "roc_auc": 0.7560099989242928,
+   "brier_skill": 0.04919954519824965
+  }
+ },
+ "test_pr_auc_diff_ci95": {
+  "XGBoost | base + title (MiniLM) \u2212 LightGBM | base + title (MiniLM)": [
+   -0.005892981915588219,
+   0.003959444843041128
+  ],
+  "LightGBM | base + both + title (MiniLM) \u2212 LightGBM | base + title (MiniLM)": [
+   -0.00217220941778601,
+   0.00845508430718655
+  ],
+  "XGBoost | base + both + title (MiniLM) \u2212 LightGBM | base + title (MiniLM)": [
+   -0.0030354199575242983,
+   0.006491033016714671
+  ]
+ }
+}

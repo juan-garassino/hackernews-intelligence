@@ -1,0 +1,58 @@
+{
+ "level2_weights": {
+  "lightgbm_logit": 0.8652749627174459,
+  "distilbert": 0.41543127037240424
+ },
+ "test": {
+  "LightGBM everything (train + val, the table's best)": {
+   "precision_at_10_per_day": 0.3111111111111111,
+   "lift_at_10": 7.101078320962872,
+   "recall_at_30_per_day": 0.14977134431634398,
+   "spearman_daily": 0.21932019524345242,
+   "pr_auc": 0.1392354632721275,
+   "roc_auc": 0.754529289959555,
+   "brier_skill": 0.04734114265379907
+  },
+  "LightGBM everything (train only, level 1)": {
+   "precision_at_10_per_day": 0.2814814814814815,
+   "lift_at_10": 6.424785147537837,
+   "recall_at_30_per_day": 0.1464373842328768,
+   "spearman_daily": 0.21512064856652177,
+   "pr_auc": 0.13693778701257986,
+   "roc_auc": 0.7549444285845307,
+   "brier_skill": 0.046237305079135704
+  },
+  "blend 50/50 by rank (fixed)": {
+   "precision_at_10_per_day": 0.3037037037037037,
+   "lift_at_10": 6.932005027606612,
+   "recall_at_30_per_day": 0.1618608636245732,
+   "spearman_daily": 0.3502404678135445,
+   "pr_auc": 0.1539016790192979,
+   "roc_auc": 0.7765073681858169,
+   "brier_skill": -6.03340763736262
+  },
+  "stacked: logistic on LightGBM + DistilBERT (fit on val)": {
+   "precision_at_10_per_day": 0.31111111111111106,
+   "lift_at_10": 7.101078320962871,
+   "recall_at_30_per_day": 0.17161592997506073,
+   "spearman_daily": 0.3020471680430425,
+   "pr_auc": 0.16292130637864374,
+   "roc_auc": 0.7808417480581653,
+   "brier_skill": 0.059414086332319704
+  }
+ },
+ "test_pr_auc_diff_ci95": {
+  "LightGBM everything (train only, level 1) \u2212 LightGBM everything (train + val, the table's best)": [
+   -0.00667603993454368,
+   0.0017800239591743792
+  ],
+  "blend 50/50 by rank (fixed) \u2212 LightGBM everything (train + val, the table's best)": [
+   0.002591130858364684,
+   0.02745480249697992
+  ],
+  "stacked: logistic on LightGBM + DistilBERT (fit on val) \u2212 LightGBM everything (train + val, the table's best)": [
+   0.014809986166277472,
+   0.033478266677660684
+  ]
+ }
+}

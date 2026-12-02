@@ -1,0 +1,10 @@
+{
+ "urls_posted_twice": 59659,
+ "viral_rate_second_post": 0.05528084614224174,
+ "second_viral_if_first_viral": 0.10092807424593968,
+ "second_viral_if_first_not_viral": 0.05461162984506012,
+ "urls_viral_at_least_once": 4073,
+ "viral_both_times_share": 0.02136017677387675,
+ "spearman_points": 0.29056144894158487,
+ "spearman_points_gap_over_1_day": 0.2529765626101102
+}

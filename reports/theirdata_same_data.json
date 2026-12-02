@@ -1,0 +1,161 @@
+{
+ "rows": {
+  "fit": 595144,
+  "test": 27422
+ },
+ "viral_rate_test": 0.04303114287798118,
+ "test": {
+  "baseline: most frequent (never viral)": {
+   "precision_at_10_per_day": 0.03333333333333334,
+   "lift_at_10": 0.760829820103165,
+   "recall_at_30_per_day": 0.0266814261077001,
+   "spearman_daily": NaN,
+   "pr_auc": 0.04303114287798118,
+   "roc_auc": 0.5,
+   "brier_skill": -0.044966084902064996
+  },
+  "baseline: random ranking": {
+   "precision_at_10_per_day": 0.05185185185185186,
+   "lift_at_10": 1.183513053493812,
+   "recall_at_30_per_day": 0.036819689032746905,
+   "spearman_daily": -0.0033816171092369523,
+   "pr_auc": 0.042537842801804206,
+   "roc_auc": 0.48994253615952693,
+   "brier_skill": -7.132598933698043
+  },
+  "shortcut: Show / Ask / Launch HN only (logistic)": {
+   "precision_at_10_per_day": 0.09259259259259262,
+   "lift_at_10": 2.113416166953236,
+   "recall_at_30_per_day": 0.042774686634773434,
+   "spearman_daily": 0.12543565401239942,
+   "pr_auc": 0.04930626911044045,
+   "roc_auc": 0.5522389551488815,
+   "brier_skill": 0.00430965906679559
+  },
+  "shortcut: the domain's past viral rate only": {
+   "precision_at_10_per_day": 0.16666666666666666,
+   "lift_at_10": 3.804149100515824,
+   "recall_at_30_per_day": 0.10468847053739744,
+   "spearman_daily": 0.07326934056112257,
+   "pr_auc": 0.0774591586022023,
+   "roc_auc": 0.6139301049294765,
+   "brier_skill": 0.013322304186034528
+  },
+  "logistic | metadata": {
+   "precision_at_10_per_day": 0.11481481481481483,
+   "lift_at_10": 2.6206360470220122,
+   "recall_at_30_per_day": 0.0771472085630253,
+   "spearman_daily": 0.07586421008547346,
+   "pr_auc": 0.07209199828840127,
+   "roc_auc": 0.6291303790404565,
+   "brier_skill": 0.010425348464962458
+  },
+  "LightGBM | metadata": {
+   "precision_at_10_per_day": 0.16666666666666663,
+   "lift_at_10": 3.8041491005158234,
+   "recall_at_30_per_day": 0.08113251423766737,
+   "spearman_daily": 0.09618421143572148,
+   "pr_auc": 0.08164446630761141,
+   "roc_auc": 0.6574168366404483,
+   "brier_skill": 0.015006010620342458
+  },
+  "logistic | metadata + title (MiniLM)": {
+   "precision_at_10_per_day": 0.16666666666666666,
+   "lift_at_10": 3.804149100515824,
+   "recall_at_30_per_day": 0.09969796472301462,
+   "spearman_daily": 0.16316443060671362,
+   "pr_auc": 0.09424655910503256,
+   "roc_auc": 0.6799546011762745,
+   "brier_skill": 0.021140808836860536
+  },
+  "LightGBM | metadata + title (MiniLM)": {
+   "precision_at_10_per_day": 0.19259259259259257,
+   "lift_at_10": 4.39590562726273,
+   "recall_at_30_per_day": 0.10839918225747872,
+   "spearman_daily": 0.1629574334742723,
+   "pr_auc": 0.10092023079168623,
+   "roc_auc": 0.7023159277597435,
+   "brier_skill": 0.0255096327072456
+  },
+  "logistic | metadata + context": {
+   "precision_at_10_per_day": 0.20740740740740743,
+   "lift_at_10": 4.734052213975248,
+   "recall_at_30_per_day": 0.11071543443700185,
+   "spearman_daily": 0.12042407874302555,
+   "pr_auc": 0.10573758584699769,
+   "roc_auc": 0.6975436904741914,
+   "brier_skill": 0.02070630659398609
+  },
+  "LightGBM | metadata + context": {
+   "precision_at_10_per_day": 0.24074074074074073,
+   "lift_at_10": 5.494882034078413,
+   "recall_at_30_per_day": 0.12751900106576988,
+   "spearman_daily": 0.17648610614002325,
+   "pr_auc": 0.1221582665696108,
+   "roc_auc": 0.7291001357637323,
+   "brier_skill": 0.03592511438498325
+  },
+  "logistic | metadata + context + title (MiniLM)": {
+   "precision_at_10_per_day": 0.23703703703703702,
+   "lift_at_10": 5.410345387400283,
+   "recall_at_30_per_day": 0.1349418237198677,
+   "spearman_daily": 0.19518194642198025,
+   "pr_auc": 0.12114536981500044,
+   "roc_auc": 0.7305639232747607,
+   "brier_skill": 0.029376720598526695
+  },
+  "LightGBM | metadata + context + title (MiniLM)": {
+   "precision_at_10_per_day": 0.3111111111111111,
+   "lift_at_10": 7.101078320962872,
+   "recall_at_30_per_day": 0.14977134431634398,
+   "spearman_daily": 0.21932019524345242,
+   "pr_auc": 0.1392354632721275,
+   "roc_auc": 0.754529289959555,
+   "brier_skill": 0.04734114265379907
+  },
+  "logistic | metadata + context + title (TF-IDF)": {
+   "precision_at_10_per_day": 0.24814814814814815,
+   "lift_at_10": 5.663955327434671,
+   "recall_at_30_per_day": 0.13611892656789829,
+   "spearman_daily": 0.19421185324067552,
+   "pr_auc": 0.1271721050273185,
+   "roc_auc": 0.7428445989673689,
+   "brier_skill": 0.0334762554041379
+  },
+  "DistilBERT fine-tuned | title only": {
+   "precision_at_10_per_day": 0.23703703703703705,
+   "lift_at_10": 5.410345387400283,
+   "recall_at_30_per_day": 0.12755202884500472,
+   "spearman_daily": 0.3739001630814219,
+   "pr_auc": 0.11869487875909607,
+   "roc_auc": 0.7233745813090413
+  },
+  "blend 50/50 | LightGBM (everything) + DistilBERT": {
+   "precision_at_10_per_day": 0.3037037037037037,
+   "lift_at_10": 6.932005027606612,
+   "recall_at_30_per_day": 0.1618608636245732,
+   "spearman_daily": 0.3502404678135445,
+   "pr_auc": 0.1539016790192979,
+   "roc_auc": 0.7765073681858169,
+   "brier_skill": -6.03340763736262
+  }
+ },
+ "pr_auc_diff_ci95_lightgbm_minus_logistic": {
+  "LightGBM | metadata vs logistic | metadata": [
+   0.002367235433380183,
+   0.01749705213113686
+  ],
+  "LightGBM | metadata + title (MiniLM) vs logistic | metadata + title (MiniLM)": [
+   -0.002143480019727738,
+   0.015079893658068045
+  ],
+  "LightGBM | metadata + context vs logistic | metadata + context": [
+   0.009027249227597895,
+   0.02624006580800607
+  ],
+  "LightGBM | metadata + context + title (MiniLM) vs logistic | metadata + context + title (MiniLM)": [
+   0.010885029439992241,
+   0.02507412254563088
+  ]
+ }
+}

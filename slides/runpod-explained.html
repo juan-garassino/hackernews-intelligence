@@ -228,19 +228,15 @@ make data &amp;&amp; make prepare                                 <span class="c
 <!-- step 1 -->
 <section>
 <p class="kicker"><span class="stepnum">1</span> Push and upload</p>
-<h2>The code: two ways. The data: storage.</h2>
-<p class="subtitle">Choose one way for the code. Upload the data one time.</p>
-<div class="two rise">
-<div><p class="col-head">📖 A · code from GitHub</p>
-<pre class="code rise">git push   <span class="c"># the pod gets this exact commit</span></pre></div>
-<div><p class="col-head">🔐 B · code from storage</p>
-<pre class="code rise">tar czf bundle.tgz chartcheck   <span class="c"># the code in one file</span>
-gcloud storage cp bundle.tgz gs://<span class="s">my-bucket</span>/project-mvps/code/</pre></div>
-</div>
-<p class="col-head rise" style="font-family:'Space Grotesk'; font-size:34px; font-weight:600; margin-top:6px">🔐 The data, for A and B (455 MB, one time)</p>
+<h2>Code to GitHub, data to storage</h2>
+<p class="subtitle">Push the code. Upload the data one time.</p>
+<p class="col-head rise" style="font-family:'Space Grotesk'; font-size:34px; font-weight:600">📖 The code</p>
+<pre class="code rise">git push   <span class="c"># the pod gets this exact commit</span></pre>
+<p class="col-head rise" style="font-family:'Space Grotesk'; font-size:34px; font-weight:600; margin-top:6px">🔐 The data (455 MB, one time)</p>
 <pre class="code rise">tar cf charts.tar data/img data/charts.parquet                   <span class="c"># the data in one file</span>
 gcloud storage cp charts.tar gs://<span class="s">my-bucket</span>/project-mvps/data/   <span class="c"># upload it</span></pre>
-<p class="explain">Use A by default. For B, leave out <code>GIT_REPO</code> in step 2.</p>
+<p class="mini rise" style="margin-top:10px">Optional: code not on GitHub yet? Upload it to storage, and leave out <code>GIT_REPO</code> in step 2.</p>
+<pre class="code rise" style="font-size:21px; opacity:.85">tar czf bundle.tgz chartcheck &amp;&amp; gcloud storage cp bundle.tgz gs://<span class="s">my-bucket</span>/project-mvps/code/</pre>
 </section>
 
 <!-- step 2 -->
@@ -257,7 +253,7 @@ gcloud storage cp charts.tar gs://<span class="s">my-bucket</span>/project-mvps/
 <tr><td><code>--job</code></td><td>the training program to run</td></tr>
 <tr><td><code>--gpu</code></td><td>the graphics card to rent (busy? the next one on a list)</td></tr>
 <tr><td><code>--image</code></td><td>the software on the pod: a public Docker image, nothing to build</td></tr>
-<tr><td><code>--env</code></td><td>environment variables: <code>GIT_REPO</code> + <code>GIT_REF</code> (the code, way A), <code>PRESET</code> (the model)</td></tr>
+<tr><td><code>--env</code></td><td>environment variables: <code>GIT_REPO</code> + <code>GIT_REF</code> (the code), <code>PRESET</code> (the model)</td></tr>
 <tr><td><code>--pip</code></td><td>the libraries to install on the pod</td></tr>
 <tr><td><code>--data</code></td><td>the file to get from storage</td></tr>
 <tr><td><code>--budget</code></td><td>the maximum training time, in seconds (2900 s ≈ 48 min)</td></tr>
@@ -353,12 +349,11 @@ gcloud run jobs execute train   <span class="c"># run it once</span></pre></div>
 <!-- compare -->
 <section class="alt">
 <p class="kicker">⚖️ Which way?</p>
-<h2>Five ways to get a GPU</h2>
+<h2>Four ways to get a GPU</h2>
 <p class="subtitle">We used RunPod. Choose by what you need.</p>
 <table class="grid rise">
 <tr><th style="width:22%">Way</th><th>GPU</th><th>Cost</th><th>Docker image?</th><th>Stops by itself?</th><th>Best for</th></tr>
-<tr><td>📖 RunPod · GitHub</td><td>RTX 4090</td><td>$0.89 / h</td><td class="good">no</td><td class="good">yes</td><td>scripted runs</td></tr>
-<tr><td>🔐 RunPod · storage</td><td>RTX 4090</td><td>$0.89 / h</td><td class="good">no</td><td class="good">yes</td><td>code not pushed yet</td></tr>
+<tr><td>☁️ RunPod</td><td>RTX 4090</td><td>$0.89 / h</td><td class="good">no</td><td class="good">yes</td><td>scripted runs</td></tr>
 <tr><td>🧪 Colab</td><td>T4</td><td class="good">free (limits)</td><td class="good">no</td><td>yes (when you close it)</td><td>step 0, notebooks</td></tr>
 <tr><td>🖥️ Compute Engine VM</td><td>L4</td><td>billed per second</td><td class="good">no</td><td class="bad">no</td><td>long jobs, full control</td></tr>
 <tr><td>📦 Cloud Run job</td><td>L4</td><td>billed per second</td><td class="bad">yes</td><td class="good">yes</td><td>the same job many times</td></tr>
@@ -387,7 +382,7 @@ gcloud storage cp charts.tar gs://my-bucket/project-mvps/data/   <span class="c"
 <h2>For each training</h2>
 <p class="subtitle">From the repo folder, in this order</p>
 <pre class="code rise" style="background:#0E1621; font-size:22px"><span class="c"># 0  test on the laptop first (nano run)</span>
-<span class="c"># 1  the code (or B: upload bundle.tgz and leave out GIT_REPO)</span>
+<span class="c"># 1  the code (optional: bundle.tgz in storage, then leave out GIT_REPO)</span>
 git push
 cd runpod
 <span class="c"># 2  rent the pod: it shows the pod id and the run id</span>

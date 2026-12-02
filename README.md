@@ -9,18 +9,6 @@ Three engines, as on the team's slides plus one addition:
 Data: every story from 2025-01-01 to 2026-11-20 through Algolia (629,752). `num_comments` is stored but known only
 afterwards: an assert keeps it (and every post-hoc column) out of the features.
 
-
-## In this repo
-
-| folder | what |
-|---|---|
-| `hnintel/`, `app.py`, `get_data.py`, `Makefile` | the reference build (data, models, API, app) |
-| `reports/` | every result as JSON: the numbers in this README come from there |
-| `starter/` | the day-1 starter for the team (data, splits, dummy baseline, metrics, `PLAN.md`), no models |
-| `runpod/` | GPU jobs on RunPod (`launch.py`, `boot.sh`, one `run_*.sh` per job); pods delete themselves |
-| `slides/final-set.html` | the results deck (open in a browser: ← → keys, P = PDF) |
-| `slides/runpod-explained.html` | how to train on a rented GPU, step by step (RunPod, plus Colab, a Google Cloud VM and Cloud Run jobs) |
-
 ## Engine 1 results (test: 2026-10-24 .. 2026-11-19, 27,493 stories, 4.3% viral, never used for any choice)
 
 Tuned on val (2026-09-04 .. 2026-10-20), refit on train + val, scored once.
@@ -105,6 +93,24 @@ ARI 0.61), keywords by c-TF-IDF. For each question the top posts by similarity, 
 into `data/live.sqlite` (701 stories, 87 runs by 2026-11-28). `python -m hnintel.live --age 60` needs 30 viral
 stories with final scores: not enough yet (3). Laptop sleep = gaps (logged). Stop it:
 `systemctl --user disable --now hn-collector.timer`.
+
+## Same data, every model (2026-12-01/02)
+
+Baselines, then logistic regression vs LightGBM on exactly the same columns (`X_y.md`), block by block, then a title
+model. Test: 2026-10-24 .. 2026-11-19.
+
+| result | where |
+|---|---|
+| baselines → logistic vs LightGBM → DistilBERT (LightGBM wins at every step) | `reports/same_data.md` (`hnintel.same_data`) |
+| XGBoost vs LightGBM (a tie) and two new history features (no test gain) | `reports/xgb_features.md` (`hnintel.xgb_features`) |
+| best model: LightGBM + DistilBERT stacked by a logistic fitted on val (P@10 0.32, PR-AUC 0.164) | `reports/stack_text.md` (`hnintel.stack_text`) |
+| the luck ceiling: the same link posted twice correlates only 0.29 | `reports/same_link.md` (`hnintel.same_link`) |
+| reproduced from another copy of the same Algolia snapshot (to 30 Nov) | `reports/theirdata_*.md` |
+| deck | `slides/same-data.html` |
+
+Metric: **precision@k per day** = each test day, the k stories ranked highest; the share that went viral (> 100
+points). With ~1,000 stories a day and 4.3% viral, random picks score ~0.04. k = 10 here; at k = 20 the best LightGBM
+scores 0.254 (5.9× chance).
 
 ## How to run
 
