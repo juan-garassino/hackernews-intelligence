@@ -106,7 +106,7 @@ model. Test: 2026-10-24 .. 2026-11-19.
 | best model: LightGBM + DistilBERT stacked by a logistic fitted on val (P@10 0.32, PR-AUC 0.164) | `reports/stack_text.md` (`hnintel.stack_text`) |
 | the luck ceiling: the same link posted twice correlates only 0.29 | `reports/same_link.md` (`hnintel.same_link`) |
 | reproduced from another copy of the same Algolia snapshot (to 30 Nov) | `reports/theirdata_*.md` |
-| deck | `slides/same-data.html` |
+| deck: data, models, one feature, conclusion | `slides/hackernews.html` (the earlier combined deck: `slides/same-data.html`) |
 
 Metric: **precision@k per day** = each test day, the k stories ranked highest; the share that went viral (> 100
 points). With ~1,000 stories a day and 4.3% viral, random picks score ~0.04. k = 10 here; at k = 20 the best LightGBM
